@@ -1,0 +1,85 @@
+name: "🎬 ভিডিও তৈরি করুন"
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "ভিডিওর ধরন (short = Shorts, long = বড় ভিডিও)"
+        type: choice
+        options: [short, long]
+        default: short
+      category:
+        description: "বিভাগ (auto = নিজে বেছে নেবে)"
+        type: choice
+        options: [auto, ai, science, experiment, future]
+        default: auto
+      topic:
+        description: "নিজের বিষয় (খালি রাখলে তালিকা থেকে নেবে)"
+        type: string
+        default: ""
+      voice:
+        description: "কণ্ঠ"
+        type: choice
+        options: [female, male]
+        default: female
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: যন্ত্রপাতি বসানো (ffmpeg, বাংলা ফন্ট)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
+          fc-list :lang=bn family | head -5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Python প্যাকেজ
+        run: pip install -q -r requirements.txt
+
+      - name: ভিডিও তৈরি
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          IN_KIND: ${{ inputs.kind }}
+          IN_CATEGORY: ${{ inputs.category }}
+          IN_TOPIC: ${{ inputs.topic }}
+          IN_VOICE: ${{ inputs.voice }}
+        run: |
+          python -m studio.main --kind "$IN_KIND" --category "$IN_CATEGORY" --topic "$IN_TOPIC" --voice "$IN_VOICE"
+
+      - name: ফলাফল Releases-এ রাখা (ফোন থেকে ডাউনলোডের জন্য)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(ls -d out/*/ | head -1)
+          TITLE=$(python -c "import json,sys;print(json.load(open('${D}info.json'))['title'])")
+          TAG="video-$(TZ=Asia/Kolkata date +%Y%m%d-%H%M%S)"
+          cp "${D}video.mp4" "${D}${TAG}.mp4"
+          gh release create "$TAG" --title "🎬 $TITLE" --notes-file "${D}seo_bn.txt" \
+            "${D}${TAG}.mp4" "${D}thumbnail.jpg" "${D}subtitles_bn.srt" "${D}script_bn.md" \
+            "${D}seo_bn.txt" "${D}sources.txt"
+          echo "### ✅ তৈরি: $TITLE" >> $GITHUB_STEP_SUMMARY
+          echo "Releases থেকে ডাউনলোড করুন: ${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG" >> $GITHUB_STEP_SUMMARY
+
+      - name: কোন বিষয় হয়ে গেছে তা মনে রাখা
+        run: |
+          git config user.name "obak-bigyan-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/used_topics.json
+          git commit -m "ব্যবহৃত বিষয় আপডেট" || echo "কিছু বদলায়নি"
+          git push || echo "push হয়নি (পরের বার হবে)"

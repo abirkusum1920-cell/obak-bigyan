@@ -1,0 +1,42 @@
+"""অবাক বিজ্ঞান — সাধারণ সেটিংস।"""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+OUT = ROOT / "out"
+
+CHANNEL_NAME = "অবাক বিজ্ঞান"
+CHANNEL_HANDLE = "@obakbigyan"
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "").strip()
+
+# Gemini মডেল — প্রথমটা না চললে পরেরটা চেষ্টা করবে
+GEMINI_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODELS", "gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
+
+# বাংলা কণ্ঠ (Microsoft Edge-এর ফ্রি নিউরাল কণ্ঠ)
+VOICES = {
+    "female": "bn-IN-TanishaaNeural",
+    "male": "bn-IN-BashkarNeural",
+}
+
+FPS = 30
+FORMATS = {
+    # Shorts: খাড়া ভিডিও
+    "short": {"w": 1080, "h": 1920, "min_sec": 30, "max_sec": 60, "scenes": "6 থেকে 9", "words": "90 থেকে 140"},
+    # বড় ভিডিও: চওড়া
+    "long": {"w": 1920, "h": 1080, "min_sec": 300, "max_sec": 600, "scenes": "22 থেকে 32", "words": "800 থেকে 1300"},
+}
+
+CATEGORIES = {
+    "ai": "Artificial Intelligence — AI কীভাবে কাজ করে, অজানা ক্ষমতা, সীমাবদ্ধতা, hallucination, বাস্তব ব্যবহারের লুকোনো কৌশল",
+    "science": "Amazing Science — মহাকাশ, মানব শরীর ও মস্তিষ্ক, প্রাণী, প্রকৃতির বিস্ময়কর ঘটনা",
+    "experiment": "Scientific Experiments — সহজ পরীক্ষা, দৈনন্দিন জীবনের বিজ্ঞান, প্রচলিত ভুল ধারণা যাচাই",
+    "future": "Future Technology — কোয়ান্টাম কম্পিউটিং, রোবটিক্স, মহাকাশ প্রযুক্তি, বায়োটেকনোলজি",
+}
+
+TRUSTED_SOURCES = ("NASA, ESA, MIT, Stanford, Nature, Science, Scientific American, "
+                   "Google DeepMind, OpenAI research, Microsoft Research, IEEE, Britannica, "
+                   "Smithsonian, National Geographic, WHO, ISRO")

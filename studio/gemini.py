@@ -1,0 +1,78 @@
+"""Gemini API — গবেষণা, স্ক্রিপ্ট আর তথ্য যাচাই।"""
+import json
+import re
+import time
+
+import requests
+
+from . import config
+
+API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+class GeminiError(RuntimeError):
+    pass
+
+
+def _call(model, body, timeout=240):
+    r = requests.post(API.format(model=model), params={"key": config.GEMINI_API_KEY},
+                      json=body, timeout=timeout)
+    if r.status_code != 200:
+        raise GeminiError(f"{model}: HTTP {r.status_code}: {r.text[:300]}")
+    data = r.json()
+    cands = data.get("candidates") or []
+    if not cands:
+        raise GeminiError(f"{model}: কোনো উত্তর আসেনি: {str(data)[:300]}")
+    parts = cands[0].get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts)
+    return text, cands[0]
+
+
+def generate(prompt, *, json_mode=False, search=False, temperature=0.8, retries=2):
+    """মডেলের তালিকা ধরে চেষ্টা করে; একটায় সমস্যা হলে পরেরটা।
+    ফেরত দেয় (text, sources)। sources = [(title, url), ...] (শুধু search=True হলে)।"""
+    if not config.GEMINI_API_KEY:
+        raise GeminiError("GEMINI_API_KEY সেট করা নেই")
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature, "maxOutputTokens": 16384},
+    }
+    if json_mode:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    if search:
+        body["tools"] = [{"google_search": {}}]
+    last = None
+    for model in config.GEMINI_MODELS:
+        for attempt in range(retries + 1):
+            try:
+                text, cand = _call(model, body)
+                sources = []
+                gm = cand.get("groundingMetadata") or {}
+                for ch in gm.get("groundingChunks", []) or []:
+                    web = ch.get("web") or {}
+                    if web.get("uri"):
+                        sources.append((web.get("title", ""), web["uri"]))
+                print(f"  [Gemini] {model} ✓")
+                return text, sources
+            except (GeminiError, requests.RequestException) as e:
+                last = e
+                print(f"  [Gemini] {model} চেষ্টা {attempt + 1} ব্যর্থ: {e}")
+                msg = str(e)
+                if "HTTP 429" in msg or "HTTP 5" in msg:
+                    time.sleep(8 * (attempt + 1))
+                    continue
+                break
+    raise GeminiError(f"সব মডেল ব্যর্থ: {last}")
+
+
+def parse_json(text):
+    """মডেলের লেখা থেকে JSON বের করে।"""
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", t, re.S)
+        if m:
+            return json.loads(m.group(0))
+        raise

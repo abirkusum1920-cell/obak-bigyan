@@ -1,0 +1,28 @@
+name: "🎙️ কণ্ঠের নমুনা শুনুন"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install -q -r requirements.txt
+      - run: python -m studio.voice_samples
+      - name: Releases-এ রাখা
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="voice-$(TZ=Asia/Kolkata date +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" --title "🎙️ কণ্ঠের নমুনা" \
+            --notes "দুটো কণ্ঠ শুনে বলুন কোনটা ভালো: female (মেয়ে) না male (ছেলে)।" \
+            out/voice-samples/*.mp3

@@ -1,0 +1,204 @@
+"""অবাক বিজ্ঞান স্টুডিও — একটা ভিডিওর পুরো প্রোডাকশন।
+
+ব্যবহার:  python -m studio.main --kind short --category auto --topic "" --voice female
+"""
+import argparse
+import datetime as dt
+import json
+import random
+import re
+import shutil
+import sys
+import traceback
+from pathlib import Path
+
+from . import config, music, render, tts, visuals
+
+STATE = config.ROOT / "state" / "used_topics.json"
+TOPICS = config.ROOT / "topics.json"
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def load_used():
+    return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else []
+
+
+def pick_topic(kind, category, topic):
+    if topic:
+        return topic.strip(), (category if category != "auto" else "science")
+    data = json.loads(TOPICS.read_text(encoding="utf-8"))
+    used = set(load_used())
+    pool = [t for t in data[kind] if t["topic"] not in used and (category == "auto" or t["category"] == category)]
+    if not pool:
+        pool = [t for t in data[kind] if category == "auto" or t["category"] == category]
+    if category == "auto" and kind == "short":
+        # রোজ ১টা বিজ্ঞান + ১টা AI — আগের ভিডিওর উল্টো বিভাগ বাছে
+        last = load_used()[-1:] or [""]
+        last_cat = next((t["category"] for t in data[kind] if t["topic"] == last[0]), "science")
+        want = "science" if last_cat == "ai" else "ai"
+        pool = [t for t in pool if (t["category"] == "ai") == (want == "ai")] or pool
+    t = pool[0]
+    return t["topic"], t["category"]
+
+
+def mark_used(topic):
+    used = load_used()
+    used.append(topic)
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(used, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def slugify(s):
+    s = re.sub(r"[^\wঀ-৿]+", "-", s).strip("-")
+    return s[:40] or "video"
+
+
+def produce(kind, category, topic, voice, dry=False):
+    f = config.FORMATS[kind]
+    topic, category = pick_topic(kind, category, topic)
+    log(f"\n🎬 বিষয়: {topic}  |  ধরন: {kind}  |  বিভাগ: {category}")
+    stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y%m%d-%H%M")
+    outdir = config.OUT / f"{stamp}-{kind}-{slugify(topic)}"
+    work = outdir / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    render.check_text_engine()
+
+    # ১–৩. গবেষণা, স্ক্রিপ্ট, তথ্য যাচাই
+    if dry:
+        from .testdata import fake_script
+        notes, sources, script, problems = "পরীক্ষা", [("উদাহরণ", "https://example.org")], fake_script(kind), []
+    else:
+        from . import writer
+        log("🔍 ধাপ ১: গবেষণা চলছে...")
+        notes, sources = writer.research(topic, category)
+        log(f"   উৎস পাওয়া গেছে: {len(sources)}টা")
+        log("✍️ ধাপ ২: স্ক্রিপ্ট লেখা হচ্ছে...")
+        script = writer.write_script(topic, category, kind, notes)
+        log("🧪 ধাপ ৩: তথ্য যাচাই...")
+        script, problems = writer.fact_check(script, notes)
+        log(f"   সংশোধন: {len(problems)}টা")
+    scenes = [s for s in script.get("scenes", []) if (s.get("narration") or "").strip()]
+    if not scenes:
+        raise RuntimeError("স্ক্রিপ্টে কোনো দৃশ্য নেই")
+    # শেষ প্রশ্ন শেষ দৃশ্যে না থাকলে যোগ করা
+    q = (script.get("end_question") or "").strip()
+    if q and q not in scenes[-1]["narration"]:
+        scenes.append({"narration": f"{q} কমেন্টে লিখে জানান, আর এমন অবাক করা তথ্যের জন্য ফলো করুন অবাক বিজ্ঞান!",
+                       "on_screen": "কমেন্টে জানান 👇", "visual": "stock_video",
+                       "search_en": scenes[-1].get("search_en", "science"), "label": ""})
+
+    # ৪. কণ্ঠ
+    log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
+    voice_name = config.VOICES.get(voice, voice)
+    pad = 0.35 if kind == "short" else 0.6
+    voice_files, speech, durs = [], [], []
+    for i, s in enumerate(scenes):
+        vf = work / f"voice{i:02d}.mp3"
+        if dry:
+            from .testdata import fake_voice
+            sd = fake_voice(s["narration"], vf)
+        else:
+            sd = tts.speak(s["narration"], voice_name, vf)
+        voice_files.append(vf)
+        speech.append(sd)
+        durs.append(sd + pad)
+    total = sum(durs)
+    log(f"   মোট দৈর্ঘ্য: {total:.1f} সেকেন্ড")
+
+    # ৫–৬. দৃশ্য + লেখা + সাবটাইটেল
+    log("🎞️ ধাপ ৫: দৃশ্য জোগাড় আর এডিটিং...")
+    clips, srt, t0, first_frame_src = [], [], 0.0, None
+    for i, (s, d, sd) in enumerate(zip(scenes, durs, speech)):
+        if dry:
+            src, sk = visuals.fallback_card(f["w"], f["h"], work / f"v{i:02d}.jpg", i), "image"
+        else:
+            src, sk = visuals.get_visual(s, i, f["w"], f["h"], work, d)
+        if first_frame_src is None and sk == "image":
+            first_frame_src = src
+        chunks = render.time_subs(render.split_subs(s["narration"], kind), sd)
+        ovs = []
+        for j, (txt, a, b) in enumerate(chunks):
+            png = render.overlay_png(work / f"o{i:02d}_{j:02d}.png", kind, s.get("on_screen", ""), txt, s.get("label", ""))
+            ovs.append((png, a, (b if j < len(chunks) - 1 else d) + 0.02))
+            srt.append((txt, t0 + a, t0 + b))
+        clip = render.scene_clip(src, sk, d, kind, ovs, work / f"c{i:02d}.mp4", i)
+        clips.append(clip)
+        if first_frame_src is None:
+            fr = work / "thumb_src.jpg"
+            render.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(src), "-frames:v", "1", str(fr)])
+            first_frame_src = fr
+        t0 += d
+        log(f"   দৃশ্য {i + 1}/{len(scenes)} ✓ ({sk})")
+
+    # ৭. মিউজিক ও শব্দ
+    log("🎵 ধাপ ৬: মিউজিক আর সাউন্ড এফেক্ট...")
+    starts = [sum(durs[:i]) for i in range(1, len(durs))]
+    user_track = music.pick_user_track()
+    mpath = user_track or music.make(total + 1, starts, work / "music.wav", seed=random.randint(0, 10 ** 6))
+    audio = render.build_audio(voice_files, durs, mpath, work / "audio.m4a", work)
+
+    # ৮. চূড়ান্ত MP4
+    log("📦 ধাপ ৭: চূড়ান্ত ভিডিও জোড়া...")
+    final = render.concat_video(clips, audio, outdir / "video.mp4", work)
+
+    # ৯. থাম্বনেইল, স্ক্রিপ্ট, সাবটাইটেল, SEO, উৎস, ঘোষণা
+    log("🖼️ ধাপ ৮: থাম্বনেইল আর SEO প্যাকেট...")
+    render.thumbnail(first_frame_src, script.get("thumbnail_text") or script.get("title") or topic, outdir / "thumbnail.jpg")
+    (outdir / "subtitles_bn.srt").write_text("".join(
+        f"{n}\n{render.srt_time(a)} --> {render.srt_time(b)}\n{txt}\n\n" for n, (txt, a, b) in enumerate(srt, 1)),
+        encoding="utf-8")
+    seo = script.get("seo", {})
+    ai_used = any(s.get("label") for s in scenes)
+    credits = sorted(set(visuals.CREDITS))
+    script_md = [f"# {script.get('title', topic)}\n", f"বিষয়: {topic}\n"]
+    for i, s in enumerate(scenes, 1):
+        script_md.append(f"\n## দৃশ্য {i}  ({durs[i - 1]:.1f} সে.)\n**পর্দায়:** {s.get('on_screen', '')}\n\n{s['narration']}\n")
+    (outdir / "script_bn.md").write_text("".join(script_md), encoding="utf-8")
+    src_lines = [f"- {t or u}: {u}" for t, u in sources] or ["- (এই ভিডিওর উৎস স্বয়ংক্রিয়ভাবে পাওয়া যায়নি — প্রকাশের আগে যাচাই করুন)"]
+    disclosure = ("এই ভিডিওর কিছু দৃশ্য AI দিয়ে তৈরি চিত্র বা সিমুলেশন (পর্দায় চিহ্নিত)। কণ্ঠ AI-তৈরি।"
+                  if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
+    desc = (seo.get("description", "") + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
+            + "\n\n🎥 দৃশ্য: " + (", ".join(f"{n} (Pexels)" for _, n, _ in credits[:8]) or "স্টক/AI")
+            + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
+    pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"
+            f"📝 বর্ণনা (কপি করে YouTube-এ দিন):\n{desc}\n\n"
+            f"🔑 কিওয়ার্ড:\n{', '.join(seo.get('keywords', []))}\n\n"
+            f"📌 পিন করার কমেন্ট:\n{seo.get('pinned_comment', '')}\n\n"
+            f"⚠️ YouTube-এ আপলোডের সময়: \"Altered or synthetic content\" প্রশ্নে "
+            f"{'Yes' if ai_used else 'প্রয়োজন হলে Yes'} বাছুন।\n\n"
+            f"🧪 তথ্য যাচাইয়ে যা ঠিক করা হয়েছে:\n" + ("\n".join(f"- {p}" for p in problems) or "- কিছু পাওয়া যায়নি") + "\n")
+    (outdir / "seo_bn.txt").write_text(pack, encoding="utf-8")
+    (outdir / "sources.txt").write_text("\n".join(src_lines), encoding="utf-8")
+    (outdir / "research_notes.md").write_text(notes, encoding="utf-8")
+    (outdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+    shutil.rmtree(work, ignore_errors=True)
+    if not dry:
+        mark_used(topic)
+    info = {"title": seo.get("title") or script.get("title") or topic, "topic": topic, "kind": kind,
+            "seconds": round(total, 1), "dir": str(outdir)}
+    (outdir / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+    log(f"\n✅ সম্পন্ন: {info['title']} ({total:.0f} সেকেন্ড)\n   {outdir}")
+    return info
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kind", default="short", choices=["short", "long"])
+    ap.add_argument("--category", default="auto")
+    ap.add_argument("--topic", default="")
+    ap.add_argument("--voice", default="female")
+    ap.add_argument("--dry", action="store_true", help="ইন্টারনেট ছাড়া পরীক্ষা")
+    a = ap.parse_args()
+    try:
+        produce(a.kind, a.category, a.topic, a.voice, a.dry)
+    except Exception:
+        traceback.print_exc()
+        print("\n❌ ভিডিও তৈরি হয়নি — ওপরের লেখায় কারণ আছে।")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
