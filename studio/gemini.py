@@ -15,7 +15,8 @@ class GeminiError(RuntimeError):
 
 
 def _call(model, body, timeout=240):
-    r = requests.post(API.format(model=model), params={"key": config.GEMINI_API_KEY},
+    # নতুন "AQ." আর পুরোনো "AIza" দুই ধরনের চাবিই হেডারে পাঠানো হয়
+    r = requests.post(API.format(model=model), headers={"x-goog-api-key": config.GEMINI_API_KEY},
                       json=body, timeout=timeout)
     if r.status_code != 200:
         raise GeminiError(f"{model}: HTTP {r.status_code}: {r.text[:300]}")
