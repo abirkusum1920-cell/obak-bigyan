@@ -80,6 +80,13 @@ def produce(kind, category, topic, voice, dry=False):
         log("🧪 ধাপ ৩: তথ্য যাচাই...")
         script, problems = writer.fact_check(script, notes)
         log(f"   সংশোধন: {len(problems)}টা")
+        limit = 110 if kind == "short" else 1350
+        for _ in range(2):
+            n = writer.count_words(script)
+            if n <= limit:
+                break
+            log(f"   কথা বেশি লম্বা ({n} শব্দ) — ছোট করা হচ্ছে...")
+            script = writer.shorten(script, limit - 10)
     scenes = [s for s in script.get("scenes", []) if (s.get("narration") or "").strip()]
     if not scenes:
         raise RuntimeError("স্ক্রিপ্টে কোনো দৃশ্য নেই")

@@ -36,6 +36,65 @@ def font_path(bold=True):
     raise RuntimeError("বাংলা ফন্ট পাওয়া যায়নি")
 
 
+@lru_cache(None)
+def latin_font_path(bold=True):
+    names = ["Noto Sans:bold", "DejaVu Sans:bold"] if bold else ["Noto Sans", "DejaVu Sans"]
+    for name in names:
+        try:
+            f = subprocess.run(["fc-match", "-f", "%{file}", name], capture_output=True, text=True).stdout
+            if f and os.path.exists(f) and "Bengali" not in f:
+                return f
+        except FileNotFoundError:
+            pass
+    return font_path(bold)
+
+
+EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+")
+
+
+def clean(text):
+    """ইমোজি বাদ (ফন্টে নেই), অতিরিক্ত ফাঁকা জায়গা বাদ।"""
+    return re.sub(r"\s+", " ", EMOJI_RE.sub("", text or "")).strip()
+
+
+def is_bn(ch):
+    o = ord(ch)
+    return 0x0980 <= o <= 0x09FF or o in (0x0964, 0x0965, 0x200c, 0x200d)
+
+
+def runs(text):
+    """লেখাকে বাংলা আর ইংরেজি টুকরোয় ভাগ করে: [(টুকরো, বাংলা?), ...]"""
+    out = []
+    for ch in text:
+        if ch in " ,.!?;:-'\"()" and out:
+            out[-1][0] += ch
+            continue
+        b = is_bn(ch)
+        if out and out[-1][1] == b:
+            out[-1][0] += ch
+        else:
+            out.append([ch, b])
+    return [(t, b) for t, b in out]
+
+
+def mixed_len(d, text, fnt):
+    lf = font_latin(fnt.size)
+    return sum(d.textlength(t, font=fnt if b else lf) for t, b in runs(text))
+
+
+def draw_mixed(d, xy, text, fnt, fill, stroke, align="center"):
+    """বাংলা আর ইংরেজি মেশানো লেখা — দুই ফন্টে, একই লাইনে।"""
+    lf = font_latin(fnt.size)
+    x, y = xy
+    if align == "center":
+        x -= mixed_len(d, text, fnt) / 2
+    base = y + fnt.getmetrics()[0]
+    for t, b in runs(text):
+        f = fnt if b else lf
+        d.text((x, base), t, font=f, fill=fill, anchor="ls", stroke_width=stroke, stroke_fill=(0, 0, 0))
+        x += d.textlength(t, font=f)
+
+
 def check_text_engine():
     ok = features.check("raqm")
     print(f"  [লেখা] বাংলা যুক্তাক্ষর ইঞ্জিন (raqm): {'চালু ✓' if ok else 'নেই ✗ — যুক্তাক্ষর ভাঙতে পারে'}")
@@ -49,11 +108,16 @@ def font(size, bold=True):
     return ImageFont.truetype(font_path(bold), size, **kw)
 
 
+@lru_cache(None)
+def font_latin(size, bold=True):
+    return ImageFont.truetype(latin_font_path(bold), size)
+
+
 def wrap(draw, text, fnt, max_w):
     words, lines, cur = text.split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()
-        if draw.textlength(t, font=fnt) <= max_w or not cur:
+        if mixed_len(draw, t, fnt) <= max_w or not cur:
             cur = t
         else:
             lines.append(cur)
@@ -65,17 +129,17 @@ def wrap(draw, text, fnt, max_w):
 
 def draw_block(img, text, fnt, center_x, top, max_w, fill, stroke=6, box=None, line_gap=1.22):
     d = ImageDraw.Draw(img)
-    lines = wrap(d, text, fnt, max_w)
+    lines = wrap(d, clean(text), fnt, max_w)
     lh = int(fnt.size * line_gap)
     if box:
-        wmax = max(d.textlength(l, font=fnt) for l in lines) if lines else 0
+        wmax = max(mixed_len(d, l, fnt) for l in lines) if lines else 0
         pad = int(fnt.size * 0.35)
         d.rounded_rectangle([center_x - wmax / 2 - pad, top - pad * 0.6,
                              center_x + wmax / 2 + pad, top + lh * len(lines) + pad * 0.4],
                             radius=pad, fill=box)
     y = top
     for l in lines:
-        d.text((center_x, y), l, font=fnt, fill=fill, anchor="ma", stroke_width=stroke, stroke_fill=(0, 0, 0))
+        draw_mixed(d, (center_x, y), l, fnt, fill, stroke)
         y += lh
     return y
 
@@ -118,13 +182,14 @@ def overlay_png(path, kind, on_screen, sub, label):
             draw_block(img, sub, font(70), w // 2, 1320, w - 160, WHITE, stroke=5, box=(0, 0, 0, 120))
         lg = logo(78)
         img.alpha_composite(lg, (w // 2 - 330, 1760))
-        d.text((w // 2 - 236, 1799), f"{config.CHANNEL_NAME} · {config.CHANNEL_HANDLE}", font=font(42),
-               fill=WHITE, anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_mixed(d, (w // 2 - 236, 1774), f"{config.CHANNEL_NAME} · {config.CHANNEL_HANDLE}", font(42),
+                   WHITE, 3, align="left")
         if label:
             fl = font(36)
-            tw = d.textlength(label, font=fl)
+            label = clean(label)
+            tw = mixed_len(d, label, fl)
             d.rounded_rectangle([w - tw - 90, 92, w - 40, 152], radius=28, fill=(0, 0, 0, 150), outline=CYAN, width=3)
-            d.text((w - 65 - tw / 2, 122), label, font=fl, fill=CYAN, anchor="mm")
+            draw_mixed(d, (w - 65 - tw / 2, 98), label, fl, CYAN, 0)
     else:
         if on_screen:
             draw_block(img, on_screen, font(68), w // 2, 60, w - 400, YELLOW, stroke=6)
@@ -133,9 +198,10 @@ def overlay_png(path, kind, on_screen, sub, label):
         img.alpha_composite(logo(70), (40, 30))
         if label:
             fl = font(32)
-            tw = d.textlength(label, font=fl)
+            label = clean(label)
+            tw = mixed_len(d, label, fl)
             d.rounded_rectangle([w - tw - 90, 40, w - 40, 96], radius=26, fill=(0, 0, 0, 150), outline=CYAN, width=3)
-            d.text((w - 65 - tw / 2, 68), label, font=fl, fill=CYAN, anchor="mm")
+            draw_mixed(d, (w - 65 - tw / 2, 44), label, fl, CYAN, 0)
     img.save(path)
     return path
 
@@ -246,6 +312,7 @@ def thumbnail(src_frame, text, out_path):
     d = ImageDraw.Draw(im)
     size = 120
     fnt = font(size)
+    text = clean(text)
     lines = wrap(d, text, fnt, 760)
     while len(lines) > 3 and size > 70:
         size -= 10
@@ -253,7 +320,7 @@ def thumbnail(src_frame, text, out_path):
         lines = wrap(d, text, fnt, 760)
     y = (H - len(lines) * size * 1.2) / 2
     for i, l in enumerate(lines):
-        d.text((60, y), l, font=fnt, fill=YELLOW if i % 2 == 0 else WHITE, stroke_width=10, stroke_fill=(0, 0, 0))
+        draw_mixed(d, (60, y), l, fnt, YELLOW if i % 2 == 0 else WHITE, 10, align="left")
         y += size * 1.2
     im.alpha_composite(logo(130), (W - 160, 30))
     im.convert("RGB").save(out_path, quality=92)

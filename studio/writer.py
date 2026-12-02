@@ -5,24 +5,77 @@ from . import config
 from .gemini import generate, parse_json
 
 
+WIKI_UA = {"User-Agent": "obak-bigyan-studio/1.0 (https://github.com/abirkusum1920-cell/obak-bigyan)"}
+
+
+def wikipedia(terms, lang="en", per_term=2, chars=5000):
+    """Wikipedia থেকে প্রাসঙ্গিক লেখা আর লিংক — বিনা চাবিতে, নির্ভরযোগ্য সূত্র।"""
+    import requests
+    api = f"https://{lang}.wikipedia.org/w/api.php"
+    texts, sources, seen = [], [], set()
+    for term in terms:
+        try:
+            r = requests.get(api, headers=WIKI_UA, timeout=30, params={
+                "action": "query", "list": "search", "srsearch": term, "srlimit": per_term, "format": "json"})
+            titles = [x["title"] for x in r.json().get("query", {}).get("search", []) if x["title"] not in seen]
+            if not titles:
+                continue
+            r = requests.get(api, headers=WIKI_UA, timeout=30, params={
+                "action": "query", "prop": "extracts", "explaintext": 1, "exchars": chars,
+                "titles": "|".join(titles), "format": "json"})
+            for pg in r.json().get("query", {}).get("pages", {}).values():
+                t, ex = pg.get("title"), (pg.get("extract") or "").strip()
+                if t and ex and t not in seen:
+                    seen.add(t)
+                    texts.append(f"### {t}\n{ex}")
+                    sources.append((f"Wikipedia — {t}", f"https://{lang}.wikipedia.org/wiki/" + t.replace(" ", "_")))
+        except Exception as e:
+            print(f"  [Wikipedia] '{term}' ব্যর্থ: {e}")
+    return "\n\n".join(texts), sources
+
+
 def research(topic, category):
     prompt = f"""তুমি একজন সতর্ক বিজ্ঞান-গবেষক। বিষয়: "{topic}" (বিভাগ: {config.CATEGORIES.get(category, category)})।
-
-Google Search ব্যবহার করে নির্ভরযোগ্য উৎস থেকে গবেষণা করো। অগ্রাধিকার: {config.TRUSTED_SOURCES}।
+অগ্রাধিকার দেওয়া উৎস: {config.TRUSTED_SOURCES}।
 
 লিখবে (বাংলায়, সংক্ষেপে, বুলেট আকারে):
-1. প্রমাণিত মূল তথ্য (৮–১৫টা), প্রতিটার পাশে সংখ্যা/সাল/নাম থাকলে নির্ভুলভাবে।
+1. প্রমাণিত মূল তথ্য (৮–১৫টা), সংখ্যা/সাল/নাম থাকলে নির্ভুলভাবে।
 2. সবচেয়ে চমকপ্রদ ৩টা তথ্য, যা সাধারণ মানুষ জানে না।
 3. কোন অংশ এখনো অনুমান/বিতর্কিত — আলাদা করে লেখো।
 4. প্রচলিত ভুল ধারণা থাকলে সেটা আর তার সঠিক ব্যাখ্যা।
 বানিয়ে কিছু লিখবে না। নিশ্চিত না হলে "অনিশ্চিত" লিখবে।"""
+    sources = []
+    # ক) Google Search দিয়ে (ফ্রি সীমা থাকলে)
     try:
         notes, sources = generate(prompt, search=True, temperature=0.3)
+        if sources:
+            print(f"  [গবেষণা] Google Search থেকে {len(sources)}টা উৎস")
     except Exception as e:
-        print(f"  [গবেষণা] Google Search ছাড়া চেষ্টা করছি: {e}")
-        notes, sources = generate(prompt, temperature=0.3)
-        sources = []
-    # ডুপ্লিকেট বাদ
+        notes = ""
+        print(f"  [গবেষণা] Google Search এখন পাওয়া গেল না — Wikipedia ব্যবহার করছি")
+    # খ) Wikipedia (সবসময় — উৎস নিশ্চিত করতে)
+    try:
+        q, _ = generate(f'বিষয়: "{topic}"। এই বিষয়ে ইংরেজি Wikipedia-তে খোঁজার জন্য ২–৩টা ছোট ইংরেজি সার্চ-শব্দ দাও। '
+                        'শুধু JSON: {"terms": ["...", "..."]}', json_mode=True, temperature=0.2)
+        terms = parse_json(q).get("terms", [])[:3]
+    except Exception:
+        terms = []
+    wtext, wsrc = wikipedia(terms or [topic])
+    print(f"  [গবেষণা] Wikipedia থেকে {len(wsrc)}টা প্রবন্ধ")
+    if wtext:
+        base = notes or "(Google Search পাওয়া যায়নি)"
+        notes2, _ = generate(prompt + f"""
+
+নিচে আগের গবেষণা-নোট আর Wikipedia-র লেখা দেওয়া হলো। দুটো মিলিয়ে একটা চূড়ান্ত নোট লেখো।
+Wikipedia-র সঙ্গে না মিললে সেই তথ্য "অনিশ্চিত" চিহ্ন দেবে।
+--- আগের নোট ---
+{base}
+--- Wikipedia ---
+{wtext[:14000]}""", temperature=0.3)
+        notes = notes2
+        sources += wsrc
+    if not notes:
+        notes, _ = generate(prompt, temperature=0.3)
     seen, uniq = set(), []
     for t, u in sources:
         if u not in seen:
@@ -103,3 +156,19 @@ def fact_check(script, notes):
     if not fixed.get("scenes"):
         fixed = script
     return fixed, out.get("problems", [])
+
+
+def count_words(script):
+    return sum(len((sc.get("narration") or "").split()) for sc in script.get("scenes", []))
+
+
+def shorten(script, max_words):
+    """Shorts-এর জন্য কথা বেশি লম্বা হলে ছোট করা।"""
+    prompt = f"""নিচের YouTube Shorts স্ক্রিপ্টের মোট narration এখন {count_words(script)} শব্দ।
+এটাকে সর্বোচ্চ {max_words} শব্দে নামাও। হুক, মজা, তথ্যের নির্ভুলতা, দৃশ্যের গঠন আর বাকি সব ঘর একই রাখবে —
+শুধু narration ছোট করবে (দরকার হলে কম গুরুত্বের একটা দৃশ্য বাদ দিতে পারো)।
+শুধু সংশোধিত পুরো JSON দেবে:
+{json.dumps(script, ensure_ascii=False)}"""
+    text, _ = generate(prompt, json_mode=True, temperature=0.4)
+    out = parse_json(text)
+    return out if out.get("scenes") else script

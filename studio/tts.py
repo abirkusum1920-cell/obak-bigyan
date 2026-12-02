@@ -15,7 +15,7 @@ async def _speak(text, voice, path, rate):
     await com.save(str(path))
 
 
-def speak(text, voice, path, rate="+6%", retries=3):
+def speak(text, voice, path, rate="+8%", retries=3):
     last = None
     for i in range(retries):
         try:

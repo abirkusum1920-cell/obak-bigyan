@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
 
-UA = {"User-Agent": "obak-bigyan-studio/1.0"}
+UA = {"User-Agent": "obak-bigyan-studio/1.0 (https://github.com/abirkusum1920-cell/obak-bigyan)"}
 CREDITS = []  # (ধরন, নাম, লিংক) — বর্ণনায় কৃতজ্ঞতা জানাতে
 _used = set()
 
@@ -70,6 +70,74 @@ def pexels_photo(query, w, h, path):
     return None
 
 
+def _strip_html(t):
+    import re
+    return re.sub(r"<[^>]+>", "", t or "").strip()
+
+
+def commons_image(query, w, h, path):
+    """Wikimedia Commons — বিনা চাবিতে আসল ছবি (মুক্ত লাইসেন্স, কৃতজ্ঞতা বর্ণনায় দেওয়া হয়)।"""
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
+        "gsrsearch": f"filetype:bitmap {query}", "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata|mime", "iiurlwidth": max(w, h)})
+    if r.status_code != 200:
+        return None
+    pages = list((r.json().get("query") or {}).get("pages", {}).values())
+    pages.sort(key=lambda p: p.get("index", 99))
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        if ii.get("mime") not in ("image/jpeg", "image/png") or min(ii.get("width", 0), ii.get("height", 0)) < 700:
+            continue
+        if pg["title"] in _used:
+            continue
+        meta = ii.get("extmetadata", {})
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        if lic and not any(k in lic for k in ("CC", "Public domain", "PD", "GFDL")):
+            continue
+        try:
+            _download(ii.get("thumburl") or ii["url"], path)
+            Image.open(path).verify()
+            _used.add(pg["title"])
+            artist = _strip_html((meta.get("Artist") or {}).get("value", ""))[:60] or "Wikimedia Commons"
+            CREDITS.append(("ছবি", f"{artist} ({lic or 'Wikimedia'})", ii.get("descriptionurl", "")))
+            return path
+        except Exception as e:
+            print(f"  [Commons] ডাউনলোড ব্যর্থ: {e}")
+    return None
+
+
+def nasa_image(query, w, h, path):
+    """NASA ছবির ভাণ্ডার — মহাকাশের আসল ছবি, বিনা চাবিতে।"""
+    r = requests.get("https://images-api.nasa.gov/search", headers=UA, timeout=30,
+                     params={"q": query, "media_type": "image", "page_size": 15})
+    if r.status_code != 200:
+        return None
+    for it in r.json().get("collection", {}).get("items", [])[:10]:
+        data = (it.get("data") or [{}])[0]
+        nid = data.get("nasa_id")
+        if not nid or nid in _used:
+            continue
+        try:
+            a = requests.get(f"https://images-api.nasa.gov/asset/{nid}", headers=UA, timeout=30).json()
+            urls = [x["href"] for x in a.get("collection", {}).get("items", [])]
+            best = next((u for u in urls if "~large" in u), None) or next((u for u in urls if "~orig.jpg" in u), None)
+            if not best:
+                continue
+            _download(best.replace("http://", "https://"), path)
+            Image.open(path).verify()
+            _used.add(nid)
+            CREDITS.append(("ছবি", "NASA", f"https://images.nasa.gov/details/{nid}"))
+            return path
+        except Exception as e:
+            print(f"  [NASA] ব্যর্থ: {e}")
+    return None
+
+
+SPACE_WORDS = ("space", "planet", "galaxy", "black hole", "moon", "mars", "star", "nebula", "earth from",
+               "astronaut", "rocket", "sun ", "solar", "orbit", "universe", "comet", "satellite", "jupiter", "saturn")
+
+
 def ai_image(prompt, w, h, path):
     """Pollinations — বিনা চাবিতে ফ্রি AI ছবি (দৈনিক সীমা আছে, কখনো ধীর)।"""
     full = f"{prompt}, photorealistic, cinematic lighting, ultra detailed, 8k, documentary photo, no text, no watermark"
@@ -110,11 +178,14 @@ def get_visual(scene, idx, w, h, workdir, min_dur):
     q = (scene.get("search_en") or "science").strip()
     want = scene.get("visual", "stock_video")
     base = workdir / f"v{idx:02d}"
+    spacey = any(k in q.lower() for k in SPACE_WORDS)
     order = {
-        "stock_video": ["video", "photo", "ai"],
-        "stock_photo": ["photo", "video", "ai"],
-        "ai_image": ["ai", "video", "photo"],
-    }.get(want, ["video", "photo", "ai"])
+        "stock_video": ["video", "photo", "commons", "ai"],
+        "stock_photo": ["photo", "video", "commons", "ai"],
+        "ai_image": ["ai", "video", "photo", "commons"],
+    }.get(want, ["video", "photo", "commons", "ai"])
+    if spacey:
+        order.insert(order.index("commons"), "nasa")
     for kind in order:
         try:
             if kind == "video":
@@ -123,6 +194,16 @@ def get_visual(scene, idx, w, h, workdir, min_dur):
                     return p, "video"
             elif kind == "photo":
                 p = pexels_photo(q, w, h, base.with_suffix(".jpg"))
+                if p:
+                    return p, "image"
+            elif kind == "commons":
+                p = commons_image(q, w, h, base.with_suffix(".wm.jpg"))
+                if not p and len(q.split()) > 2:  # কম শব্দে আবার খোঁজ
+                    p = commons_image(" ".join(q.split()[:2]), w, h, base.with_suffix(".wm.jpg"))
+                if p:
+                    return p, "image"
+            elif kind == "nasa":
+                p = nasa_image(q, w, h, base.with_suffix(".nasa.jpg"))
                 if p:
                     return p, "image"
             else:
