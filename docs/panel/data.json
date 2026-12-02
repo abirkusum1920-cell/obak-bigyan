@@ -1,6 +1,7 @@
 {
- "updated": "2026-12-02 10:37",
+ "updated": "2026-12-02 12:01",
  "auto_upload": true,
+ "facebook": true,
  "replied_comments": 0,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
@@ -66,7 +67,9 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
-   "views": 228,
+   "fb_id": "1830701871544242",
+   "fb_url": "https://www.facebook.com/reel/1830701871544242/",
+   "views": 417,
    "likes": 4,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
@@ -112,7 +115,7 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 2,
+   "views": 5,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
