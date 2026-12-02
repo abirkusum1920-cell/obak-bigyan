@@ -122,6 +122,14 @@ if __name__ == "__main__":
         else:
             p = page()
             print(f"✅ Facebook সংযোগ ঠিক — পেজ: {p.get('name')} (ID {p.get('id')}) · ফলোয়ার: {p.get('followers_count')}")
+            try:
+                dt = requests.get(f"{GRAPH}/debug_token", timeout=30, params={
+                    "input_token": token(), "access_token": token()}).json().get("data", {})
+                exp = dt.get("expires_at")
+                print("✅ চাবির মেয়াদ: কখনো শেষ হবে না" if exp == 0 else f"⚠️ চাবির মেয়াদ শেষ হবে: {exp}")
+                print("   অনুমতি:", ", ".join(dt.get("scopes", [])))
+            except Exception as e:
+                print("⚠️ মেয়াদ দেখা গেল না:", e)
     except FBError as e:
         print("❌", e)
         s = os.environ.get("GITHUB_STEP_SUMMARY")
