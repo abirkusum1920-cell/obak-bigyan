@@ -211,7 +211,7 @@ def overlay_png(path, kind, on_screen, sub, label):
         if on_screen:
             draw_block_soft(img, on_screen, font(90), w // 2, 320, w - 170, YELLOW)
         if sub:
-            draw_block_soft(img, sub, font(68), w // 2 - 20, 930, 720, WHITE)
+            draw_block_soft(img, sub, font(66), 500, 850, 680, WHITE)
     else:
         if on_screen:
             draw_block_soft(img, on_screen, font(68), w // 2, 60, w - 400, YELLOW)
@@ -233,14 +233,14 @@ def badge_png(path, kind, text, where="top"):
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     text = clean(text)
     if where == "top":
-        fs = font(46 if kind == "short" else 36)
-        y = 840 if kind == "short" else 150
+        fs = font(44 if kind == "short" else 36)
+        y = 772 if kind == "short" else 150
         color = YELLOW
     else:
-        fs = font(58 if kind == "short" else 44)
-        y = 1130 if kind == "short" else 820
+        fs = font(48 if kind == "short" else 44)
+        y = 1050 if kind == "short" else 820
         color = (255, 214, 64)
-    soft_text(img, [((w / 2 - (20 if kind == "short" else 0), y), text)], fs, color)
+    soft_text(img, [((500 if kind == "short" else w / 2, y), text)], fs, color)
     img.save(path)
     return path
 
