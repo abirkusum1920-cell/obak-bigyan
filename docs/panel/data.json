@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-02 16:49",
+ "updated": "2026-12-02 16:51",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 0,
+ "replied_comments": 4,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "2",
   "views": "0",
-  "videos": "3"
+  "videos": "2"
  },
  "runs": [
   {
@@ -70,11 +70,11 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 511,
+   "views": 512,
    "likes": 4,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 215,
+   "fb_plays": 216,
    "fb_likes": 0,
    "fb_comments": 0
   },
@@ -119,9 +119,9 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 41,
+   "views": 44,
    "likes": 4,
-   "comments": 2,
+   "comments": 3,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
   },
   {
@@ -142,14 +142,14 @@
    "stage": "আপলোড হয়েছে (চ্যানেল পরিচিতি)",
    "ig_id": "18182492698401385",
    "ig_url": "https://www.instagram.com/reel/DgcQFYEhn-V/",
-   "views": 12,
+   "views": 26,
    "likes": 0,
-   "comments": 2,
+   "comments": 3,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 208,
+   "fb_plays": 209,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 1,
+   "ig_views": 2,
    "ig_reach": 1,
    "ig_likes": 1,
    "ig_comments": 0,
@@ -210,9 +210,9 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 2,
     "limit": 20,
-    "pct": 0,
+    "pct": 10,
     "hit": false,
     "learned": false
    },
