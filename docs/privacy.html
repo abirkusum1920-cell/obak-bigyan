@@ -16,6 +16,12 @@ and read the channel's own analytics.</li>
 <h2>Storage and security</h2>
 <p>The OAuth refresh token is stored encrypted as a GitHub Actions secret, accessible only to the owner.
 The owner can revoke access at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
+<p>The only YouTube data the app keeps is: (a) the IDs of comments it has already answered, so it never replies twice
+(no comment text, names or other viewer data are kept), and (b) a short weekly summary of the channel's own aggregate
+statistics (views, watch time, likes, new subscribers) prepared for the owner. Data is not shared with anyone else.</p>
+<h2>Deleting data</h2>
+<p>When access is revoked, the app stops working immediately and the stored token becomes useless. The owner can delete
+all stored items at any time; to ask for any deletion, write to abirkusum1920@gmail.com.</p>
 <h2>Google and YouTube policies</h2>
 <p>The app uses YouTube API Services. By using this app you are also subject to the
 <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
