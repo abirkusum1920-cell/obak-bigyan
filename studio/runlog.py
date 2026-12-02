@@ -42,6 +42,13 @@ def save(items):
 
 def reason_from(log_text):
     tail = log_text[-6000:]
+    # কোডের ভুলে থামলে (Traceback) সেটাই আসল কারণ — আগের কোনো সাময়িক Gemini সতর্কবার্তা নয়
+    if "Traceback (most recent call last)" in tail:
+        last = [l.strip() for l in tail.split("Traceback (most recent call last)")[-1].splitlines() if l.strip()]
+        err = next((l for l in reversed(last) if "Error" in l or "Exception" in l), last[-1] if last else "")
+        if "RESOURCE_EXHAUSTED" in err or "সব মডেল ব্যর্থ" in err:
+            return "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+        return "কোডে সমস্যা: " + err[:160]
     for needle, bn in REASONS:
         if needle in tail:
             return bn

@@ -68,13 +68,19 @@ def generate(prompt, *, json_mode=False, search=False, temperature=0.8, retries=
 
 
 def parse_json(text):
-    """মডেলের লেখা থেকে JSON বের করে।"""
+    """মডেলের লেখা থেকে JSON বের করে — সবসময় একটা dict ফেরত দেয়।
+    (মডেল কখনো কখনো উত্তরটা [ {...} ] তালিকার ভেতরে মুড়ে দেয় — তখন ভেতরের dict নেওয়া হয়)"""
     t = text.strip()
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
     try:
-        return json.loads(t)
+        out = json.loads(t)
     except json.JSONDecodeError:
         m = re.search(r"\{.*\}", t, re.S)
-        if m:
-            return json.loads(m.group(0))
-        raise
+        if not m:
+            raise
+        out = json.loads(m.group(0))
+    if isinstance(out, list):
+        out = next((x for x in out if isinstance(x, dict)), {})
+    if not isinstance(out, dict):
+        out = {}
+    return out
