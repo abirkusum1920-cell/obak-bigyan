@@ -54,6 +54,12 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: মিউজিক ক্যাশে
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/obak-music
+          key: obak-music-v1
+
       - name: Python প্যাকেজ
         run: pip install -q -r requirements.txt
 

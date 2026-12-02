@@ -152,7 +152,15 @@ def produce(kind, category, topic, voice, dry=False):
     log("🎵 ধাপ ৬: মিউজিক আর সাউন্ড এফেক্ট...")
     starts = [sum(durs[:i]) for i in range(1, len(durs))]
     user_track = music.pick_user_track()
-    mpath = user_track or music.make(total + 1, starts, work / "music.wav", seed=random.randint(0, 10 ** 6))
+    music_names = []
+    mpath = user_track
+    if not mpath and not dry:
+        from . import music_library
+        moods = [s.get("mood", "wonder") for s in scenes]
+        mpath, music_names = music_library.build(moods, durs, work / "music_real.wav",
+                                                 max_segments=3 if kind == "short" else 10)
+    if not mpath:
+        mpath = music.make(total + 1, starts, work / "music.wav", seed=random.randint(0, 10 ** 6))
     audio = render.build_audio(voice_files, durs, mpath, work / "audio.m4a", work)
 
     # ৮. চূড়ান্ত MP4
@@ -177,6 +185,7 @@ def produce(kind, category, topic, voice, dry=False):
                   if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
     desc = (seo.get("description", "") + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
             + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
+            + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
             + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
     opts = [t for t in script.get("title_options", []) if t]
     pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"

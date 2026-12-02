@@ -272,8 +272,8 @@ def build_audio(voice_files, durations, music_path, out_path, workdir):
     voice = workdir / "voice.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(voice)])
     # মিউজিক কণ্ঠের নিচে নিচু থাকবে (ducking), শেষে জোর সমান করা
-    fc = ("[0:a]asplit=2[v][sc];[1:a]volume=0.32[m];"
-          "[m][sc]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=350[md];"
+    fc = ("[0:a]asplit=2[v][sc];[1:a]volume=0.62[m];"
+          "[m][sc]sidechaincompress=threshold=0.03:ratio=7:attack=20:release=450:makeup=1[md];"
           "[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice), "-stream_loop", "-1", "-i", str(music_path),
          "-filter_complex", fc, "-map", "[out]", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", str(out_path)])
