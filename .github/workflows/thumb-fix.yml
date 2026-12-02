@@ -14,6 +14,9 @@ on:
         type: string
         default: "-"
 
+permissions:
+  contents: write
+
 jobs:
   fix:
     runs-on: ubuntu-latest
@@ -39,7 +42,9 @@ jobs:
         run: |
           gh release download "$REL" -R "${{ github.repository }}" --pattern "*.mp4" -D dl
           python -m studio.fix_thumb "$(ls dl/*.mp4 | head -1)" "$TITLE" "$VID"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: thumbnail
-          path: thumbnail_new.jpg
+      - name: নমুনা Releases-এ রাখা
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete thumb-preview -y --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create thumb-preview -R "${{ github.repository }}" --title "🖼️ থাম্বনেইলের নমুনা" --notes "শেষ তৈরি থাম্বনেইল" thumbnail_new.jpg
