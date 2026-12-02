@@ -28,6 +28,10 @@ on:
         type: choice
         options: [male, female]
         default: male
+      trigger:
+        description: "কে চালাল (auto = Google ঘড়ি নিজে থেকে; হাতে চালালে এটা বদলাবেন না)"
+        type: string
+        default: "manual"
 
 permissions:
   contents: write
@@ -142,6 +146,8 @@ jobs:
 
       - name: ফলাফল নিয়ন্ত্রণ কেন্দ্রে লেখা ও বিষয় মনে রাখা
         if: always()
+        env:
+          IN_TRIGGER: ${{ inputs.trigger }}
         run: |
           python -m studio.runlog --status "${{ job.status }}" --log run.log || true
           git config user.name "obak-bigyan-bot"

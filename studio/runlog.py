@@ -73,7 +73,8 @@ def main():
 
     rec = {
         "time": datetime.now(IST).strftime("%Y-%m-%d %H:%M"),
-        "trigger": "নিজে থেকে" if os.environ.get("GITHUB_EVENT_NAME") == "schedule" else "হাতে চালানো",
+        "trigger": "নিজে থেকে" if (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+                                   or os.environ.get("IN_TRIGGER") == "auto") else "হাতে চালানো",
         "kind": info.get("kind") or os.environ.get("RUN_KIND", "short"),
         "title": info.get("title", ""),
         "series": info.get("series", ""),
