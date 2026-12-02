@@ -51,6 +51,10 @@ def account():
     j = _ok(requests.get(f"{GRAPH}/me", timeout=30, params={
         "fields": "id,name,instagram_business_account{id,username,followers_count,media_count}",
         "access_token": token()}), "Instagram অ্যাকাউন্ট খোঁজা")
+    from studio.facebook import PAGE_ID
+    if PAGE_ID and str(j.get("id")) != PAGE_ID:
+        raise IGError(f"ভুল পেজের চাবি বসানো আছে — এটা \"{j.get('name')}\" পেজের চাবি, অবাক বিজ্ঞানের নয়। "
+                      "কিছু পোস্ট করা হয়নি।")
     ig = j.get("instagram_business_account")
     if not ig:
         raise IGError("পেজের সাথে কোনো Instagram Professional অ্যাকাউন্ট জোড়া পাওয়া যায়নি "

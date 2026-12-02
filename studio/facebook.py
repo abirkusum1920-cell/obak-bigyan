@@ -12,6 +12,8 @@ from pathlib import Path
 import requests
 
 GRAPH = "https://graph.facebook.com/v21.0"
+# নিরাপত্তা: ভুল পেজের চাবি বসলে অন্য পেজে যেন কিছু পোস্ট না হয়
+PAGE_ID = os.environ.get("FB_PAGE_ID", "1567904266397053")
 
 
 class FBError(RuntimeError):
@@ -39,6 +41,9 @@ def _ok(r, what):
 def page():
     j = _ok(requests.get(f"{GRAPH}/me", params={"fields": "id,name,fan_count,followers_count,link",
                                                  "access_token": token()}, timeout=30), "পেজ তথ্য")
+    if PAGE_ID and str(j.get("id")) != PAGE_ID:
+        raise FBError(f"ভুল পেজের চাবি বসানো আছে — এটা \"{j.get('name')}\" পেজের চাবি, অবাক বিজ্ঞানের নয়। "
+                      "কিছু পোস্ট করা হয়নি। FB_PAGE_TOKEN-এ অবাক বিজ্ঞান পেজের চাবি বসান।")
     return j
 
 
