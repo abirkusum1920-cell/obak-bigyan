@@ -44,6 +44,11 @@ def pick_topic(kind, category, topic, use_trends=False):
         now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
         if kind == "short":
             mode = "useful" if now.hour < 12 else "news"
+            # সপ্তাহে একবার করে বিশেষ তাক: বুধবার সকাল = বিজ্ঞানীদের কাহিনি, শনিবার বিকেল = পুরাণের কল্পনা ও বিজ্ঞান
+            if now.weekday() == 2 and now.hour < 12:
+                mode, want = "scientist", "science"
+            elif now.weekday() == 5 and now.hour >= 12:
+                mode, want = "myth", "science"
         else:
             mode = "news" if now.isocalendar()[1] % 2 else "useful"
         t = trends.pick(kind, want, load_used(), mode=mode)
@@ -104,7 +109,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         log("🔍 ধাপ ১: গবেষণা চলছে...")
         from . import trends
         brief = dict(trends.LAST)
-        notes, sources = writer.research(topic, category, context=brief.get("trend", ""))
+        notes, sources = writer.research(topic, category, context=brief.get("trend", ""), mode=brief.get("mode", ""))
         log(f"   উৎস পাওয়া গেছে: {len(sources)}টা")
         log("✍️ ধাপ ২: স্ক্রিপ্ট লেখা হচ্ছে...")
         script = writer.write_script(topic, category, kind, notes, brief=brief)
@@ -134,6 +139,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     # সিরিজ ও পর্ব নম্বর (দর্শক পরের পর্বের জন্য ফলো করে)
     names = config.SERIES.get(category, config.SERIES["science"])
     series = script.get("series") if script.get("series") in names else names[0]
+    forced = {"scientist": "বিজ্ঞানীদের অবাক কাহিনি", "myth": "পুরাণের কল্পনা, আজকের বিজ্ঞান"}.get(brief.get("mode"))
+    if forced:
+        series = forced
     sstate = Path("state/series.json")
     try:
         counts = json.loads(sstate.read_text(encoding="utf-8"))

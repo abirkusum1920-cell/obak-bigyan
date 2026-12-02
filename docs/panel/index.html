@@ -209,7 +209,7 @@ function render(){
     return `<div class="v ${k}">
       <span class="badge ${k}">${esc(r.stage||"")}</span>
       <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
-      ${r.mode?`<div class="m">${r.mode==="news"?"📰 ধরন: আজকের ঘটনার বিজ্ঞান":"💡 ধরন: আজই কাজে লাগবে"}${r.hook?` · শুরু: "${esc(r.hook)}"`:""}</div>`:""}
+      ${r.mode?`<div class="m">${({news:"📰 ধরন: আজকের ঘটনার বিজ্ঞান",useful:"💡 ধরন: আজই কাজে লাগবে",scientist:"👩‍🔬 ধরন: বিজ্ঞানীদের কাহিনি",myth:"🏛️ ধরন: পুরাণের কল্পনা, আজকের বিজ্ঞান"})[r.mode]||r.mode}${r.hook?` · শুরু: "${esc(r.hook)}"`:""}</div>`:""}
       ${r.voice?`<div class="m">🎙️ কণ্ঠ: ${/ব্যাকআপ/.test(r.voice)?"⚠️ ":"✅ "}${esc(r.voice)}</div>`:""}
       ${r.series?`<div class="m">📚 সিরিজ: ${esc(r.series)}${r.episode?` · পর্ব ${bn(r.episode)}`:""}</div>`:""}
       <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}${fbs}${igs}</div>
