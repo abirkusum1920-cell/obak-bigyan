@@ -1,6 +1,12 @@
 name: "🎬 ভিডিও তৈরি করুন"
 
 on:
+  schedule:
+    # রোজ ২টো Shorts (সময় ভারতীয়): সকাল ৬টা আর বিকেল ৪টে — সিস্টেম পালা করে ১টা বিজ্ঞান, ১টা AI বাছে
+    - cron: "30 0 * * *"
+    - cron: "30 10 * * *"
+    # প্রতি রবিবার সকাল ৭টায় বড় ভিডিও
+    - cron: "30 1 * * 0"
   workflow_dispatch:
     inputs:
       kind:
@@ -61,7 +67,10 @@ jobs:
           IN_TOPIC: ${{ inputs.topic }}
           IN_VOICE: ${{ inputs.voice }}
         run: |
-          python -m studio.main --kind "$IN_KIND" --category "$IN_CATEGORY" --topic "$IN_TOPIC" --voice "$IN_VOICE"
+          KIND="${IN_KIND:-short}"; CAT="${IN_CATEGORY:-auto}"; VOICE="${IN_VOICE:-male}"
+          if [ "${{ github.event.schedule }}" = "30 1 * * 0" ]; then KIND=long; fi
+          echo "ধরন: $KIND | বিভাগ: $CAT | কণ্ঠ: $VOICE"
+          python -m studio.main --kind "$KIND" --category "$CAT" --topic "$IN_TOPIC" --voice "$VOICE"
 
       - name: ফলাফল Releases-এ রাখা (ফোন থেকে ডাউনলোডের জন্য)
         env:
