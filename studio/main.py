@@ -26,10 +26,22 @@ def load_used():
     return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else []
 
 
-def pick_topic(kind, category, topic):
+def pick_topic(kind, category, topic, use_trends=False):
     if topic:
         return topic.strip(), (category if category != "auto" else "science")
     data = json.loads(TOPICS.read_text(encoding="utf-8"))
+    if use_trends:
+        # পালা: আগের ভিডিওর উল্টো বিভাগ (রোজ ১টা বিজ্ঞান, ১টা AI)
+        want = category
+        if category == "auto":
+            last = load_used()[-1:] or [""]
+            ai_words = ("AI", "এআই", "ChatGPT", "Gemini", "রোবট", "কম্পিউটার")
+            was_ai = any(w in last[0] for w in ai_words)
+            want = "science" if was_ai else "ai"
+        from . import trends
+        t = trends.pick(kind, want, load_used())
+        if t:
+            return t, want
     used = set(load_used())
     pool = [t for t in data[kind] if t["topic"] not in used and (category == "auto" or t["category"] == category)]
     if not pool:
@@ -58,7 +70,7 @@ def slugify(s):
 
 def produce(kind, category, topic, voice, dry=False):
     f = config.FORMATS[kind]
-    topic, category = pick_topic(kind, category, topic)
+    topic, category = pick_topic(kind, category, topic, use_trends=not dry)
     log(f"\n🎬 বিষয়: {topic}  |  ধরন: {kind}  |  বিভাগ: {category}")
     stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y%m%d-%H%M")
     outdir = config.OUT / f"{stamp}-{kind}-{slugify(topic)}"
@@ -166,7 +178,10 @@ def produce(kind, category, topic, voice, dry=False):
     desc = (seo.get("description", "") + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
             + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
             + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
+    opts = [t for t in script.get("title_options", []) if t]
     pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"
+            + (("🔁 বিকল্প টাইটেল:\n" + "\n".join(f"- {t}" for t in opts) + "\n\n") if opts else "")
+            + 
             f"📝 বর্ণনা (কপি করে YouTube-এ দিন):\n{desc}\n\n"
             f"🔑 কিওয়ার্ড:\n{', '.join(seo.get('keywords', []))}\n\n"
             f"📌 পিন করার কমেন্ট:\n{seo.get('pinned_comment', '')}\n\n"
