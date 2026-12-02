@@ -1,15 +1,35 @@
 {
- "updated": "2026-12-02 18:09",
+ "updated": "2026-12-02 21:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 0.0,
-   "fb_plays_avg": 23.0,
-   "ig_views_avg": 1.0,
-   "score": 12.0
+   "views_avg": 4.0,
+   "fb_plays_avg": 124.0,
+   "ig_views_avg": 8.0,
+   "score": 70.0
   }
  },
  "hooks": [],
- "mode_scores": {}
+ "mode_scores": {},
+ "shorts_week": [
+  {
+   "video_id": "VDaQlcG6prM",
+   "topic": "চ্যানেল পরিচিতি",
+   "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
+   "mode": "",
+   "series": "",
+   "retention": null,
+   "views": 38
+  },
+  {
+   "video_id": "6bESBLvBMqU",
+   "topic": "AI Hallucination: এআই কেন আত্মবিশ্বাসের সাথে একদম নিখুঁত মিথ্যা তথ্য বানিয়ে ফেলে?",
+   "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
+   "mode": "",
+   "series": "AI-এর অবাক কাণ্ড",
+   "retention": null,
+   "views": 4
+  }
+ ]
 }
