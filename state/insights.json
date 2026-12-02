@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02 21:09",
+ "updated": "2026-12-03 00:19",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 4.0,
-   "fb_plays_avg": 124.0,
-   "ig_views_avg": 8.0,
-   "score": 70.0
+   "views_avg": 10.0,
+   "fb_plays_avg": 206.0,
+   "ig_views_avg": 21.0,
+   "score": 123.5
   }
  },
  "hooks": [],
@@ -20,7 +20,7 @@
    "mode": "",
    "series": "",
    "retention": null,
-   "views": 38
+   "views": 43
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -29,7 +29,7 @@
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 4
+   "views": 10
   }
  ]
 }
