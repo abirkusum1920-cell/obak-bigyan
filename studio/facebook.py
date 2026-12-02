@@ -76,6 +76,47 @@ def status(video_id):
     return j
 
 
+PLAY_KEYS = ["fb_reels_total_plays", "blue_reels_play_count", "total_video_views", "total_video_plays"]
+REACH_KEYS = ["post_impressions_unique", "total_video_impressions_unique", "fb_reels_replay_count"]
+
+
+def video_stats(video_id):
+    """একটা ভিডিও/Reel-এর হিসাব: plays, reach, likes, comments, shares (যা পাওয়া যায়)।"""
+    out = {}
+    try:
+        j = requests.get(f"{GRAPH}/{video_id}/video_insights", timeout=30,
+                         params={"access_token": token()}).json()
+        vals = {m.get("name"): (m.get("values") or [{}])[0].get("value") for m in j.get("data", [])}
+        for k in PLAY_KEYS:
+            if isinstance(vals.get(k), (int, float)):
+                out["plays"] = int(vals[k])
+                break
+        for k in REACH_KEYS[:2]:
+            if isinstance(vals.get(k), (int, float)):
+                out["reach"] = int(vals[k])
+                break
+        lk = vals.get("post_video_likes_by_reaction_type")
+        if isinstance(lk, dict):
+            out["likes"] = int(sum(v for v in lk.values() if isinstance(v, (int, float))))
+        sa = vals.get("post_video_social_actions") or vals.get("post_video_social_actions_count_unique")
+        if isinstance(sa, dict):
+            out["shares"] = int(sa.get("SHARE", sa.get("share", 0)) or 0)
+            out.setdefault("comments", int(sa.get("COMMENT", sa.get("comment", 0)) or 0))
+        out["_metrics"] = sorted(k for k in vals if k)
+    except Exception as e:
+        out["_err"] = str(e)[:120]
+    try:
+        j = requests.get(f"{GRAPH}/{video_id}", timeout=30, params={
+            "fields": "likes.summary(true).limit(0),comments.summary(true).limit(0)", "access_token": token()}).json()
+        if "likes" in j:
+            out["likes"] = j["likes"].get("summary", {}).get("total_count", out.get("likes", 0))
+        if "comments" in j:
+            out["comments"] = j["comments"].get("summary", {}).get("total_count", out.get("comments", 0))
+    except Exception:
+        pass
+    return out
+
+
 def caption(info, yt_url=""):
     desc = info.get("description", "")
     parts = [info.get("title", "")]
@@ -130,6 +171,7 @@ if __name__ == "__main__":
                         "fields": "status,permalink_url,published,length", "access_token": token()}), "ভিডিও"), ensure_ascii=False))
                 except FBError as e:
                     print("   ভিডিও অবস্থা দেখা গেল না:", e)
+                print("   হিসাব:", json.dumps(video_stats(vid), ensure_ascii=False))
             try:
                 dt = requests.get(f"{GRAPH}/debug_token", timeout=30, params={
                     "input_token": token(), "access_token": token()}).json().get("data", {})
