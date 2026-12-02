@@ -4,8 +4,7 @@ on:
   workflow_run:
     workflows: ["🎬 ভিডিও তৈরি করুন", "💬 কমেন্টের উত্তর", "⏯️ অটো পোস্ট চালু / বন্ধ"]
     types: [completed]
-  schedule:
-    - cron: "45 */6 * * *"
+  # সময়সূচি এখন Google Apps Script ঘড়ি চালায় (tools/ghori.gs) — GitHub-এর নিজের ঘড়ি নতুন রিপোতে চলছিল না
   workflow_dispatch:
 
 permissions:

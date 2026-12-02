@@ -1,9 +1,7 @@
 name: "💬 কমেন্টের উত্তর"
 
 on:
-  schedule:
-    # প্রতি ৩ ঘণ্টায়
-    - cron: "15 */3 * * *"
+  # সময়সূচি এখন Google Apps Script ঘড়ি চালায় (tools/ghori.gs) — GitHub-এর নিজের ঘড়ি নতুন রিপোতে চলছিল না
   workflow_dispatch:
 
 permissions:
