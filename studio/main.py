@@ -99,7 +99,6 @@ def produce(kind, category, topic, voice, dry=False):
 
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
-    voice_name = config.VOICES.get(voice, voice)
     pad = 0.35 if kind == "short" else 0.6
     voice_files, speech, durs = [], [], []
     for i, s in enumerate(scenes):
@@ -108,7 +107,7 @@ def produce(kind, category, topic, voice, dry=False):
             from .testdata import fake_voice
             sd = fake_voice(s["narration"], vf)
         else:
-            sd = tts.speak(s["narration"], voice_name, vf)
+            sd = tts.speak(s["narration"], voice, vf)
         voice_files.append(vf)
         speech.append(sd)
         durs.append(sd + pad)
@@ -196,7 +195,7 @@ def main():
     ap.add_argument("--kind", default="short", choices=["short", "long"])
     ap.add_argument("--category", default="auto")
     ap.add_argument("--topic", default="")
-    ap.add_argument("--voice", default="female")
+    ap.add_argument("--voice", default="male")
     ap.add_argument("--dry", action="store_true", help="ইন্টারনেট ছাড়া পরীক্ষা")
     a = ap.parse_args()
     try:

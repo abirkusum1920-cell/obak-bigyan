@@ -20,8 +20,8 @@ on:
       voice:
         description: "কণ্ঠ"
         type: choice
-        options: [female, male]
-        default: female
+        options: [male, female]
+        default: male
 
 permissions:
   contents: write
@@ -55,6 +55,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          MALE_VOICE: ${{ vars.MALE_VOICE }}
           IN_KIND: ${{ inputs.kind }}
           IN_CATEGORY: ${{ inputs.category }}
           IN_TOPIC: ${{ inputs.topic }}

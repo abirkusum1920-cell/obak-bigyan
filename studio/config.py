@@ -17,9 +17,11 @@ GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest,gemini-2.5-flash-lite").split(",") if m.strip()]
 
 # বাংলা কণ্ঠ (Microsoft Edge-এর ফ্রি নিউরাল কণ্ঠ)
+# প্রতিটা কণ্ঠের জন্য: আগে Gemini-TTS, না চললে Edge কণ্ঠ
+MALE_VOICE = os.environ.get("MALE_VOICE", "Charon").strip() or "Charon"
 VOICES = {
-    "female": "bn-IN-TanishaaNeural",
-    "male": "bn-IN-BashkarNeural",
+    "male": [("gemini", MALE_VOICE), ("edge", "bn-IN-BashkarNeural")],
+    "female": [("gemini", "Kore"), ("edge", "bn-IN-TanishaaNeural")],
 }
 
 FPS = 30
