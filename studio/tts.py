@@ -59,7 +59,11 @@ def gemini_speak(text, voice_name, path):
                                 "-ar", "44100", "-b:a", "192k", str(path)], check=True)
                 pcm.unlink(missing_ok=True)
                 return duration(path)
-            last = f"{model}: HTTP {r.status_code} {r.text[:200]}"
+            last = f"{model}: HTTP {r.status_code} {r.text[:300]}"
+            daily = r.status_code == 429 and ("PerDay" in r.text or "per day" in r.text.lower() or "_requests" in r.text)
+            if daily:
+                print(f"  [কণ্ঠ] {model}: আজকের ফ্রি সীমা শেষ — পরের মডেল")
+                break
             if r.status_code == 429 or r.status_code >= 500:
                 wait = 25 * (attempt + 1)
                 print(f"  [কণ্ঠ] সীমা/ব্যস্ত — {wait} সেকেন্ড পরে আবার ({model})")
@@ -99,3 +103,78 @@ def speak(text, voice, path):
             last = e
             print(f"  [কণ্ঠ] {engine}:{name} ব্যর্থ — বিকল্প চেষ্টা করছি ({str(e)[:150]})")
     raise RuntimeError(f"কণ্ঠ তৈরি হলো না: {last}")
+
+
+def split_by_silence(audio, texts, workdir):
+    """একটানা পুরো কণ্ঠকে দৃশ্য অনুযায়ী টুকরো করে (চুপ থাকার জায়গা খুঁজে)।
+    ফেরত: প্রতিটা দৃশ্যের mp3 আর দৈর্ঘ্য।"""
+    import re
+    total = duration(audio)
+    p = subprocess.run(["ffmpeg", "-i", str(audio), "-af", "silencedetect=noise=-38dB:d=0.25", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", p.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", p.stderr)]
+    gaps = [((a + b) / 2, b - a) for a, b in zip(starts, ends) if 0.3 < a < total - 0.3]
+    weights = [max(1, len(t)) for t in texts]
+    cum, acc = [], 0
+    for w in weights[:-1]:
+        acc += w
+        cum.append(total * acc / sum(weights))
+    cuts, used = [], set()
+    for target in cum:  # প্রত্যাশিত জায়গার কাছের সবচেয়ে লম্বা নীরবতা
+        best = None
+        for i, (mid, length) in enumerate(gaps):
+            if i in used or (cuts and mid <= cuts[-1] + 0.5):
+                continue
+            score = abs(mid - target) - length * 3
+            if abs(mid - target) < total * 0.12 and (best is None or score < best[0]):
+                best = (score, i, mid)
+        if best:
+            used.add(best[1])
+            cuts.append(best[2])
+        else:
+            cuts.append(max(target, (cuts[-1] + 0.5) if cuts else target))
+    bounds = [0.0] + cuts + [total]
+    files, durs = [], []
+    for i in range(len(texts)):
+        a, b = bounds[i], bounds[i + 1]
+        out = workdir / f"voice{i:02d}.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", str(audio),
+                        "-c:a", "libmp3lame", "-b:a", "192k", str(out)], check=True)
+        files.append(out)
+        durs.append(duration(out))
+    return files, durs
+
+
+def speak_all(texts, voice, workdir, chunk=6):
+    """পুরো স্ক্রিপ্ট কম অনুরোধে (Shorts-এ ১টা) — Gemini-র দৈনিক ফ্রি সীমা বাঁচাতে।
+    না পারলে দৃশ্য ধরে ধরে বিকল্প কণ্ঠে।"""
+    plan = config.VOICES.get(voice) or [tuple(voice.split(":", 1))]
+    engine, name = plan[0]
+    if engine == "gemini":
+        try:
+            files, durs = [], []
+            for c in range(0, len(texts), chunk):
+                part = texts[c:c + chunk]
+                joined = "\n\n...\n\n".join(t.strip() for t in part)
+                full = workdir / f"voice_full{c:02d}.mp3"
+                gemini_speak(joined, name, full)
+                sub = workdir / f"split{c:02d}"
+                sub.mkdir(exist_ok=True)
+                f, d = split_by_silence(full, part, sub)
+                for j, (ff, dd) in enumerate(zip(f, d)):
+                    target = workdir / f"voice{c + j:02d}.mp3"
+                    ff.replace(target)
+                    files.append(target)
+                    durs.append(dd)
+            print(f"  [কণ্ঠ] Gemini {name} ✓ ({len(texts)}টা দৃশ্য, {-(-len(texts) // chunk)}টা অনুরোধে)")
+            return files, durs
+        except Exception as e:
+            print(f"  [কণ্ঠ] Gemini কণ্ঠ এখন পাওয়া গেল না — বিকল্প কণ্ঠ ব্যবহার হচ্ছে ({str(e)[:200]})")
+    files, durs = [], []
+    for i, t in enumerate(texts):
+        p = workdir / f"voice{i:02d}.mp3"
+        fb = [x for x in plan if x[0] == "edge"] or [("edge", "bn-IN-BashkarNeural")]
+        durs.append(edge_speak(t, fb[0][1], p))
+        files.append(p)
+    return files, durs

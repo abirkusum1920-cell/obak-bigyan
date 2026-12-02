@@ -100,17 +100,14 @@ def produce(kind, category, topic, voice, dry=False):
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
     pad = 0.35 if kind == "short" else 0.6
-    voice_files, speech, durs = [], [], []
-    for i, s in enumerate(scenes):
-        vf = work / f"voice{i:02d}.mp3"
-        if dry:
-            from .testdata import fake_voice
-            sd = fake_voice(s["narration"], vf)
-        else:
-            sd = tts.speak(s["narration"], voice, vf)
-        voice_files.append(vf)
-        speech.append(sd)
-        durs.append(sd + pad)
+    texts = [s["narration"] for s in scenes]
+    if dry:
+        from .testdata import fake_voice
+        voice_files = [work / f"voice{i:02d}.mp3" for i in range(len(texts))]
+        speech = [fake_voice(t, vf) for t, vf in zip(texts, voice_files)]
+    else:
+        voice_files, speech = tts.speak_all(texts, voice, work)
+    durs = [sd + pad for sd in speech]
     total = sum(durs)
     log(f"   মোট দৈর্ঘ্য: {total:.1f} সেকেন্ড")
 
