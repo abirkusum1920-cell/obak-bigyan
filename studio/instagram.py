@@ -139,13 +139,15 @@ def _container_url(ig, video_url, cap, thumb_ms):
 
 def post_reel(video_path, cap, thumb_ms=2000, video_url=""):
     ig = account()
-    try:
+    # পাবলিক লিংক থাকলে সেটাই আগে (পরীক্ষায় এটা কাজ করেছে); না হলে সরাসরি আপলোড
+    if video_url:
+        try:
+            cid = _container_url(ig, video_url, cap, thumb_ms)
+        except IGError as e:
+            print(f"⚠️ লিংক থেকে হয়নি ({e}) — এবার সরাসরি আপলোড করে দেখছি")
+            cid = _container_upload(ig, video_path, cap, thumb_ms)
+    else:
         cid = _container_upload(ig, video_path, cap, thumb_ms)
-    except IGError as e:
-        if not video_url:
-            raise
-        print(f"⚠️ সরাসরি আপলোড হয়নি ({e}) — এবার পাবলিক লিংক থেকে চেষ্টা করছি")
-        cid = _container_url(ig, video_url, cap, thumb_ms)
     pub = _ok(requests.post(f"{GRAPH}/{ig['id']}/media_publish", timeout=60, data={
         "creation_id": cid, "access_token": token()}), "Reel প্রকাশ")
     mid = pub["id"]
@@ -236,6 +238,13 @@ def check():
         print("✅ দরকারি সব অনুমতি আছে" if not miss else "⚠️ এই অনুমতিগুলো নেই: " + ", ".join(miss))
     except Exception as e:
         print("⚠️ মেয়াদ দেখা গেল না:", e)
+    try:
+        j = requests.get(f"{GRAPH}/{ig['id']}/media", timeout=30, params={
+            "fields": "id,permalink,timestamp", "limit": 5, "access_token": token()}).json()
+        for m in j.get("data", []):
+            print(f"   সাম্প্রতিক পোস্ট: {m.get('id')} {m.get('permalink')} {m.get('timestamp')}")
+    except Exception:
+        pass
     mid = os.environ.get("IG_MEDIA_ID", "").strip()
     if mid:
         print("   হিসাব:", json.dumps(media_stats(mid), ensure_ascii=False))
