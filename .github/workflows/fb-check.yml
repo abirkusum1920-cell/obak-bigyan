@@ -28,7 +28,6 @@ jobs:
           FB_VIDEO_ID: ${{ inputs.video_id }}
         run: |
           python -m studio.facebook check
-          if [ -n "$FB_VIDEO_ID" ]; then python scripts/fbdbg.py; fi
       - name: পুরোনো ভিডিও পোস্ট (চাইলে)
         if: inputs.release != ''
         env:

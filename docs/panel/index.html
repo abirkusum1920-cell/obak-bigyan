@@ -28,7 +28,7 @@ th{white-space:nowrap}
 .c-next{background:#fff8d9;border-color:#f0dc8a}
 .c-ctrl{background:#ffefe2;border-color:#f5c7a1}
 .c-list{background:#e9f8ee;border-color:#ade0bf}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .stat{background:#fff;border-radius:12px;padding:12px 6px;text-align:center;border:1px solid #d9ccf3}
 .stat b{display:block;font-size:28px;font-weight:800;color:#4a2a9a}
 .stat span{font-size:14px;color:var(--mut);font-weight:600}
@@ -176,17 +176,19 @@ function render(){
   if(!d.yt_ok){const e=document.getElementById("err");e.style.display="block";e.textContent="YouTube সংযোগে সমস্যা: "+d.yt_error;}
   document.getElementById("counts").innerHTML=counts(d.runs||[]);
   const c=d.channel||{};
-  document.getElementById("chan").innerHTML=[["সাবস্ক্রাইবার",c.subscribers],["মোট ভিউ",c.views],["ভিডিও",c.videos]].map(([l,v])=>`<div class="stat"><b>${bn(v)}</b><span>${l}</span></div>`).join("");
+  const fp=d.fb_page||{};
+  document.getElementById("chan").innerHTML=[["YouTube সাবস্ক্রাইবার",c.subscribers],["YouTube মোট ভিউ",c.views],["YouTube ভিডিও",c.videos],["Facebook ফলোয়ার",fp.followers]].map(([l,v])=>`<div class="stat"><b>${bn(v)}</b><span>${l}</span></div>`).join("");
   document.getElementById("next").innerHTML=nextRuns();
   const f=runs.filter(r=>FILTER==="all"||(FILTER==="up"&&r.video_id&&!r.problem)||(FILTER==="bad"&&cls(r)==="bad")||(FILTER==="made"&&!r.video_id&&cls(r)!=="bad"));
   document.getElementById("list").innerHTML=f.length?f.map(r=>{
     const k=cls(r);
     const kind=r.kind==="long"?"বড় ভিডিও":"Short";
-    const stats=r.video_id&&r.views!=null?` · 👁️ ${bn(r.views)} · 👍 ${bn(r.likes)} · 💬 ${bn(r.comments)}`:"";
+    const stats=r.video_id&&r.views!=null?`<br>▶️ YouTube: 👁️ ${bn(r.views)} · 👍 ${bn(r.likes)} · 💬 ${bn(r.comments)}`:"";
+    const fbs=r.fb_id?`<br>📘 Facebook: ${r.fb_plays!=null?`▶️ ${bn(r.fb_plays)} বার চলেছে · `:""}${r.fb_reach!=null?`👥 ${bn(r.fb_reach)} জন · `:""}👍 ${bn(r.fb_likes)} · 💬 ${bn(r.fb_comments)}`:"";
     return `<div class="v ${k}">
       <span class="badge ${k}">${esc(r.stage||"")}</span>
       <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
-      <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}</div>
+      <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}${fbs}</div>
       ${r.now?`<div class="now">${r.problem?"⛔":"🌐"} এখন: ${esc(r.now)}</div>`:""}
       ${r.error?`<div class="err">কারণ: ${esc(r.error)}</div>`:""}
       ${r.fb_note?`<div class="err" style="color:#b26a00">📘 ${esc(r.fb_note)}</div>`:""}

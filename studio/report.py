@@ -28,12 +28,59 @@ def slot(published):
     return "সকাল (৫–১১টা)" if 5 <= h < 12 else "দুপুর–বিকেল (১২–৫টা)" if 12 <= h < 18 else "সন্ধ্যা–রাত"
 
 
+def facebook_section(start, end):
+    """Facebook পেজের হিসাব আর কোন সময়ের Reel বেশি চলছে।"""
+    import json
+    import os
+    out = ["# 📘 Facebook পেজ"]
+    if not os.environ.get("FB_PAGE_TOKEN"):
+        return out + ["Facebook চাবি পাওয়া যায়নি।"]
+    try:
+        from studio import facebook
+        pg = facebook.page()
+        out.append(f"**ফলোয়ার:** {pg.get('followers_count', 0)}")
+        try:
+            runs = json.load(open("state/videos.json", encoding="utf-8"))
+        except Exception:
+            runs = []
+        fb_runs = [r for r in runs if r.get("fb_id")]
+        week = [r for r in fb_runs if r.get("time", "")[:10] >= start.isoformat()]
+        groups, no_plays = {}, False
+        out.append(f"\n## এই সপ্তাহের Reel/ভিডিও ({len(week)}টা)")
+        for r in fb_runs:
+            st = facebook.video_stats(r["fb_id"])
+            r["_fb"] = st
+            if "plays" not in st:
+                no_plays = True
+        for r in sorted(week, key=lambda x: -(x["_fb"].get("plays") or 0))[:10]:
+            st = r["_fb"]
+            pl = f"▶️ {st['plays']} বার" if "plays" in st else ""
+            out.append(f"- {pl} 👍{st.get('likes', 0)} 💬{st.get('comments', 0)} — "
+                       f"[{r.get('title', '')[:60]}]({r.get('fb_url', '')}) ({r.get('time', '')})")
+        recent = [r for r in fb_runs if r.get("time", "")[:10] >= (end - timedelta(days=30)).isoformat()]
+        for r in recent:
+            h = int(r["time"][11:13])
+            k = "সকাল (৫–১১টা)" if 5 <= h < 12 else "দুপুর–বিকেল (১২–৫টা)" if 12 <= h < 18 else "সন্ধ্যা–রাত"
+            groups.setdefault(k, []).append(r["_fb"].get("plays", r["_fb"].get("likes", 0)) or 0)
+        out.append("\n## ⏰ Facebook-এ কোন সময়ে বেশি চলছে (গত ৩০ দিন)")
+        if no_plays:
+            out.append("⚠️ Reel কতবার চলেছে তা দেখার অনুমতি (read_insights) চাবিতে নেই — এখন লাইক দিয়ে তুলনা হচ্ছে।")
+        if sum(len(x) for x in groups.values()) < 6:
+            out.append("এখনো যথেষ্ট Reel নেই — ২–৩ সপ্তাহ পরে সঠিক তুলনা হবে।")
+        else:
+            for k, xs in sorted(groups.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+                out.append(f"- {k}: {len(xs)}টা, গড়ে **{sum(xs) // len(xs)}**")
+    except Exception as e:
+        out.append(f"⚠️ Facebook-এর হিসাব আনা যায়নি: {str(e)[:150]}")
+    return out
+
+
 def main():
     ch = youtube.my_channel()
     end = date.today()
     start = end - timedelta(days=7)
     lines = [f"# 📊 অবাক বিজ্ঞান — সাপ্তাহিক হিসাব ({start:%d/%m} থেকে {end:%d/%m})", "",
-             f"**মোট সাবস্ক্রাইবার:** {ch['subscribers']} · **মোট ভিউ:** {ch['views']} · **মোট ভিডিও:** {ch['videos']}", ""]
+             "# ▶️ YouTube", f"**মোট সাবস্ক্রাইবার:** {ch['subscribers']} · **মোট ভিউ:** {ch['views']} · **মোট ভিডিও:** {ch['videos']}", ""]
     try:
         a = youtube.analytics(start.isoformat(), end.isoformat())
         row = (a.get("rows") or [[0] * 6])[0]
@@ -71,6 +118,7 @@ def main():
     else:
         for k, xs in sorted(groups.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
             lines.append(f"- {k}: {len(xs)}টা ভিডিও, গড়ে **{sum(xs) // len(xs)}** ভিউ")
+    lines += [""] + facebook_section(start, end)
     lines.append("\n_এই হিসাব প্রতি রবিবার রাতে নিজে থেকে তৈরি হয়।_")
     text = "\n".join(lines)
     open("report.md", "w", encoding="utf-8").write(text)

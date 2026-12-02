@@ -65,6 +65,24 @@ def main():
     except youtube.YTError as e:
         data["yt_ok"] = False
         data["yt_error"] = str(e)[:200]
+    # Facebook-এর হিসাব (read_insights অনুমতি থাকলে plays/reach, না থাকলে likes/comments)
+    try:
+        import os
+        if os.environ.get("FB_PAGE_TOKEN"):
+            from studio import facebook
+            pg = facebook.page()
+            data["fb_page"] = {"name": pg.get("name"), "followers": pg.get("followers_count"),
+                               "link": pg.get("link")}
+            for r in data["runs"]:
+                if r.get("fb_id"):
+                    st = facebook.video_stats(r["fb_id"])
+                    for k in ("plays", "reach", "likes", "comments", "shares"):
+                        if k in st:
+                            r["fb_" + k] = st[k]
+                    if "_err" not in st and not st.get("_metrics"):
+                        data["fb_insights_missing"] = True
+    except Exception as e:
+        data["fb_error"] = str(e)[:200]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print("✅ নিয়ন্ত্রণ কেন্দ্রের তথ্য তৈরি:", len(data["runs"]), "টা রেকর্ড")
