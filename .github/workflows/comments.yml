@@ -1,0 +1,40 @@
+name: "💬 কমেন্টের উত্তর"
+
+on:
+  schedule:
+    # প্রতি ৩ ঘণ্টায়
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comments
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: নতুন কমেন্টের উত্তর
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m studio.comments
+      - name: কোন কমেন্টের উত্তর হয়েছে মনে রাখা
+        if: always()
+        run: |
+          git config user.name "obak-bigyan-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/replied.json 2>/dev/null || true
+          git commit -m "কমেন্ট অবস্থা আপডেট" || echo "কিছু বদলায়নি"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || true

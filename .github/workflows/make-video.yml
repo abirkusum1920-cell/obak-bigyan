@@ -111,4 +111,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state/used_topics.json
           git commit -m "ব্যবহৃত বিষয় আপডেট" || echo "কিছু বদলায়নি"
-          git push || echo "push হয়নি (পরের বার হবে)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || echo "push হয়নি (পরের বার হবে)"

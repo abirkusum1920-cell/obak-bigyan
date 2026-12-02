@@ -1,0 +1,33 @@
+name: "📊 সাপ্তাহিক হিসাব"
+
+on:
+  schedule:
+    # প্রতি রবিবার রাত ৯টা (ভারতীয় সময়)
+    - cron: "30 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: হিসাব তৈরি
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m studio.report
+      - name: Issue হিসেবে রাখা (ফোনে নোটিফিকেশন যাবে)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat report.md >> $GITHUB_STEP_SUMMARY
+          gh issue create -R "${{ github.repository }}" --title "📊 সাপ্তাহিক হিসাব — $(TZ=Asia/Kolkata date +%d/%m/%Y)" --body-file report.md
