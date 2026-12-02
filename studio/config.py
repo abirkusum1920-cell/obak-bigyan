@@ -11,6 +11,7 @@ CHANNEL_HANDLE = "@obakbigyan"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "").strip()
+PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 
 # Gemini মডেল — প্রথমটা না চললে পরেরটা চেষ্টা করবে
 GEMINI_MODELS = [m.strip() for m in os.environ.get(

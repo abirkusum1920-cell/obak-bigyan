@@ -70,6 +70,56 @@ def pexels_photo(query, w, h, path):
     return None
 
 
+def pixabay_video(query, w, h, path, min_dur):
+    """Pixabay — ফ্রি চলমান ভিডিও (বাণিজ্যিক ব্যবহারও বৈধ)।"""
+    if not config.PIXABAY_API_KEY:
+        return None
+    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
+        "key": config.PIXABAY_API_KEY, "q": query[:90], "per_page": 20, "safesearch": "true"})
+    if r.status_code != 200:
+        print(f"  [Pixabay ভিডিও] HTTP {r.status_code}")
+        return None
+    hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used]
+    vertical = h > w
+    # খাড়া ভিডিওর জন্য খাড়া ক্লিপ আগে, তারপর যথেষ্ট লম্বা ক্লিপ
+    hits.sort(key=lambda v: (((v["videos"].get("medium") or {}).get("height", 0) >
+                              (v["videos"].get("medium") or {}).get("width", 1)) != vertical,
+                             v.get("duration", 0) < min_dur))
+    for v in hits[:6]:
+        vids = v.get("videos", {})
+        f = next((vids[k] for k in ("large", "medium", "small") if vids.get(k, {}).get("url")
+                  and min(vids[k].get("width", 0), vids[k].get("height", 0)) >= 540), None)
+        if not f:
+            continue
+        try:
+            _download(f["url"], path)
+            _used.add(("pb", v["id"]))
+            CREDITS.append(("ভিডিও", f"{v.get('user', '')} (Pixabay)", v.get("pageURL", "https://pixabay.com")))
+            return path
+        except Exception as e:
+            print(f"  [Pixabay ভিডিও] ডাউনলোড ব্যর্থ: {e}")
+    return None
+
+
+def pixabay_photo(query, w, h, path):
+    if not config.PIXABAY_API_KEY:
+        return None
+    r = requests.get("https://pixabay.com/api/", timeout=30, params={
+        "key": config.PIXABAY_API_KEY, "q": query[:90], "image_type": "photo", "per_page": 20, "safesearch": "true",
+        "orientation": "vertical" if h > w else "horizontal"})
+    if r.status_code != 200:
+        return None
+    for p in [x for x in r.json().get("hits", []) if ("pbp", x["id"]) not in _used][:4]:
+        try:
+            _download(p["largeImageURL"], path)
+            _used.add(("pbp", p["id"]))
+            CREDITS.append(("ছবি", f"{p.get('user', '')} (Pixabay)", p.get("pageURL", "https://pixabay.com")))
+            return path
+        except Exception as e:
+            print(f"  [Pixabay ছবি] ডাউনলোড ব্যর্থ: {e}")
+    return None
+
+
 def _strip_html(t):
     import re
     return re.sub(r"<[^>]+>", "", t or "").strip()
@@ -196,11 +246,14 @@ def get_visual(scene, idx, w, h, workdir, min_dur):
     for kind in order:
         try:
             if kind == "video":
-                p = pexels_video(q, w, h, base.with_suffix(".mp4"), min_dur)
+                p = (pixabay_video(q, w, h, base.with_suffix(".mp4"), min_dur)
+                     or pexels_video(q, w, h, base.with_suffix(".mp4"), min_dur))
+                if not p and len(q.split()) > 2:  # কম শব্দে আবার খোঁজ
+                    p = pixabay_video(" ".join(q.split()[:2]), w, h, base.with_suffix(".mp4"), min_dur)
                 if p:
                     return p, "video"
             elif kind == "photo":
-                p = pexels_photo(q, w, h, base.with_suffix(".jpg"))
+                p = pixabay_photo(q, w, h, base.with_suffix(".jpg")) or pexels_photo(q, w, h, base.with_suffix(".jpg"))
                 if p:
                     return p, "image"
             elif kind == "commons":
