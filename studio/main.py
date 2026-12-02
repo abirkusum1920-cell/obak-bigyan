@@ -68,9 +68,15 @@ def slugify(s):
     return s[:40] or "video"
 
 
-def produce(kind, category, topic, voice, dry=False):
+def produce(kind, category, topic, voice, dry=False, script_file=""):
     f = config.FORMATS[kind]
-    topic, category = pick_topic(kind, category, topic, use_trends=not dry)
+    special = None
+    if script_file:
+        # বিশেষ ভিডিও (যেমন চ্যানেল-পরিচিতি): তৈরি করা স্ক্রিপ্ট, গবেষণা/সিরিজ/বিষয়-তালিকা বাদ
+        special = json.loads(Path(script_file).read_text(encoding="utf-8"))
+        topic, category = special["topic"], special.get("category", "science")
+    else:
+        topic, category = pick_topic(kind, category, topic, use_trends=not dry)
     log(f"\n🎬 বিষয়: {topic}  |  ধরন: {kind}  |  বিভাগ: {category}")
     stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y%m%d-%H%M")
     outdir = config.OUT / f"{stamp}-{kind}-{slugify(topic)}"
@@ -79,7 +85,10 @@ def produce(kind, category, topic, voice, dry=False):
     render.check_text_engine()
 
     # ১–৩. গবেষণা, স্ক্রিপ্ট, তথ্য যাচাই
-    if dry:
+    if special:
+        notes, script, problems = "(বিশেষ ভিডিও — হাতে লেখা যাচাই-করা স্ক্রিপ্ট)", special["script"], []
+        sources = [tuple(x) for x in special.get("sources", [])]
+    elif dry:
         from .testdata import fake_script
         notes, sources, script, problems = "পরীক্ষা", [("উদাহরণ", "https://example.org")], fake_script(kind), []
     else:
@@ -151,7 +160,7 @@ def produce(kind, category, topic, voice, dry=False):
             png = render.overlay_png(work / f"o{i:02d}_{j:02d}.png", kind, s.get("on_screen", ""), txt, s.get("label", ""))
             ovs.append((png, a, (b if j < len(chunks) - 1 else d) + 0.02))
             srt.append((txt, t0 + a, t0 + b))
-        if i == 0:
+        if i == 0 and not special:
             ovs.append((render.badge_png(work / "badge_series.png", kind, f"{series} · পর্ব {ep_bn}", "top"),
                         0.0, min(d, 4.0)))
         if i == len(scenes) - 1:
@@ -229,16 +238,17 @@ def produce(kind, category, topic, voice, dry=False):
     (outdir / "research_notes.md").write_text(notes, encoding="utf-8")
     (outdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.rmtree(work, ignore_errors=True)
-    if not dry:
+    if not dry and not special:
         mark_used(topic)
     base_title = seo.get("title") or script.get("title") or topic
-    ep_tag = f" | {series} পর্ব {ep_bn}"
+    ep_tag = "" if special else f" | {series} পর্ব {ep_bn}"
     full_title = base_title + ep_tag if len(base_title + ep_tag) <= 100 else base_title
-    if not dry:
+    if not dry and not special:
         counts[series] = episode
         sstate.parent.mkdir(exist_ok=True)
         sstate.write_text(json.dumps(counts, ensure_ascii=False, indent=1), encoding="utf-8")
-    info = {"title": full_title, "topic": topic, "kind": kind, "series": series, "episode": episode,
+    info = {"title": full_title, "topic": topic, "kind": kind, "series": None if special else series,
+            "episode": None if special else episode,
             "next_tease": script.get("next_tease", ""), "end_question": script.get("end_question", ""),
             "seconds": round(total, 1), "dir": str(outdir),
             "description": desc, "tags": list(seo.get("keywords", [])) + [h.lstrip("#") for h in seo.get("hashtags", [])],
@@ -255,9 +265,10 @@ def main():
     ap.add_argument("--topic", default="")
     ap.add_argument("--voice", default="male")
     ap.add_argument("--dry", action="store_true", help="ইন্টারনেট ছাড়া পরীক্ষা")
+    ap.add_argument("--script", default="", help="তৈরি করা স্ক্রিপ্টের JSON (বিশেষ ভিডিও)")
     a = ap.parse_args()
     try:
-        produce(a.kind, a.category, a.topic, a.voice, a.dry)
+        produce(a.kind, a.category, a.topic, a.voice, a.dry, a.script)
     except Exception:
         traceback.print_exc()
         print("\n❌ ভিডিও তৈরি হয়নি — ওপরের লেখায় কারণ আছে।")

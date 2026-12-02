@@ -1,0 +1,52 @@
+name: "⭐ বিশেষ ভিডিও তৈরি (পোস্ট হয় না)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "specials ফোল্ডারের স্ক্রিপ্ট ফাইল"
+        type: string
+        default: "specials/channel-trailer.json"
+      kind:
+        type: choice
+        options: [short, long]
+        default: short
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/obak-music
+          key: obak-music-v1
+      - run: pip install -q -r requirements.txt
+      - name: ভিডিও তৈরি
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MALE_VOICE: ${{ vars.MALE_VOICE }}
+        run: python -u -m studio.main --kind "${{ inputs.kind }}" --script "${{ inputs.script }}"
+      - name: Releases-এ রাখা (আগে দেখে নেওয়ার জন্য)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(ls -d out/*/ | head -1)
+          TITLE=$(python -c "import json;print(json.load(open('${D}info.json'))['title'])")
+          TAG="special-$(TZ=Asia/Kolkata date +%Y%m%d-%H%M%S)"
+          cp "${D}video.mp4" "${D}${TAG}.mp4"
+          gh release create "$TAG" --title "⭐ $TITLE" --notes-file "${D}seo_bn.txt" \
+            "${D}${TAG}.mp4" "${D}thumbnail.jpg" "${D}info.json" "${D}seo_bn.txt" "${D}sources.txt"
+          echo "### ⭐ তৈরি: $TITLE — $TAG" >> $GITHUB_STEP_SUMMARY
