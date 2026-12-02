@@ -81,6 +81,22 @@ def pick_topic(kind, category, topic, use_trends=False):
                 mode, want = "myth", "science"
         else:
             mode = "news" if now.isocalendar()[1] % 2 else "useful"
+        # আগের Short-এ দর্শককে যে "পরের পর্ব"-এর কথা দেওয়া হয়েছিল — আগে সেটা রাখা
+        # (সকালের পালায় সাধারণ সিরিজের, বুধবারে বিজ্ঞানীর, শনিবারে পুরাণের; বিকেলের খবরের পালা সবসময় নতুন খবর)
+        if kind == "short":
+            slot = {"scientist": "wed", "myth": "sat", "useful": "morning"}.get(mode)
+            q = [x for x in load_next() if x.get("slot") == slot] if slot else []
+            if q:
+                item = q[0]
+                load_next().remove(item)
+                NEXT_UP["fulfilling"] = item
+                trends.LAST.clear()
+                trends.LAST.update({"mode": mode if mode in ("scientist", "myth") else "useful", "promised": True,
+                                    "series": item["series"], "trend": ""})
+                ai_series = config.SERIES.get("ai", [])
+                cat = "ai" if item["series"] in ai_series else "science"
+                print(f"  [কথা রাখা] আগের পর্বে বলা হয়েছিল: {item['topic']} ({item['series']})")
+                return item["topic"], cat
         t = trends.pick(kind, want, load_used(), mode=mode)
         if t:
             return t, want
@@ -96,6 +112,29 @@ def pick_topic(kind, category, topic, use_trends=False):
         pool = [t for t in pool if (t["category"] == "ai") == (want == "ai")] or pool
     t = pool[0]
     return t["topic"], t["category"]
+
+
+NEXT_FILE = config.ROOT / "state" / "next_up.json"
+NEXT_UP = {"queue": None, "fulfilling": None}  # দর্শককে কথা দেওয়া "পরের পর্ব"-এর তালিকা
+
+
+def load_next():
+    if NEXT_UP["queue"] is None:
+        try:
+            NEXT_UP["queue"] = json.loads(NEXT_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            NEXT_UP["queue"] = []
+    return NEXT_UP["queue"]
+
+
+def slot_of(series):
+    return {"বিজ্ঞানীদের অবাক কাহিনি": "wed", "পুরাণের কল্পনা, আজকের বিজ্ঞান": "sat"}.get(series, "morning")
+
+
+def save_next():
+    if NEXT_UP["queue"] is not None:
+        NEXT_FILE.parent.mkdir(exist_ok=True)
+        NEXT_FILE.write_text(json.dumps(NEXT_UP["queue"], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def mark_used(topic):
@@ -173,6 +212,8 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     names = config.SERIES.get(category, config.SERIES["science"])
     series = script.get("series") if script.get("series") in names else names[0]
     forced = {"scientist": "বিজ্ঞানীদের অবাক কাহিনি", "myth": "পুরাণের কল্পনা, আজকের বিজ্ঞান"}.get(brief.get("mode"))
+    if NEXT_UP.get("fulfilling"):
+        forced = NEXT_UP["fulfilling"]["series"]
     if forced:
         series = forced
     sstate = Path("state/series.json")
@@ -183,6 +224,26 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     episode = counts.get(series, 0) + 1
     ep_bn = str(episode).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
     log(f"   সিরিজ: {series} · পর্ব {ep_bn}")
+
+    # Short-এর শেষে কণ্ঠে: পরের পর্বের কথা + ফলো করার ডাক।
+    # পরের পর্বের নির্দিষ্ট কথা শুধু তখনই দেওয়া হয় যখন সেটা সত্যিই রাখা যাবে (তালিকায় জায়গা আছে)।
+    tease_line = ""
+    if kind == "short" and not dry:
+        nt, tz = (script.get("next_topic") or "").strip(), (script.get("next_tease") or "").strip().rstrip("।!.")
+        slot = slot_of(series)
+        cap = 2 if slot == "morning" else 1
+        if nt and tz and not special and sum(1 for x in load_next() if x.get("slot") == slot) < cap:
+            load_next().append({"series": series, "topic": nt, "tease": tz, "slot": slot,
+                                "made": dt.date.today().isoformat()})
+            tz = tz if tz.startswith("পরের পর্বে") else f"পরের পর্বে {tz}"
+            tease_line = tz + "!"
+            when = {"wed": " (পরের বুধবার)", "sat": " (পরের শনিবার)"}.get(slot, "")
+            log(f"   পরের পর্বের কথা দেওয়া হল{when}: {nt}")
+        else:
+            tease_line = "কাল আবার আসছি নতুন এক অবাক তথ্য নিয়ে!"
+        follow = "এমন অবাক তথ্য মিস করতে না চাইলে, এখনই ফলো করুন অবাক বিজ্ঞান!"
+        scenes[-1]["narration"] = scenes[-1]["narration"].rstrip() + " " + tease_line + " " + follow
+        script["next_tease"] = (tease_line[len("পরের পর্বে"):].strip(" :!") if tease_line.startswith("পরের পর্বে") else "")
 
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
@@ -302,6 +363,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         counts[series] = episode
         sstate.parent.mkdir(exist_ok=True)
         sstate.write_text(json.dumps(counts, ensure_ascii=False, indent=1), encoding="utf-8")
+        save_next()
     info = {"title": full_title, "topic": topic, "kind": kind, "series": None if special else series,
             "episode": None if special else episode,
             "next_tease": script.get("next_tease", ""), "end_question": script.get("end_question", ""),
