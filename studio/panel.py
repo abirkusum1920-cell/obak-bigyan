@@ -137,6 +137,21 @@ def main():
                             r["ig_" + k] = st[k]
     except Exception as e:
         data["ig_error"] = str(e)[:200]
+    # Gemini-র আজকের ফ্রি সীমা (এজেন্টের নিজের গোনা)
+    try:
+        from studio import config, quota, tts
+        names = {"gemini-3.1-flash-tts-preview": "Gemini 3.1", "gemini-2.5-flash-preview-tts": "Gemini 2.5 preview",
+                 "gemini-2.5-flash-tts": "Gemini 2.5"}
+        defaults = {}
+        for i, m in enumerate(tts.TTS_MODELS):
+            role = "প্রথম পছন্দ" if i == 0 else "ব্যাকআপ " + "০১২৩৪৫৬৭৮৯"[i]
+            defaults[m] = (f"🎙️ কণ্ঠ · {names.get(m, m)} ({role})", 10)
+        for i, m in enumerate(config.GEMINI_MODELS):
+            role = "প্রথম পছন্দ" if i == 0 else "ব্যাকআপ " + "০১২৩৪৫৬৭৮৯"[i]
+            defaults[m] = (f"✍️ স্ক্রিপ্ট/উত্তর · {m} ({role})", 20)
+        data["quota"] = {"items": quota.summary(defaults), "reset_ist": quota.reset_ist(), "day": quota.pacific_day()}
+    except Exception as e:
+        data["quota_error"] = str(e)[:200]
     learn(data["runs"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

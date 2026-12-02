@@ -88,6 +88,7 @@ def main():
         "upload_paused": bool(os.environ.get("UPLOAD_PAUSED") == "1"),
         "fb_id": fb.get("video_id", ""),
         "fb_url": fb.get("permalink") or fb.get("url", ""),
+        "voice": info.get("voice_used", ""),
         "ig_id": ig.get("media_id", ""),
         "ig_url": ig.get("url", "") if ig.get("media_id") else "",
     }

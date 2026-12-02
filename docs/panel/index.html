@@ -26,6 +26,10 @@ th{white-space:nowrap}
 .c-count{background:#e8f1ff;border-color:#b5cdf5}
 .c-chan{background:#f1eaff;border-color:#cdb8f2}
 .c-next{background:#fff8d9;border-color:#f0dc8a}
+.c-quota{background:#eef9ff;border-color:#a9d8f2}
+.q{margin-bottom:12px}.q .ql{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}
+.q .ql b{font-size:17px;white-space:nowrap}.bar{height:16px;background:#fff;border:1px solid #c9dcef;border-radius:999px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:999px}.q .qs{font-size:13.5px;color:var(--mut);font-weight:600;margin-top:3px}
 .c-ctrl{background:#ffefe2;border-color:#f5c7a1}
 .c-list{background:#e9f8ee;border-color:#ade0bf}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -86,6 +90,12 @@ footer{color:var(--mut);font-size:13.5px;text-align:center;padding:10px 0 30px}
   <section class="card c-chan">
     <h2>📺 চ্যানেল</h2>
     <div class="grid" id="chan"></div>
+  </section>
+
+  <section class="card c-quota">
+    <h2>🎙️ আজকের Gemini ফ্রি সীমা</h2>
+    <div id="quota"></div>
+    <p class="hint" id="quota-note"></p>
   </section>
 
   <section class="card c-next">
@@ -182,6 +192,13 @@ function render(){
   const fp=d.fb_page||{};
   document.getElementById("chan").innerHTML=[["YouTube সাবস্ক্রাইবার",c.subscribers],["YouTube মোট ভিউ",c.views],["YouTube ভিডিও",c.videos],["Facebook ফলোয়ার",fp.followers],["Instagram ফলোয়ার",(d.ig||{}).followers],["Instagram পোস্ট",(d.ig||{}).posts]].map(([l,v])=>`<div class="stat"><b>${bn(v)}</b><span>${l}</span></div>`).join("");
   document.getElementById("next").innerHTML=nextRuns();
+  const q=d.quota||{items:[]};
+  const qcol=p=>p>=100?"#c62828":p>=80?"#e53935":p>=50?"#f2a900":"#2e9d5b";
+  document.getElementById("quota").innerHTML=q.items.length?q.items.filter(x=>x.used>0||x.hit||/প্রথম/.test(x.label)).map(x=>`<div class="q">
+      <div class="ql"><span>${esc(x.label)}</span><b style="color:${qcol(x.pct)}">${x.hit?"শেষ ⛔":bn(x.pct)+"%"}</b></div>
+      <div class="bar"><i style="width:${Math.max(x.pct,2)}%;background:${qcol(x.pct)}"></i></div>
+      <div class="qs">${bn(x.used)}টা ব্যবহার হয়েছে · সীমা ${x.learned?"":"আনুমানিক "}${bn(x.limit)}টা</div></div>`).join(""):`<p class="hint">এখনো হিসাব জমেনি — পরের ভিডিওর পর থেকে দেখাবে।</p>`;
+  document.getElementById("quota-note").innerHTML=q.reset_ist?`🔄 আবার পুরো ভরবে আজ/কাল <b>${bn(q.reset_ist)}</b>-এ (ভারতীয় সময়)। 🟢 ৫০%-এর নিচে · 🟡 ৫০–৮০% · 🔴 ৮০%-এর বেশি। সীমা শেষ হলেও ভিডিও থামবে না — পরের মডেল বা ব্যাকআপ কণ্ঠ চলবে। <br>এটা এজেন্টের নিজের গোনা; একই Gemini চাবি অন্য কোথাও ব্যবহার হলে সেটা এখানে ধরা পড়ে না।`:"";
   const f=runs.filter(r=>FILTER==="all"||(FILTER==="up"&&r.video_id&&!r.problem)||(FILTER==="bad"&&cls(r)==="bad")||(FILTER==="made"&&!r.video_id&&cls(r)!=="bad"));
   document.getElementById("list").innerHTML=f.length?f.map(r=>{
     const k=cls(r);
@@ -192,6 +209,7 @@ function render(){
     return `<div class="v ${k}">
       <span class="badge ${k}">${esc(r.stage||"")}</span>
       <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
+      ${r.voice?`<div class="m">🎙️ কণ্ঠ: ${/ব্যাকআপ/.test(r.voice)?"⚠️ ":"✅ "}${esc(r.voice)}</div>`:""}
       ${r.series?`<div class="m">📚 সিরিজ: ${esc(r.series)}${r.episode?` · পর্ব ${bn(r.episode)}`:""}</div>`:""}
       <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}${fbs}${igs}</div>
       ${r.now?`<div class="now">${r.problem?"⛔":"🌐"} এখন: ${esc(r.now)}</div>`:""}

@@ -5,7 +5,7 @@ import time
 
 import requests
 
-from . import config
+from . import config, quota
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -18,6 +18,7 @@ def _call(model, body, timeout=240):
     # নতুন "AQ." আর পুরোনো "AIza" দুই ধরনের চাবিই হেডারে পাঠানো হয়
     r = requests.post(API.format(model=model), headers={"x-goog-api-key": config.GEMINI_API_KEY},
                       json=body, timeout=timeout)
+    quota.record(model, r.status_code, r.text[:2000] if r.status_code != 200 else "")
     if r.status_code != 200:
         raise GeminiError(f"{model}: HTTP {r.status_code}: {r.text[:300]}")
     data = r.json()

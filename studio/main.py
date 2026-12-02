@@ -252,7 +252,8 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
             "next_tease": script.get("next_tease", ""), "end_question": script.get("end_question", ""),
             "seconds": round(total, 1), "dir": str(outdir),
             "description": desc, "tags": list(seo.get("keywords", [])) + [h.lstrip("#") for h in seo.get("hashtags", [])],
-            "ai_synthetic": bool(ai_used), "pinned_comment": seo.get("pinned_comment", "")}
+            "ai_synthetic": bool(ai_used), "pinned_comment": seo.get("pinned_comment", ""),
+            "voice_used": tts.LAST_VOICE}
     (outdir / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     log(f"\n✅ সম্পন্ন: {info['title']} ({total:.0f} সেকেন্ড)\n   {outdir}")
     return info

@@ -9,7 +9,9 @@ import time
 
 import requests
 
-from . import config
+from . import config, quota
+
+LAST_VOICE = ""  # শেষ ভিডিওতে কোন কণ্ঠ ব্যবহার হল (নিয়ন্ত্রণ কেন্দ্রে দেখানোর জন্য)
 
 TTS_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_TTS_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-2.5-flash-tts").split(",")
@@ -41,6 +43,7 @@ def gemini_speak(text, voice_name, path):
         for attempt in range(4):
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": config.GEMINI_API_KEY}, json=body, timeout=180)
+            quota.record(model, r.status_code, r.text[:2000] if r.status_code != 200 else "")
             if r.status_code == 200:
                 parts = r.json()["candidates"][0]["content"]["parts"]
                 data = next((p["inlineData"] for p in parts if "inlineData" in p), None)
@@ -147,6 +150,7 @@ def split_by_silence(audio, texts, workdir):
 
 
 def speak_all(texts, voice, workdir, chunk=9):
+    global LAST_VOICE
     """পুরো স্ক্রিপ্ট কম অনুরোধে (Shorts-এ ১টা) — Gemini-র দৈনিক ফ্রি সীমা বাঁচাতে।
     না পারলে দৃশ্য ধরে ধরে বিকল্প কণ্ঠে।"""
     plan = config.VOICES.get(voice) or [tuple(voice.split(":", 1))]
@@ -168,6 +172,7 @@ def speak_all(texts, voice, workdir, chunk=9):
                     files.append(target)
                     durs.append(dd)
             print(f"  [কণ্ঠ] Gemini {name} ✓ ({len(texts)}টা দৃশ্য, {-(-len(texts) // chunk)}টা অনুরোধে)")
+            LAST_VOICE = f"Gemini {name}"
             return files, durs
         except Exception as e:
             print(f"  [কণ্ঠ] Gemini কণ্ঠ এখন পাওয়া গেল না — বিকল্প কণ্ঠ ব্যবহার হচ্ছে ({str(e)[:200]})")
@@ -177,4 +182,5 @@ def speak_all(texts, voice, workdir, chunk=9):
         fb = [x for x in plan if x[0] == "edge"] or [("edge", "bn-IN-BashkarNeural")]
         durs.append(edge_speak(t, fb[0][1], p))
         files.append(p)
+    LAST_VOICE = f"ব্যাকআপ: Microsoft {fb[0][1].split('-')[-1].replace('Neural', '')}"
     return files, durs

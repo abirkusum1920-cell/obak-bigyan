@@ -29,12 +29,13 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          QUOTA_FILE: state/quota-comments.json
         run: python -m studio.comments
       - name: কোন কমেন্টের উত্তর হয়েছে মনে রাখা
         if: always()
         run: |
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/replied.json 2>/dev/null || true
+          git add state/replied.json state/quota-comments.json 2>/dev/null || true
           git commit -m "কমেন্ট অবস্থা আপডেট" || echo "কিছু বদলায়নি"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || true
