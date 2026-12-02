@@ -1,0 +1,45 @@
+name: "📘 Facebook সংযোগ যাচাই / পুরোনো ভিডিও পোস্ট"
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "কোনো পুরোনো ভিডিও পোস্ট করতে চাইলে তার Release নাম (না হলে খালি — শুধু যাচাই)"
+        type: string
+        default: ""
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: যাচাই (শুধু পড়া)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python -m studio.facebook check
+      - name: পুরোনো ভিডিও পোস্ট (চাইলে)
+        if: inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          REL: ${{ inputs.release }}
+        run: |
+          which ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          mkdir -p old && cd old
+          gh release download "$REL" -R "${{ github.repository }}" --pattern "*.mp4" --pattern "seo_bn.txt"
+          mv "$(ls *.mp4 | head -1)" video.mp4
+          TITLE=$(gh release view "$REL" -R "${{ github.repository }}" --json name -q .name | sed 's/^🎬 //')
+          python - "$TITLE" <<'EOF'
+          import json, sys, subprocess
+          dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","video.mp4"]).decode().strip())
+          seo = open("seo_bn.txt", encoding="utf-8").read()
+          desc = seo.split("📝 বর্ণনা (কপি করে YouTube-এ দিন):")[-1].split("🔑 কিওয়ার্ড:")[0].strip()
+          json.dump({"title": sys.argv[1], "kind": "short" if dur <= 90 else "long", "seconds": dur, "description": desc},
+                    open("info.json", "w", encoding="utf-8"), ensure_ascii=False)
+          EOF
+          cd .. && python -m studio.facebook old
