@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-02 13:38",
+ "updated": "2026-12-02 15:10",
  "auto_upload": true,
  "facebook": true,
+ "instagram": true,
  "replied_comments": 0,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
@@ -69,11 +70,11 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 509,
+   "views": 502,
    "likes": 4,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 66,
+   "fb_plays": 187,
    "fb_likes": 0,
    "fb_comments": 0
   },
@@ -118,9 +119,9 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 5,
-   "likes": 1,
-   "comments": 1,
+   "views": 39,
+   "likes": 4,
+   "comments": 2,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
   },
   {
@@ -139,13 +140,21 @@
    "fb_id": "2079887946212607",
    "fb_url": "https://www.facebook.com/reel/2079887946212607/",
    "stage": "আপলোড হয়েছে (চ্যানেল পরিচিতি)",
-   "views": 0,
+   "ig_id": "18182492698401385",
+   "ig_url": "https://www.instagram.com/reel/DgcQFYEhn-V/",
+   "views": 11,
    "likes": 0,
-   "comments": 1,
+   "comments": 2,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 125,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -154,5 +163,10 @@
   "name": "অবাক বিজ্ঞান",
   "followers": 1,
   "link": "https://www.facebook.com/1567904266397053"
+ },
+ "ig": {
+  "username": "obakbigyan",
+  "followers": 0,
+  "posts": 1
  }
 }
