@@ -64,6 +64,10 @@ def main():
     fb = {}
     if d and (d / "facebook.json").exists():
         fb = json.loads((d / "facebook.json").read_text(encoding="utf-8"))
+    ig = {}
+    if d and (d / "instagram.json").exists():
+        ig = json.loads((d / "instagram.json").read_text(encoding="utf-8"))
+    ig_log = Path("ig.log").read_text(encoding="utf-8", errors="ignore") if Path("ig.log").exists() else ""
     fb_log = Path("fb.log").read_text(encoding="utf-8", errors="ignore") if Path("fb.log").exists() else ""
     log_text = Path(a.log).read_text(encoding="utf-8", errors="ignore") if Path(a.log).exists() else ""
 
@@ -84,7 +88,16 @@ def main():
         "upload_paused": bool(os.environ.get("UPLOAD_PAUSED") == "1"),
         "fb_id": fb.get("video_id", ""),
         "fb_url": fb.get("permalink") or fb.get("url", ""),
+        "ig_id": ig.get("media_id", ""),
+        "ig_url": ig.get("url", "") if ig.get("media_id") else "",
     }
+    if info and not ig.get("media_id"):
+        if ig.get("skipped"):
+            rec["ig_note"] = ig["skipped"]
+        elif os.environ.get("IG_PAUSED") == "1":
+            rec["ig_note"] = "Instagram পোস্ট বন্ধ ছিল"
+        elif "❌" in ig_log:
+            rec["ig_note"] = "Instagram-এ পোস্ট হয়নি: " + ig_log.split("❌", 1)[1].strip()[:160]
     if info and not fb.get("video_id"):
         if os.environ.get("FB_PAUSED") == "1":
             rec["fb_note"] = "Facebook পোস্ট বন্ধ ছিল"

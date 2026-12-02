@@ -35,20 +35,21 @@ def learn(runs):
     agg = {}
     for r in runs:
         s = r.get("series")
-        if not s or not (r.get("video_id") or r.get("fb_id")):
+        if not s or not (r.get("video_id") or r.get("fb_id") or r.get("ig_id")):
             continue
         st = subs.get(r.get("video_id"), {})
-        g = agg.setdefault(s, {"n": 0, "subs": 0, "views": 0, "fb_plays": 0})
+        g = agg.setdefault(s, {"n": 0, "subs": 0, "views": 0, "fb_plays": 0, "ig_views": 0})
         g["n"] += 1
         g["subs"] += st.get("subs", 0)
         g["views"] += st.get("views", r.get("views", 0) or 0)
         g["fb_plays"] += r.get("fb_plays", 0) or 0
+        g["ig_views"] += r.get("ig_views", 0) or 0
     scores = {}
     for s, g in agg.items():
         n = max(1, g["n"])
         scores[s] = {"n": g["n"], "subs_avg": g["subs"] / n, "views_avg": g["views"] / n,
-                     "fb_plays_avg": g["fb_plays"] / n,
-                     "score": round((g["subs"] * 50 + g["views"] + g["fb_plays"] * 0.5) / n, 1)}
+                     "fb_plays_avg": g["fb_plays"] / n, "ig_views_avg": g["ig_views"] / n,
+                     "score": round((g["subs"] * 50 + g["views"] + (g["fb_plays"] + g["ig_views"]) * 0.5) / n, 1)}
     Path("state").mkdir(exist_ok=True)
     Path("state/insights.json").write_text(json.dumps(
         {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "series_scores": scores},
@@ -63,6 +64,7 @@ def main():
     data = {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"),
             "auto_upload": control.get("auto_upload", True),
             "facebook": control.get("facebook", True),
+            "instagram": control.get("instagram", True),
             "replied_comments": len(replied), "channel": None, "runs": runs[-200:],
             "yt_ok": True, "yt_error": ""}
     try:
@@ -119,6 +121,22 @@ def main():
                         data["fb_insights_missing"] = True
     except Exception as e:
         data["fb_error"] = str(e)[:200]
+    # Instagram-এর হিসাব
+    try:
+        import os
+        if os.environ.get("FB_PAGE_TOKEN"):
+            from studio import instagram
+            ig = instagram.account()
+            data["ig"] = {"username": ig.get("username"), "followers": ig.get("followers_count"),
+                          "posts": ig.get("media_count")}
+            for r in data["runs"]:
+                if r.get("ig_id"):
+                    st = instagram.media_stats(r["ig_id"])
+                    for k in ("views", "reach", "likes", "comments", "shares", "saved"):
+                        if k in st:
+                            r["ig_" + k] = st[k]
+    except Exception as e:
+        data["ig_error"] = str(e)[:200]
     learn(data["runs"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

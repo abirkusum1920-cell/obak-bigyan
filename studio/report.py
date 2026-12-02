@@ -1,6 +1,8 @@
 """সাপ্তাহিক হিসাব: গত ৭ দিনের ভিউ, দেখার সময়, সাবস্ক্রাইবার, সেরা ভিডিও,
 আর কোন সময়ে পোস্ট করা ভিডিও বেশি চলছে (সকাল ৬টা বনাম বিকেল ৪টে)।
 ফলাফল report.md-তে লেখে; workflow সেটা GitHub Issue হিসেবে খোলে।"""
+import json
+import os
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -75,6 +77,31 @@ def facebook_section(start, end):
     return out
 
 
+def instagram_section(start, end):
+    out = ["", "# 📸 Instagram"]
+    if not os.environ.get("FB_PAGE_TOKEN"):
+        return out + ["(Instagram-এর চাবি পাওয়া যায়নি)"]
+    try:
+        from studio import instagram
+        ig = instagram.account()
+        out.append(f"**@{ig.get('username')}** · **ফলোয়ার:** {ig.get('followers_count')} · **মোট পোস্ট:** {ig.get('media_count')}")
+        runs = [r for r in json.loads(open("state/videos.json", encoding="utf-8").read()) if r.get("ig_id")]
+        week = [r for r in runs if r.get("time", "")[:10] >= start.isoformat()]
+        out.append(f"\n## এই সপ্তাহের Reel ({len(week)}টা)")
+        rows = []
+        for r in week:
+            st = instagram.media_stats(r["ig_id"])
+            rows.append((st.get("views", 0) or 0, st, r))
+        for v, st, r in sorted(rows, key=lambda x: -x[0])[:10]:
+            out.append(f"- 👁️ {st.get('views', '?')} · 👥 {st.get('reach', '?')} · ❤️ {st.get('likes', 0)} · "
+                       f"💬 {st.get('comments', 0)} · 🔖 {st.get('saved', 0)} — [{r.get('title', '')[:60]}]({r.get('ig_url', '')})")
+        if not week:
+            out.append("এই সপ্তাহে Instagram-এ কোনো Reel যায়নি।")
+    except Exception as e:
+        out.append(f"⚠️ Instagram-এর হিসাব আনা যায়নি: {str(e)[:150]}")
+    return out
+
+
 def main():
     ch = youtube.my_channel()
     end = date.today()
@@ -119,6 +146,7 @@ def main():
         for k, xs in sorted(groups.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
             lines.append(f"- {k}: {len(xs)}টা ভিডিও, গড়ে **{sum(xs) // len(xs)}** ভিউ")
     lines += [""] + facebook_section(start, end)
+    lines += instagram_section(start, end)
     lines.append("\n_এই হিসাব প্রতি রবিবার রাতে নিজে থেকে তৈরি হয়।_")
     text = "\n".join(lines)
     open("report.md", "w", encoding="utf-8").write(text)

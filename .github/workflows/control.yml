@@ -13,6 +13,11 @@ on:
         type: choice
         options: ["চালু", "বন্ধ"]
         default: "চালু"
+      instagram:
+        description: "Instagram-এ পোস্ট"
+        type: choice
+        options: ["চালু", "বন্ধ"]
+        default: "চালু"
 
 permissions:
   contents: write
@@ -26,12 +31,14 @@ jobs:
         env:
           CHOICE: ${{ inputs.auto_upload }}
           FBC: ${{ inputs.facebook }}
+          IGC: ${{ inputs.instagram }}
         run: |
           if [ "$CHOICE" = "বন্ধ" ]; then V=false; else V=true; fi
           if [ "$FBC" = "বন্ধ" ]; then F=false; else F=true; fi
-          echo "{\"auto_upload\": $V, \"facebook\": $F}" > state/control.json
+          if [ "$IGC" = "বন্ধ" ]; then I=false; else I=true; fi
+          echo "{\"auto_upload\": $V, \"facebook\": $F, \"instagram\": $I}" > state/control.json
           cat state/control.json
-          echo "### YouTube অটো পোস্ট: **$CHOICE** · Facebook পোস্ট: **$FBC**" >> $GITHUB_STEP_SUMMARY
+          echo "### YouTube অটো পোস্ট: **$CHOICE** · Facebook পোস্ট: **$FBC** · Instagram পোস্ট: **$IGC**" >> $GITHUB_STEP_SUMMARY
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/control.json
