@@ -1,0 +1,28 @@
+name: "📝 নমুনা স্ক্রিপ্ট দেখা (পোস্ট হয় না)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        type: choice
+        options: [science, ai]
+        default: science
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: দুই ধরনের নমুনা স্ক্রিপ্ট
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QUOTA_FILE: state/quota-preview.json
+        run: |
+          python -m studio.script_preview useful "${{ inputs.category }}" || true
+          python -m studio.script_preview news "${{ inputs.category }}" || true
+          cat preview-*.md >> $GITHUB_STEP_SUMMARY || true

@@ -27,9 +27,10 @@ def learn(runs):
     subs = {}
     try:
         a = youtube.analytics((date.today() - timedelta(days=28)).isoformat(), date.today().isoformat(),
-                              metrics="views,subscribersGained", dimensions="video", sort="-views", max_results=200)
+                              metrics="views,subscribersGained,averageViewPercentage", dimensions="video",
+                              sort="-views", max_results=200)
         for row in a.get("rows") or []:
-            subs[row[0]] = {"views": row[1], "subs": row[2]}
+            subs[row[0]] = {"views": row[1], "subs": row[2], "retention": row[3]}
     except Exception as e:
         print("⚠️ ভিডিও-ভিত্তিক অ্যানালিটিক্স পাওয়া যায়নি:", e)
     agg = {}
@@ -44,6 +45,23 @@ def learn(runs):
         g["views"] += st.get("views", r.get("views", 0) or 0)
         g["fb_plays"] += r.get("fb_plays", 0) or 0
         g["ig_views"] += r.get("ig_views", 0) or 0
+    # কোন শুরু (হুক) আর কোন ধরন (আজকের ঘটনা / আজই কাজে লাগবে) দর্শক বেশি শেষ পর্যন্ত দেখছেন
+    hooks, modes = [], {}
+    for r in runs:
+        st = subs.get(r.get("video_id"), {})
+        if st.get("retention") is not None:
+            r["retention"] = round(st["retention"], 1)
+        if st.get("views", 0) >= 15 and st.get("retention") is not None:
+            if r.get("hook"):
+                hooks.append({"hook": r["hook"], "mode": r.get("mode", ""), "retention": st["retention"],
+                              "views": st["views"]})
+            m = modes.setdefault(r.get("mode") or "পুরোনো ধাঁচ", {"n": 0, "ret": 0.0, "views": 0})
+            m["n"] += 1
+            m["ret"] += st["retention"]
+            m["views"] += st["views"]
+    hooks.sort(key=lambda x: -x["retention"])
+    mode_scores = {k: {"n": v["n"], "retention_avg": round(v["ret"] / v["n"], 1), "views_avg": v["views"] // v["n"]}
+                   for k, v in modes.items()}
     scores = {}
     for s, g in agg.items():
         n = max(1, g["n"])
@@ -52,9 +70,11 @@ def learn(runs):
                      "score": round((g["subs"] * 50 + g["views"] + (g["fb_plays"] + g["ig_views"]) * 0.5) / n, 1)}
     Path("state").mkdir(exist_ok=True)
     Path("state/insights.json").write_text(json.dumps(
-        {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "series_scores": scores},
+        {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "series_scores": scores,
+         "hooks": hooks[:10], "mode_scores": mode_scores},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print("🧠 সিরিজের ফলাফল:", json.dumps(scores, ensure_ascii=False))
+    print("🧠 ধরন অনুযায়ী গড়ে কত % দেখেছে:", json.dumps(mode_scores, ensure_ascii=False))
 
 
 def main():

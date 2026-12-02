@@ -39,7 +39,14 @@ def pick_topic(kind, category, topic, use_trends=False):
             was_ai = any(w in last[0] for w in ai_words)
             want = "science" if was_ai else "ai"
         from . import trends
-        t = trends.pick(kind, want, load_used())
+        # দুটো মিশিয়ে: সকালের Short = "আজই কাজে লাগবে", বিকেলের Short = "আজকের ঘটনার বিজ্ঞান";
+        # বড় ভিডিও সপ্তাহ বদলে বদলে
+        now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+        if kind == "short":
+            mode = "useful" if now.hour < 12 else "news"
+        else:
+            mode = "news" if now.isocalendar()[1] % 2 else "useful"
+        t = trends.pick(kind, want, load_used(), mode=mode)
         if t:
             return t, want
     used = set(load_used())
@@ -71,6 +78,7 @@ def slugify(s):
 def produce(kind, category, topic, voice, dry=False, script_file=""):
     f = config.FORMATS[kind]
     special = None
+    brief = {}
     if script_file:
         # বিশেষ ভিডিও (যেমন চ্যানেল-পরিচিতি): তৈরি করা স্ক্রিপ্ট, গবেষণা/সিরিজ/বিষয়-তালিকা বাদ
         special = json.loads(Path(script_file).read_text(encoding="utf-8"))
@@ -94,14 +102,16 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     else:
         from . import writer
         log("🔍 ধাপ ১: গবেষণা চলছে...")
-        notes, sources = writer.research(topic, category)
+        from . import trends
+        brief = dict(trends.LAST)
+        notes, sources = writer.research(topic, category, context=brief.get("trend", ""))
         log(f"   উৎস পাওয়া গেছে: {len(sources)}টা")
         log("✍️ ধাপ ২: স্ক্রিপ্ট লেখা হচ্ছে...")
-        script = writer.write_script(topic, category, kind, notes)
+        script = writer.write_script(topic, category, kind, notes, brief=brief)
         log("🧪 ধাপ ৩: তথ্য যাচাই...")
         script, problems = writer.fact_check(script, notes)
         log(f"   সংশোধন: {len(problems)}টা")
-        limit = 95 if kind == "short" else 1350
+        limit = 80 if kind == "short" else 1350
         for _ in range(2):
             n = writer.count_words(script)
             if n <= limit:
@@ -114,9 +124,12 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     # শেষ প্রশ্ন শেষ দৃশ্যে না থাকলে যোগ করা
     q = (script.get("end_question") or "").strip()
     if q and q not in scenes[-1]["narration"]:
-        scenes.append({"narration": f"{q} কমেন্টে লিখে জানান, আর এমন অবাক করা তথ্যের জন্য ফলো করুন অবাক বিজ্ঞান!",
-                       "on_screen": "কমেন্টে জানান 👇", "visual": "stock_video",
-                       "search_en": scenes[-1].get("search_en", "science"), "label": ""})
+        if kind == "short":  # লম্বা বিদায়-কথা নয় — শেষ চমকের পরেই এক লাইনের প্রশ্ন (ফলো-বার্তা পর্দায় থাকে)
+            scenes[-1]["narration"] = scenes[-1]["narration"].rstrip() + " " + q
+        else:
+            scenes.append({"narration": f"{q} কমেন্টে লিখে জানান, আর এমন অবাক করা তথ্যের জন্য ফলো করুন অবাক বিজ্ঞান!",
+                           "on_screen": "কমেন্টে জানান 👇", "visual": "stock_video",
+                           "search_en": scenes[-1].get("search_en", "science"), "label": ""})
 
     # সিরিজ ও পর্ব নম্বর (দর্শক পরের পর্বের জন্য ফলো করে)
     names = config.SERIES.get(category, config.SERIES["science"])
@@ -253,7 +266,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
             "seconds": round(total, 1), "dir": str(outdir),
             "description": desc, "tags": list(seo.get("keywords", [])) + [h.lstrip("#") for h in seo.get("hashtags", [])],
             "ai_synthetic": bool(ai_used), "pinned_comment": seo.get("pinned_comment", ""),
-            "voice_used": tts.LAST_VOICE}
+            "voice_used": tts.LAST_VOICE,
+            "mode": brief.get("mode", ""),
+            "hook": (scenes[0].get("on_screen") or "") if scenes else ""}
     (outdir / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     log(f"\n✅ সম্পন্ন: {info['title']} ({total:.0f} সেকেন্ড)\n   {outdir}")
     return info

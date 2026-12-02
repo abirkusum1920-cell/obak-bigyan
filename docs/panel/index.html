@@ -203,12 +203,13 @@ function render(){
   document.getElementById("list").innerHTML=f.length?f.map(r=>{
     const k=cls(r);
     const kind=r.kind==="long"?"বড় ভিডিও":"Short";
-    const stats=r.video_id&&r.views!=null?`<br>▶️ YouTube: 👁️ ${bn(r.views)} · 👍 ${bn(r.likes)} · 💬 ${bn(r.comments)}`:"";
+    const stats=r.video_id&&r.views!=null?`<br>▶️ YouTube: 👁️ ${bn(r.views)} · 👍 ${bn(r.likes)} · 💬 ${bn(r.comments)}${r.retention!=null?` · ⏱️ গড়ে ${bn(Math.round(r.retention))}% দেখেছে`:""}`:"";
     const fbs=r.fb_id?`<br>📘 Facebook: ${r.fb_plays!=null?`▶️ ${bn(r.fb_plays)} বার চলেছে · `:""}${r.fb_reach!=null?`👥 ${bn(r.fb_reach)} জন · `:""}👍 ${bn(r.fb_likes)} · 💬 ${bn(r.fb_comments)}`:"";
     const igs=r.ig_id?`<br>📸 Instagram: ${r.ig_views!=null?`👁️ ${bn(r.ig_views)} · `:""}${r.ig_reach!=null?`👥 ${bn(r.ig_reach)} জন · `:""}❤️ ${bn(r.ig_likes)} · 💬 ${bn(r.ig_comments)}`:"";
     return `<div class="v ${k}">
       <span class="badge ${k}">${esc(r.stage||"")}</span>
       <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
+      ${r.mode?`<div class="m">${r.mode==="news"?"📰 ধরন: আজকের ঘটনার বিজ্ঞান":"💡 ধরন: আজই কাজে লাগবে"}${r.hook?` · শুরু: "${esc(r.hook)}"`:""}</div>`:""}
       ${r.voice?`<div class="m">🎙️ কণ্ঠ: ${/ব্যাকআপ/.test(r.voice)?"⚠️ ":"✅ "}${esc(r.voice)}</div>`:""}
       ${r.series?`<div class="m">📚 সিরিজ: ${esc(r.series)}${r.episode?` · পর্ব ${bn(r.episode)}`:""}</div>`:""}
       <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}${fbs}${igs}</div>

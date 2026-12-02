@@ -18,8 +18,9 @@ TTS_MODELS = [m.strip() for m in os.environ.get(
     if m.strip()]
 
 STYLE = ("Read the following Bengali text aloud in natural West Bengal (Kolkata) Bengali, as a warm, energetic, "
-         "curious male science storyteller talking to a friend — lively, amazed at the right moments, clear "
-         "pronunciation, natural pauses, not robotic, not too fast:\n\n")
+         "curious male science storyteller talking to a friend — lively and punchy, genuinely amazed at the right moments, "
+         "a tiny dramatic pause just before each surprising reveal, clear pronunciation, never robotic or flat, "
+         "brisk but not rushed:\n\n")
 
 
 def duration(path):

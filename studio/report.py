@@ -182,6 +182,15 @@ def main():
     else:
         for k, xs in sorted(groups.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
             lines.append(f"- {k}: {len(xs)}টা ভিডিও, গড়ে **{sum(xs) // len(xs)}** ভিউ")
+    try:
+        ms = json.load(open("state/insights.json", encoding="utf-8")).get("mode_scores", {})
+        if ms:
+            lines.append("\n## 🎯 কোন ধরনের Short দর্শক বেশি শেষ পর্যন্ত দেখছেন")
+            names = {"news": "📰 আজকের ঘটনার বিজ্ঞান", "useful": "💡 আজই কাজে লাগবে"}
+            for k, v in sorted(ms.items(), key=lambda kv: -kv[1]["retention_avg"]):
+                lines.append(f"- {names.get(k, k)}: {v['n']}টা ভিডিও, গড়ে **{v['retention_avg']}%** দেখেছে, গড় ভিউ {v['views_avg']}")
+    except Exception:
+        pass
     lines += [""] + facebook_section(start, end)
     lines += instagram_section(start, end)
     lines.append("\n_এই হিসাব প্রতি রবিবার রাতে নিজে থেকে তৈরি হয়।_")
