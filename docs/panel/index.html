@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অবাক বিজ্ঞান · নিয়ন্ত্রণ কেন্দ্র</title>
+<link rel="icon" href="../logo.png">
+<style>
+:root{--bg:#0f1526;--card:#182039;--line:#2a3456;--text:#eef1fb;--mut:#9aa6c7;--ok:#2fbf71;--bad:#ff5d5d;--warn:#ffb547;--info:#4da3ff;--acc:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0b1020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;border-radius:50%}
+header h1{font-size:19px;margin:0}
+header small{color:var(--mut);display:block;font-size:13px}
+#reload{margin-left:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+main{padding:14px;max-width:720px;margin:0 auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.bad{border-color:var(--bad);color:var(--bad)}.pill.warn{border-color:var(--warn);color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#10172d;border-radius:10px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--mut)}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}td.warn{color:var(--warn)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:block;text-decoration:none;text-align:center;padding:13px 8px;border-radius:12px;font-weight:700;font-size:15px;color:#0b1020;background:var(--acc)}
+.btn.s{background:#26304f;color:var(--text);border:1px solid var(--line)}
+.btn.r{background:#ff7a7a}.btn.g{background:#55d68f}
+.hint{font-size:13px;color:var(--mut);margin:10px 0 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#10172d;color:var(--text);border-radius:999px;padding:7px 13px;font-size:14px}
+.tab.on{background:var(--acc);color:#0b1020;border-color:var(--acc);font-weight:700}
+.v{border-left:5px solid var(--info);background:#10172d;border-radius:10px;padding:11px 12px;margin-bottom:10px}
+.v.ok{border-color:var(--ok)}.v.bad{border-color:var(--bad)}.v.warn{border-color:var(--warn)}
+.v .t{font-weight:700;font-size:15.5px;margin:3px 0}
+.v .m{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#26304f}
+.badge.ok{background:rgba(47,191,113,.18);color:var(--ok)}.badge.bad{background:rgba(255,93,93,.18);color:var(--bad)}.badge.warn{background:rgba(255,181,71,.18);color:var(--warn)}
+.v .err{margin-top:6px;font-size:13.5px;color:var(--bad)}
+.v .now{margin-top:4px;font-size:13.5px}
+.links{margin-top:7px;display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--info)}
+.next li{margin:4px 0}
+#err{display:none;background:#3a1620;border:1px solid var(--bad);color:#ffd0d0;padding:12px;border-radius:12px;margin-bottom:12px}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.png" alt="">
+  <div><h1>অবাক বিজ্ঞান · নিয়ন্ত্রণ কেন্দ্র</h1><small id="upd">লোড হচ্ছে…</small></div>
+  <button id="reload" onclick="load()">↻ নতুন করে</button>
+</header>
+<main>
+  <div id="err"></div>
+  <div class="pills" id="pills"></div>
+
+  <section class="card">
+    <h2>📊 হিসাব এক নজরে</h2>
+    <table>
+      <thead><tr><th></th><th>আজ</th><th>৭ দিন</th><th>মোট</th></tr></thead>
+      <tbody id="counts"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>📺 চ্যানেল</h2>
+    <div class="grid" id="chan"></div>
+  </section>
+
+  <section class="card">
+    <h2>🕒 পরের কাজ</h2>
+    <ul class="next" id="next"></ul>
+  </section>
+
+  <section class="card">
+    <h2>🎛️ নিজে হাতে চালান</h2>
+    <div class="btns">
+      <a class="btn" id="b-make" target="_blank">🎬 এখনই ভিডিও বানাও</a>
+      <a class="btn" id="b-toggle" target="_blank">⏯️ অটো পোস্ট চালু/বন্ধ</a>
+      <a class="btn s" id="b-comments" target="_blank">💬 এখনই কমেন্টের উত্তর</a>
+      <a class="btn s" id="b-report" target="_blank">📊 এখনই সাপ্তাহিক হিসাব</a>
+      <a class="btn s" id="b-panel" target="_blank">📋 এই পাতা হালনাগাদ</a>
+      <a class="btn s" href="https://studio.youtube.com/channel/UCCUjUkCXsOb21FwyIpNB32w/videos" target="_blank">🎞️ YouTube Studio</a>
+    </div>
+    <p class="hint">বোতামে চাপলে GitHub-এর পাতা খুলবে। সেখানে <b>"Run workflow"</b> চাপুন, তারপর সবুজ <b>"Run workflow"</b> বোতাম চাপুন। শুধু আপনি (GitHub-এ লগইন করা অবস্থায়) এটা চালাতে পারবেন।</p>
+  </section>
+
+  <section class="card">
+    <h2>🎞️ প্রতিটা ভিডিওর খবর</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">সব</button>
+      <button class="tab" data-f="up">আপলোড হয়েছে</button>
+      <button class="tab" data-f="bad">ব্যর্থ / আটকানো</button>
+      <button class="tab" data-f="made">শুধু তৈরি</button>
+    </div>
+    <div id="list"></div>
+  </section>
+  <footer>তথ্য নিজে থেকে হালনাগাদ হয় প্রতিটা ভিডিও বা কমেন্টের কাজ শেষ হলে, আর প্রতি ৬ ঘণ্টায়।<br>এই পাতায় কোনো গোপন চাবি বা পাসওয়ার্ড নেই।</footer>
+</main>
+<script>
+const REPO="https://github.com/abirkusum1920-cell/obak-bigyan";
+const wf=n=>`${REPO}/actions/workflows/${n}`;
+document.getElementById("b-make").href=wf("make-video.yml");
+document.getElementById("b-toggle").href=wf("control.yml");
+document.getElementById("b-comments").href=wf("comments.yml");
+document.getElementById("b-report").href=wf("weekly-report.yml");
+document.getElementById("b-panel").href=wf("panel.yml");
+const bn=n=>String(n??0).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DATA=null,FILTER="all";
+
+function cls(r){
+  if(r.problem||/ব্যর্থ/.test(r.stage||"")) return "bad";
+  if(r.video_id) return "ok";
+  if(/বন্ধ/.test(r.stage||"")) return "warn";
+  return "";
+}
+function istNow(){return new Date(Date.now()+330*60000);}
+function dayKey(d){return d.toISOString().slice(0,10);}
+
+function counts(runs){
+  const now=istNow(),today=dayKey(now),wk=new Date(now.getTime()-6*864e5);
+  const inDay=r=>r.time&&r.time.slice(0,10)===today;
+  const inWk=r=>r.time&&new Date(r.time.replace(" ","T")+":00Z")>=new Date(dayKey(wk)+"T00:00:00Z");
+  const rows=[["🛠️ তৈরি হয়েছে",r=>!/তৈরি ব্যর্থ/.test(r.stage||""),""],
+    ["⬆️ আপলোড হয়েছে",r=>!!r.video_id,"ok"],
+    ["❌ ব্যর্থ",r=>/ব্যর্থ/.test(r.stage||""),"bad"],
+    ["⛔ আটকানো / বাতিল",r=>!!r.problem,"warn"]];
+  return rows.map(([l,f,c])=>`<tr><td>${l}</td><td class="${c}">${bn(runs.filter(r=>inDay(r)&&f(r)).length)}</td><td class="${c}">${bn(runs.filter(r=>inWk(r)&&f(r)).length)}</td><td class="${c}">${bn(runs.filter(f).length)}</td></tr>`).join("");
+}
+
+function nextRuns(){
+  const now=istNow(),out=[];
+  for(let i=0;i<8&&out.length<3;i++){
+    const d=new Date(now.getTime()+i*864e5),k=dayKey(d),dow=d.getUTCDay();
+    const slots=[["06:00","Short"],["16:00","Short"]];
+    if(dow===0) slots.unshift(["07:00","বড় ভিডিও"]);
+    slots.sort();
+    for(const [t,k2] of slots){
+      const when=new Date(k+"T"+t+":00Z");
+      if(when>now&&out.length<3) out.push(`${i===0?"আজ":i===1?"কাল":k.slice(8,10)+"/"+k.slice(5,7)} ${bn(t)} — ${k2}`);
+    }
+  }
+  return out.map(x=>`<li>🎬 ${x}</li>`).join("")+`<li>💬 কমেন্টের উত্তর: প্রতি ৩ ঘণ্টায়</li><li>📊 সাপ্তাহিক হিসাব: রবিবার রাত ${bn(9)}টা</li>`;
+}
+
+function render(){
+  const d=DATA,runs=(d.runs||[]).slice().reverse();
+  document.getElementById("upd").textContent="শেষ হালনাগাদ: "+bn(d.updated)+" (ভারতীয় সময়)";
+  document.getElementById("pills").innerHTML=
+    `<span class="pill ${d.auto_upload?"ok":"warn"}">${d.auto_upload?"✅ অটো পোস্ট চালু":"⏸️ অটো পোস্ট বন্ধ"}</span>`+
+    `<span class="pill ${d.yt_ok?"ok":"bad"}">${d.yt_ok?"🔗 YouTube সংযোগ ঠিক":"⚠️ YouTube সংযোগে সমস্যা"}</span>`+
+    `<span class="pill">💬 উত্তর দেওয়া কমেন্ট: ${bn(d.replied_comments)}</span>`;
+  if(!d.yt_ok){const e=document.getElementById("err");e.style.display="block";e.textContent="YouTube সংযোগে সমস্যা: "+d.yt_error;}
+  document.getElementById("counts").innerHTML=counts(d.runs||[]);
+  const c=d.channel||{};
+  document.getElementById("chan").innerHTML=[["সাবস্ক্রাইবার",c.subscribers],["মোট ভিউ",c.views],["ভিডিও",c.videos]].map(([l,v])=>`<div class="stat"><b>${bn(v)}</b><span>${l}</span></div>`).join("");
+  document.getElementById("next").innerHTML=nextRuns();
+  const f=runs.filter(r=>FILTER==="all"||(FILTER==="up"&&r.video_id&&!r.problem)||(FILTER==="bad"&&cls(r)==="bad")||(FILTER==="made"&&!r.video_id&&cls(r)!=="bad"));
+  document.getElementById("list").innerHTML=f.length?f.map(r=>{
+    const k=cls(r);
+    const kind=r.kind==="long"?"বড় ভিডিও":"Short";
+    const stats=r.video_id&&r.views!=null?` · 👁️ ${bn(r.views)} · 👍 ${bn(r.likes)} · 💬 ${bn(r.comments)}`:"";
+    return `<div class="v ${k}">
+      <span class="badge ${k}">${esc(r.stage||"")}</span>
+      <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
+      <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}</div>
+      ${r.now?`<div class="now">${r.problem?"⛔":"🌐"} এখন: ${esc(r.now)}</div>`:""}
+      ${r.error?`<div class="err">কারণ: ${esc(r.error)}</div>`:""}
+      <div class="links">
+        ${r.video_id?`<a href="https://youtu.be/${esc(r.video_id)}" target="_blank">▶️ YouTube-এ দেখুন</a>`:""}
+        ${r.release?`<a href="${REPO}/releases/tag/${esc(r.release)}" target="_blank">⬇️ ভিডিও ডাউনলোড</a>`:""}
+        ${r.run_url&&!/runs\/$/.test(r.run_url)?`<a href="${esc(r.run_url)}" target="_blank">🧾 বিস্তারিত</a>`:""}
+      </div></div>`;}).join(""):`<p class="hint">এই ভাগে এখনো কিছু নেই।</p>`;
+}
+
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  FILTER=b.dataset.f;if(DATA)render();
+});
+
+async function load(){
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    DATA=await r.json();render();
+  }catch(e){
+    const el=document.getElementById("err");el.style.display="block";
+    el.textContent="তথ্য লোড হয়নি ("+e.message+")। একটু পরে আবার ↻ চাপুন।";
+  }
+}
+load();
+</script>
+</body>
+</html>

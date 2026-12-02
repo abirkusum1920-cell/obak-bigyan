@@ -76,8 +76,10 @@ jobs:
         run: |
           KIND="${IN_KIND:-short}"; CAT="${IN_CATEGORY:-auto}"; VOICE="${IN_VOICE:-male}"
           if [ "${{ github.event.schedule }}" = "30 1 * * 0" ]; then KIND=long; fi
+          echo "RUN_KIND=$KIND" >> $GITHUB_ENV
           echo "ধরন: $KIND | বিভাগ: $CAT | কণ্ঠ: $VOICE"
-          python -m studio.main --kind "$KIND" --category "$CAT" --topic "$IN_TOPIC" --voice "$VOICE"
+          set -o pipefail
+          python -u -m studio.main --kind "$KIND" --category "$CAT" --topic "$IN_TOPIC" --voice "$VOICE" 2>&1 | tee -a run.log
 
       - name: ফলাফল Releases-এ রাখা (ফোন থেকে ডাউনলোডের জন্য)
         env:
@@ -86,6 +88,7 @@ jobs:
           D=$(ls -d out/*/ | head -1)
           TITLE=$(python -c "import json,sys;print(json.load(open('${D}info.json'))['title'])")
           TAG="video-$(TZ=Asia/Kolkata date +%Y%m%d-%H%M%S)"
+          echo "RELEASE_TAG=$TAG" >> $GITHUB_ENV
           cp "${D}video.mp4" "${D}${TAG}.mp4"
           gh release create "$TAG" --title "🎬 $TITLE" --notes-file "${D}seo_bn.txt" \
             "${D}${TAG}.mp4" "${D}thumbnail.jpg" "${D}subtitles_bn.srt" "${D}script_bn.md" \
@@ -94,21 +97,27 @@ jobs:
           echo "Releases থেকে ডাউনলোড করুন: ${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG" >> $GITHUB_STEP_SUMMARY
 
       - name: YouTube-এ পোস্ট
-        if: vars.AUTO_UPLOAD != 'off'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
         run: |
+          if [ "$(python -c "import json;print(json.load(open('state/control.json')).get('auto_upload',True))" 2>/dev/null)" = "False" ]; then
+            echo "UPLOAD_PAUSED=1" >> $GITHUB_ENV
+            echo "### ⏸️ অটো পোস্ট বন্ধ আছে — ভিডিও তৈরি হয়েছে কিন্তু আপলোড হয়নি" >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
           D=$(ls -d out/*/ | head -1)
-          python -m studio.publish "$D"
+          set -o pipefail
+          python -u -m studio.publish "$D" 2>&1 | tee -a run.log
 
-      - name: কোন বিষয় হয়ে গেছে তা মনে রাখা
+      - name: ফলাফল নিয়ন্ত্রণ কেন্দ্রে লেখা ও বিষয় মনে রাখা
         if: always()
         run: |
+          python -m studio.runlog --status "${{ job.status }}" --log run.log || true
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/used_topics.json
-          git commit -m "ব্যবহৃত বিষয় আপডেট" || echo "কিছু বদলায়নি"
+          git add state/used_topics.json state/videos.json
+          git commit -m "ভিডিও রানের ফলাফল ও ব্যবহৃত বিষয়" || echo "কিছু বদলায়নি"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || echo "push হয়নি (পরের বার হবে)"
