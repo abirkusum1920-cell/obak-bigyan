@@ -2,6 +2,11 @@ name: "🔌 YouTube সংযোগ যাচাই"
 
 on:
   workflow_dispatch:
+    inputs:
+      video_id:
+        description: "কোনো ভিডিওর অবস্থা দেখতে চাইলে তার ID (না হলে খালি)"
+        type: string
+        default: ""
 
 jobs:
   check:
@@ -18,4 +23,5 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
         run: python -m studio.youtube

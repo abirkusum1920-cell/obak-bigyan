@@ -166,6 +166,12 @@ if __name__ == "__main__":
             with open(summary, "a", encoding="utf-8") as f:
                 f.write(f"### ✅ YouTube সংযোগ ঠিক আছে\nচ্যানেল: **{c['title']}** ({c['handle']})\n\n"
                         f"সাবস্ক্রাইবার: {c['subscribers']} · ভিউ: {c['views']} · ভিডিও: {c['videos']}\n")
+        vid = os.environ.get("VIDEO_ID", "").strip()
+        if vid:
+            v = video_status(vid) or {}
+            st = v.get("status", {})
+            print(f"🎬 ভিডিও {vid}: privacy={st.get('privacyStatus')} upload={st.get('uploadStatus')} "
+                  f"ভিউ={v.get('statistics', {}).get('viewCount')}")
         try:
             from datetime import date, timedelta
             a = analytics((date.today() - timedelta(days=7)).isoformat(), date.today().isoformat())
