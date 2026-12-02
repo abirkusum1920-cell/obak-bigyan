@@ -168,7 +168,7 @@ def produce(kind, category, topic, voice, dry=False):
     disclosure = ("এই ভিডিওর কিছু দৃশ্য AI দিয়ে তৈরি চিত্র বা সিমুলেশন (পর্দায় চিহ্নিত)। কণ্ঠ AI-তৈরি।"
                   if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
     desc = (seo.get("description", "") + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
-            + "\n\n🎥 দৃশ্য: " + (", ".join(f"{n} (Pexels)" for _, n, _ in credits[:8]) or "স্টক/AI")
+            + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
             + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
     pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"
             f"📝 বর্ণনা (কপি করে YouTube-এ দিন):\n{desc}\n\n"

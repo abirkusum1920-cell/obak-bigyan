@@ -42,7 +42,7 @@ def pexels_video(query, w, h, path, min_dur):
         try:
             _download(files[0]["link"], path)
             _used.add(v["id"])
-            CREDITS.append(("ভিডিও", v.get("user", {}).get("name", "Pexels"), v.get("url", "https://pexels.com")))
+            CREDITS.append(("ভিডিও", v.get("user", {}).get("name", "") + " (Pexels)", v.get("url", "https://pexels.com")))
             return path
         except Exception as e:
             print(f"  [Pexels ভিডিও] ডাউনলোড ব্যর্থ: {e}")
@@ -63,7 +63,7 @@ def pexels_photo(query, w, h, path):
         try:
             _download(p["src"]["large2x"], path)
             _used.add(p["id"])
-            CREDITS.append(("ছবি", p.get("photographer", "Pexels"), p.get("url", "https://pexels.com")))
+            CREDITS.append(("ছবি", p.get("photographer", "") + " (Pexels)", p.get("url", "https://pexels.com")))
             return path
         except Exception as e:
             print(f"  [Pexels ছবি] ডাউনলোড ব্যর্থ: {e}")
@@ -85,6 +85,13 @@ def commons_image(query, w, h, path):
         return None
     pages = list((r.json().get("query") or {}).get("pages", {}).values())
     pages.sort(key=lambda p: p.get("index", 99))
+    # প্রাসঙ্গিকতা: ছবির নামে খোঁজার মূল শব্দ থাকতেই হবে; বই/জার্নাল/জাহাজ ইত্যাদি বাদ
+    generic = {"photo", "image", "close", "closeup", "macro", "view", "scene", "with", "from", "under", "inside",
+               "glowing", "blue", "red", "light", "dark", "background", "realistic", "underwater", "fast", "slow"}
+    keys = [k for k in query.lower().split() if len(k) > 3 and k not in generic] or query.lower().split()
+    bad = ("cover", "journal", "book", "magazine", "logo", "map", "flag", "stamp", "yacht", "ship", "poster", "page")
+    pages = [p for p in pages if any(k in p["title"].lower() for k in keys)
+             and not any(b in p["title"].lower() for b in bad)]
     for pg in pages:
         ii = (pg.get("imageinfo") or [{}])[0]
         if ii.get("mime") not in ("image/jpeg", "image/png") or min(ii.get("width", 0), ii.get("height", 0)) < 700:
