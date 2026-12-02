@@ -118,7 +118,8 @@ def produce(kind, category, topic, voice, dry=False):
     except Exception:
         counts = {}
     episode = counts.get(series, 0) + 1
-    log(f"   সিরিজ: {series} · পর্ব {episode}")
+    ep_bn = str(episode).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+    log(f"   সিরিজ: {series} · পর্ব {ep_bn}")
 
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
@@ -151,7 +152,7 @@ def produce(kind, category, topic, voice, dry=False):
             ovs.append((png, a, (b if j < len(chunks) - 1 else d) + 0.02))
             srt.append((txt, t0 + a, t0 + b))
         if i == 0:
-            ovs.append((render.badge_png(work / "badge_series.png", kind, f"{series} · পর্ব {episode}", "top"),
+            ovs.append((render.badge_png(work / "badge_series.png", kind, f"{series} · পর্ব {ep_bn}", "top"),
                         0.0, min(d, 4.0)))
         if i == len(scenes) - 1:
             ovs.append((render.badge_png(work / "badge_follow.png", kind, "ফলো করুন · রোজ নতুন অবাক তথ্য", "bottom"),
@@ -231,7 +232,7 @@ def produce(kind, category, topic, voice, dry=False):
     if not dry:
         mark_used(topic)
     base_title = seo.get("title") or script.get("title") or topic
-    ep_tag = f" | {series} পর্ব {episode}"
+    ep_tag = f" | {series} পর্ব {ep_bn}"
     full_title = base_title + ep_tag if len(base_title + ep_tag) <= 100 else base_title
     if not dry:
         counts[series] = episode
