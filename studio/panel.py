@@ -152,6 +152,23 @@ def main():
         data["quota"] = {"items": quota.summary(defaults), "reset_ist": quota.reset_ist(), "day": quota.pacific_day()}
     except Exception as e:
         data["quota_error"] = str(e)[:200]
+    # সিরিজের ভিডিও Playlist-এ না উঠে থাকলে এখন তোলা (আগে কোনো কারণে ব্যর্থ হলে)
+    try:
+        if data.get("yt_ok"):
+            pls = load("state/playlists.json", {})
+            members = {}
+            for r in data["runs"]:
+                s, vid = r.get("series"), r.get("video_id")
+                if not (s and vid and s in pls) or r.get("problem"):
+                    continue
+                if s not in members:
+                    members[s] = youtube.playlist_video_ids(pls[s])
+                if vid not in members[s]:
+                    youtube.add_to_playlist(pls[s], vid)
+                    members[s].add(vid)
+                    print(f"📂 Playlist-এ তোলা হল: {r.get('title', vid)[:60]}")
+    except Exception as e:
+        print("⚠️ Playlist মেলানো গেল না:", e)
     learn(data["runs"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

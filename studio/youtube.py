@@ -149,12 +149,24 @@ def series_playlist(series):
     return pid
 
 
-def add_to_playlist(playlist_id, video_id):
-    return _check(requests.post(f"{API}/playlistItems", params={"part": "snippet"}, timeout=30,
-                                headers=_h({"Content-Type": "application/json"}),
-                                json={"snippet": {"playlistId": playlist_id,
-                                                  "resourceId": {"kind": "youtube#video", "videoId": video_id}}}),
-                  "Playlist-এ যোগ")
+def add_to_playlist(playlist_id, video_id, tries=4):
+    """নতুন তৈরি Playlist-এ সঙ্গে সঙ্গে যোগ করতে গেলে YouTube কখনো 409 দেয় — একটু থেমে আবার চেষ্টা।"""
+    import time as _t
+    for i in range(tries):
+        r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, timeout=30,
+                          headers=_h({"Content-Type": "application/json"}),
+                          json={"snippet": {"playlistId": playlist_id,
+                                            "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        if r.status_code in (409, 500, 503) and i < tries - 1:
+            _t.sleep(20 * (i + 1))
+            continue
+        return _check(r, "Playlist-এ যোগ")
+
+
+def playlist_video_ids(playlist_id):
+    j = _check(requests.get(f"{API}/playlistItems", headers=_h(), timeout=30, params={
+        "part": "contentDetails", "playlistId": playlist_id, "maxResults": 50}), "Playlist পড়া")
+    return {i["contentDetails"]["videoId"] for i in j.get("items", [])}
 
 
 def comment_threads(channel_id, max_results=50):
