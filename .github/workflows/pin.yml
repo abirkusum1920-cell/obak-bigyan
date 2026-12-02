@@ -1,0 +1,27 @@
+name: "📌 ভিডিও সামনে রাখা (ট্রেলার / pin)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_id:
+        type: string
+        default: ""
+      facebook_id:
+        type: string
+        default: ""
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python -m studio.pin "${{ inputs.youtube_id }}" "${{ inputs.facebook_id }}"
