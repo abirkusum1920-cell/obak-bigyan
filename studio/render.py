@@ -272,8 +272,9 @@ def build_audio(voice_files, durations, music_path, out_path, workdir):
     voice = workdir / "voice.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(voice)])
     # মিউজিক কণ্ঠের নিচে নিচু থাকবে (ducking), শেষে জোর সমান করা
-    fc = ("[0:a]asplit=2[v][sc];[1:a]volume=0.62[m];"
-          "[m][sc]sidechaincompress=threshold=0.03:ratio=7:attack=20:release=450:makeup=1[md];"
+    # মিউজিক জোরালো কিন্তু কথার নিচে: কথা চলার সময় আরও নেমে যায়
+    fc = ("[0:a]asplit=2[v][sc];[1:a]volume=0.45[m];"
+          "[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=380:makeup=1[md];"
           "[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice), "-stream_loop", "-1", "-i", str(music_path),
          "-filter_complex", fc, "-map", "[out]", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", str(out_path)])
@@ -297,7 +298,50 @@ def srt_time(t):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def thumbnail(src_frame, text, out_path):
+def thumbnail_vertical(src_frame, text, out_path):
+    """Shorts-এর জন্য খাড়া থাম্বনেইল (1080x1920): ছবি + মাঝখানে বড় শিরোনাম, পুরোটা পড়া যায়।"""
+    W, H = 1080, 1920
+    im = Image.open(src_frame).convert("RGB")
+    r = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
+    left, top = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((left, top, left + W, top + H)).convert("RGBA")
+    d0 = ImageDraw.Draw(im)
+    size = 150
+    fnt = font(size)
+    text = clean(text)
+    lines = wrap(d0, text, fnt, 900)
+    while len(lines) > 4 and size > 90:
+        size -= 10
+        fnt = font(size)
+        lines = wrap(d0, text, fnt, 900)
+    block = len(lines) * size * 1.25
+    y0 = int((H - block) / 2)
+    # লেখার পিছনে গাঢ় নরম পটি, যাতে যেকোনো ছবিতে স্পষ্ট পড়া যায়
+    band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    pad = 70
+    for yy in range(max(0, y0 - pad * 2), min(H, int(y0 + block + pad * 2))):
+        dist = min(yy - (y0 - pad * 2), (y0 + block + pad * 2) - yy)
+        a = int(185 * min(1, dist / (pad * 1.5)))
+        bd.line([(0, yy), (W, yy)], fill=(5, 10, 40, a))
+    im.alpha_composite(band)
+    d = ImageDraw.Draw(im)
+    y = y0
+    for i, l in enumerate(lines):
+        draw_mixed(d, (W / 2, y), l, fnt, YELLOW if i % 2 == 0 else WHITE, 12)
+        y += size * 1.25
+    im.alpha_composite(logo(170), ((W - 170) // 2, 150))
+    hfnt = font(52)
+    tag = "অবাক বিজ্ঞান · @obakbigyan"
+    draw_mixed(d, (W / 2, H - 260), tag, hfnt, WHITE, 6)
+    im.convert("RGB").save(out_path, quality=92)
+    return out_path
+
+
+def thumbnail(src_frame, text, out_path, vertical=False):
+    if vertical:
+        return thumbnail_vertical(src_frame, text, out_path)
     W, H = 1280, 720
     im = Image.open(src_frame).convert("RGB")
     r = max(W / im.width, H / im.height)

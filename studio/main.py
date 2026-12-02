@@ -177,7 +177,8 @@ def produce(kind, category, topic, voice, dry=False):
 
     # ৯. থাম্বনেইল, স্ক্রিপ্ট, সাবটাইটেল, SEO, উৎস, ঘোষণা
     log("🖼️ ধাপ ৮: থাম্বনেইল আর SEO প্যাকেট...")
-    render.thumbnail(first_frame_src, script.get("thumbnail_text") or script.get("title") or topic, outdir / "thumbnail.jpg")
+    render.thumbnail(first_frame_src, script.get("thumbnail_text") or script.get("title") or topic, outdir / "thumbnail.jpg",
+                     vertical=(kind == "short"))
     (outdir / "subtitles_bn.srt").write_text("".join(
         f"{n}\n{render.srt_time(a)} --> {render.srt_time(b)}\n{txt}\n\n" for n, (txt, a, b) in enumerate(srt, 1)),
         encoding="utf-8")

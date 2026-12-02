@@ -1,0 +1,45 @@
+name: "🖼️ থাম্বনেইল ঠিক করা"
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release-এর নাম (যেমন video-20261202-091117)"
+        type: string
+      title:
+        description: "থাম্বনেইলের লেখা"
+        type: string
+      video_id:
+        description: "YouTube ভিডিও ID (শুধু দেখতে চাইলে -)"
+        type: string
+        default: "-"
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: থাম্বনেইল তৈরি ও বসানো
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          REL: ${{ inputs.release }}
+          TITLE: ${{ inputs.title }}
+          VID: ${{ inputs.video_id }}
+        run: |
+          gh release download "$REL" -R "${{ github.repository }}" --pattern "*.mp4" -D dl
+          python -m studio.fix_thumb "$(ls dl/*.mp4 | head -1)" "$TITLE" "$VID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thumbnail
+          path: thumbnail_new.jpg
