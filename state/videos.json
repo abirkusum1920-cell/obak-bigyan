@@ -140,5 +140,27 @@
   "ig_url": "",
   "stage": "তৈরি ব্যর্থ",
   "error": "কোডে সমস্যা: স্ক্রিপ্ট ছোট করার সময় Gemini-র উত্তর অন্য আকারে এসেছিল (ঠিক করা হয়েছে)"
+ },
+ {
+  "time": "2026-12-02 17:22",
+  "trigger": "হাতে চালানো",
+  "kind": "short",
+  "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 1,
+  "topic": "AI Hallucination: এআই কেন আত্মবিশ্বাসের সাথে একদম নিখুঁত মিথ্যা তথ্য বানিয়ে ফেলে?",
+  "seconds": 54.0,
+  "release": "video-20261202-172036",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/46872630010",
+  "video_id": "6bESBLvBMqU",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "29289516910671336",
+  "fb_url": "https://www.facebook.com/reel/29289516910671336/",
+  "voice": "Gemini Charon",
+  "ig_id": "18384467797241732",
+  "ig_url": "https://www.instagram.com/reel/DgcfTKHJaZI/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
