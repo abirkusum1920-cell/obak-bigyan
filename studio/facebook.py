@@ -125,6 +125,10 @@ def video_stats(video_id):
 def caption(info, yt_url=""):
     desc = info.get("description", "")
     parts = [info.get("title", "")]
+    if info.get("end_question"):
+        parts.append(f"👇 {info['end_question']} কমেন্টে লিখুন!")
+    if info.get("next_tease"):
+        parts.append(f"🔜 পরের পর্বে: {info['next_tease']} — ফলো করে রাখুন!")
     if yt_url:
         parts.append(f"▶️ YouTube-এ দেখুন: {yt_url}")
     parts.append(desc)

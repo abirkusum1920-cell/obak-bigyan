@@ -84,6 +84,8 @@ def caption(info, yt_url=""):
     parts = [info.get("title", ""), main[:1300]]
     if info.get("end_question"):
         parts.append(f"👇 {info['end_question']} কমেন্টে লিখুন!")
+    if info.get("next_tease"):
+        parts.append(f"🔜 পরের পর্বে: {info['next_tease']}")
     parts.append("🔔 রোজ নতুন অবাক তথ্য — ফলো করুন @obakbigyan\n"
                  "📚 তথ্যসূত্র ও বিস্তারিত: YouTube-এ \"অবাক বিজ্ঞান\" (@obakbigyan)")
     if disclosure:

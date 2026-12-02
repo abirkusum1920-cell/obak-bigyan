@@ -57,6 +57,8 @@ def main(folder):
         first = (info["end_question"] + " 👇 কমেন্টে লিখুন!\n\n" + first).strip()
     if pl_url:
         first += f"\n\n📚 \"{info['series']}\"-এর সব পর্ব একসাথে: {pl_url}"
+    if info.get("next_tease") and info["next_tease"] not in first:
+        first = first.strip() + f"\n\n🔜 পরের পর্বে: {info['next_tease']} — ফলো করে রাখুন!"
     info["pinned_comment"] = first.strip()
     if info.get("pinned_comment"):
         try:
