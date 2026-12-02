@@ -122,6 +122,41 @@ def video_status(video_id):
     return (j.get("items") or [None])[0]
 
 
+def series_playlist(series):
+    """সিরিজের Playlist খুঁজে দেয়, না থাকলে তৈরি করে। ফেরত: playlist id।"""
+    import json as _j
+    sp = Path("state/playlists.json")
+    try:
+        known = _j.loads(sp.read_text(encoding="utf-8"))
+    except Exception:
+        known = {}
+    if known.get(series):
+        return known[series]
+    title = f"{series} | অবাক বিজ্ঞান"
+    j = _check(requests.get(f"{API}/playlists", headers=_h(), timeout=30, params={
+        "part": "snippet", "mine": "true", "maxResults": 50}), "Playlist তালিকা")
+    pid = next((p["id"] for p in j.get("items", []) if p["snippet"]["title"] == title), None)
+    if not pid:
+        j = _check(requests.post(f"{API}/playlists", params={"part": "snippet,status"}, timeout=30,
+                                 headers=_h({"Content-Type": "application/json"}),
+                                 json={"snippet": {"title": title, "defaultLanguage": "bn",
+                                                   "description": f"অবাক বিজ্ঞান-এর \"{series}\" সিরিজের সব পর্ব — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়।"},
+                                       "status": {"privacyStatus": "public"}}), "Playlist তৈরি")
+        pid = j["id"]
+    known[series] = pid
+    sp.parent.mkdir(exist_ok=True)
+    sp.write_text(_j.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8")
+    return pid
+
+
+def add_to_playlist(playlist_id, video_id):
+    return _check(requests.post(f"{API}/playlistItems", params={"part": "snippet"}, timeout=30,
+                                headers=_h({"Content-Type": "application/json"}),
+                                json={"snippet": {"playlistId": playlist_id,
+                                                  "resourceId": {"kind": "youtube#video", "videoId": video_id}}}),
+                  "Playlist-এ যোগ")
+
+
 def comment_threads(channel_id, max_results=50):
     j = _check(requests.get(f"{API}/commentThreads", headers=_h(), timeout=30, params={
         "part": "snippet,replies", "allThreadsRelatedToChannelId": channel_id,

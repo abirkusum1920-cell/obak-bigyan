@@ -20,6 +20,42 @@ def load(p, default):
         return default
 
 
+def learn(runs):
+    """কোন সিরিজে সবচেয়ে বেশি নতুন সাবস্ক্রাইবার/ভিউ আসছে — state/insights.json-এ লেখে।
+    পরের ভিডিওর স্ক্রিপ্ট-লেখক এই ক্রম দেখে সিরিজ বাছে।"""
+    from datetime import date
+    subs = {}
+    try:
+        a = youtube.analytics((date.today() - timedelta(days=28)).isoformat(), date.today().isoformat(),
+                              metrics="views,subscribersGained", dimensions="video", sort="-views", max_results=200)
+        for row in a.get("rows") or []:
+            subs[row[0]] = {"views": row[1], "subs": row[2]}
+    except Exception as e:
+        print("⚠️ ভিডিও-ভিত্তিক অ্যানালিটিক্স পাওয়া যায়নি:", e)
+    agg = {}
+    for r in runs:
+        s = r.get("series")
+        if not s or not (r.get("video_id") or r.get("fb_id")):
+            continue
+        st = subs.get(r.get("video_id"), {})
+        g = agg.setdefault(s, {"n": 0, "subs": 0, "views": 0, "fb_plays": 0})
+        g["n"] += 1
+        g["subs"] += st.get("subs", 0)
+        g["views"] += st.get("views", r.get("views", 0) or 0)
+        g["fb_plays"] += r.get("fb_plays", 0) or 0
+    scores = {}
+    for s, g in agg.items():
+        n = max(1, g["n"])
+        scores[s] = {"n": g["n"], "subs_avg": g["subs"] / n, "views_avg": g["views"] / n,
+                     "fb_plays_avg": g["fb_plays"] / n,
+                     "score": round((g["subs"] * 50 + g["views"] + g["fb_plays"] * 0.5) / n, 1)}
+    Path("state").mkdir(exist_ok=True)
+    Path("state/insights.json").write_text(json.dumps(
+        {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "series_scores": scores},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    print("🧠 সিরিজের ফলাফল:", json.dumps(scores, ensure_ascii=False))
+
+
 def main():
     runs = load("state/videos.json", [])
     control = load("state/control.json", {"auto_upload": True})
@@ -83,6 +119,7 @@ def main():
                         data["fb_insights_missing"] = True
     except Exception as e:
         data["fb_error"] = str(e)[:200]
+    learn(data["runs"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print("✅ নিয়ন্ত্রণ কেন্দ্রের তথ্য তৈরি:", len(data["runs"]), "টা রেকর্ড")

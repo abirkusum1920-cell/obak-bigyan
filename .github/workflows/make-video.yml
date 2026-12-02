@@ -132,6 +132,6 @@ jobs:
           python -m studio.runlog --status "${{ job.status }}" --log run.log || true
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/used_topics.json state/videos.json
+          for f in state/used_topics.json state/videos.json state/series.json state/playlists.json; do [ -f "$f" ] && git add "$f"; done
           git commit -m "ভিডিও রানের ফলাফল ও ব্যবহৃত বিষয়" || echo "কিছু বদলায়নি"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || echo "push হয়নি (পরের বার হবে)"

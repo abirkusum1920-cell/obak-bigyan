@@ -206,6 +206,31 @@ def overlay_png(path, kind, on_screen, sub, label):
     return path
 
 
+def badge_png(path, kind, text, where="top"):
+    """স্বচ্ছ পটে একটা গোল-কোণা ব্যাজ: সিরিজ-পর্বের নাম (ওপরে) বা ফলো করার আহ্বান (নিচে)।"""
+    f = config.FORMATS[kind]
+    w, h = f["w"], f["h"]
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    text = clean(text)
+    if where == "top":
+        fs = font(44 if kind == "short" else 36)
+        y = 108 if kind == "short" else 40
+        fill, outline, color = (10, 20, 60, 190), YELLOW, YELLOW
+    else:
+        fs = font(54 if kind == "short" else 44)
+        y = 1560 if kind == "short" else 820
+        fill, outline, color = (230, 33, 23, 235), WHITE, WHITE
+    tw = mixed_len(d, text, fs)
+    pad = 34
+    x0 = (w - tw) / 2 - pad
+    d.rounded_rectangle([x0, y, x0 + tw + pad * 2, y + fs.size + 34], radius=(fs.size + 34) // 2,
+                        fill=fill, outline=outline, width=4)
+    draw_mixed(d, (w / 2, y + 12), text, fs, color, 0)
+    img.save(path)
+    return path
+
+
 def split_subs(text, kind):
     """কথাকে ছোট ছোট সাবটাইটেল টুকরোয় ভাগ করে।"""
     max_words = 5 if kind == "short" else 8

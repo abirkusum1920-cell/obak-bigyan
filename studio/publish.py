@@ -43,6 +43,21 @@ def main(folder):
         result["thumbnail"] = "ok"
     except youtube.YTError as e:
         result["thumbnail"] = f"হয়নি: {e}"[:300]
+    pl_url = ""
+    if info.get("series"):
+        try:
+            pid = youtube.series_playlist(info["series"])
+            youtube.add_to_playlist(pid, v["id"])
+            pl_url = f"https://www.youtube.com/playlist?list={pid}"
+            result["playlist"] = pl_url
+        except youtube.YTError as e:
+            result["playlist"] = f"হয়নি: {e}"[:200]
+    first = info.get("pinned_comment") or ""
+    if info.get("end_question") and info["end_question"] not in first:
+        first = (info["end_question"] + " 👇 কমেন্টে লিখুন!\n\n" + first).strip()
+    if pl_url:
+        first += f"\n\n📚 \"{info['series']}\"-এর সব পর্ব একসাথে: {pl_url}"
+    info["pinned_comment"] = first.strip()
     if info.get("pinned_comment"):
         try:
             youtube.post_comment(v["id"], info["pinned_comment"])
@@ -62,7 +77,8 @@ def main(folder):
     if privacy != "private" and result["actual_privacy"] == "private":
         lines.append("⚠️ Google এখনো এই অ্যাপকে যাচাই (Audit) করেনি, তাই ভিডিও Private-এ আটকে রাখা হয়েছে। "
                      "Audit পাস হলে পরের ভিডিওগুলো নিজে থেকেই Public হবে।")
-    lines.append(f"থাম্বনেইল: {result['thumbnail']} · প্রথম কমেন্ট: {result.get('first_comment', '—')}")
+    lines.append(f"থাম্বনেইল: {result['thumbnail']} · প্রথম কমেন্ট: {result.get('first_comment', '—')}"
+                 f" · Playlist: {result.get('playlist', '—')}")
     summary("\n\n".join(lines))
     return result
 

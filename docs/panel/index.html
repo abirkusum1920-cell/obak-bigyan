@@ -188,6 +188,7 @@ function render(){
     return `<div class="v ${k}">
       <span class="badge ${k}">${esc(r.stage||"")}</span>
       <div class="t">${esc(r.title||r.topic||"(নাম পাওয়া যায়নি)")}</div>
+      ${r.series?`<div class="m">📚 সিরিজ: ${esc(r.series)}${r.episode?` · পর্ব ${bn(r.episode)}`:""}</div>`:""}
       <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}${fbs}</div>
       ${r.now?`<div class="now">${r.problem?"⛔":"🌐"} এখন: ${esc(r.now)}</div>`:""}
       ${r.error?`<div class="err">কারণ: ${esc(r.error)}</div>`:""}

@@ -109,6 +109,17 @@ def produce(kind, category, topic, voice, dry=False):
                        "on_screen": "কমেন্টে জানান 👇", "visual": "stock_video",
                        "search_en": scenes[-1].get("search_en", "science"), "label": ""})
 
+    # সিরিজ ও পর্ব নম্বর (দর্শক পরের পর্বের জন্য ফলো করে)
+    names = config.SERIES.get(category, config.SERIES["science"])
+    series = script.get("series") if script.get("series") in names else names[0]
+    sstate = Path("state/series.json")
+    try:
+        counts = json.loads(sstate.read_text(encoding="utf-8"))
+    except Exception:
+        counts = {}
+    episode = counts.get(series, 0) + 1
+    log(f"   সিরিজ: {series} · পর্ব {episode}")
+
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
     pad = 0.35 if kind == "short" else 0.6
@@ -139,6 +150,12 @@ def produce(kind, category, topic, voice, dry=False):
             png = render.overlay_png(work / f"o{i:02d}_{j:02d}.png", kind, s.get("on_screen", ""), txt, s.get("label", ""))
             ovs.append((png, a, (b if j < len(chunks) - 1 else d) + 0.02))
             srt.append((txt, t0 + a, t0 + b))
+        if i == 0:
+            ovs.append((render.badge_png(work / "badge_series.png", kind, f"{series} · পর্ব {episode}", "top"),
+                        0.0, min(d, 4.0)))
+        if i == len(scenes) - 1:
+            ovs.append((render.badge_png(work / "badge_follow.png", kind, "ফলো করুন · রোজ নতুন অবাক তথ্য", "bottom"),
+                        max(0.0, d - 3.0), d + 0.02))
         clip = render.scene_clip(src, sk, d, kind, ovs, work / f"c{i:02d}.mp4", i)
         clips.append(clip)
         if first_frame_src is None:
@@ -213,7 +230,15 @@ def produce(kind, category, topic, voice, dry=False):
     shutil.rmtree(work, ignore_errors=True)
     if not dry:
         mark_used(topic)
-    info = {"title": seo.get("title") or script.get("title") or topic, "topic": topic, "kind": kind,
+    base_title = seo.get("title") or script.get("title") or topic
+    ep_tag = f" | {series} পর্ব {episode}"
+    full_title = base_title + ep_tag if len(base_title + ep_tag) <= 100 else base_title
+    if not dry:
+        counts[series] = episode
+        sstate.parent.mkdir(exist_ok=True)
+        sstate.write_text(json.dumps(counts, ensure_ascii=False, indent=1), encoding="utf-8")
+    info = {"title": full_title, "topic": topic, "kind": kind, "series": series, "episode": episode,
+            "next_tease": script.get("next_tease", ""), "end_question": script.get("end_question", ""),
             "seconds": round(total, 1), "dir": str(outdir),
             "description": desc, "tags": list(seo.get("keywords", [])) + [h.lstrip("#") for h in seo.get("hashtags", [])],
             "ai_synthetic": bool(ai_used), "pinned_comment": seo.get("pinned_comment", "")}

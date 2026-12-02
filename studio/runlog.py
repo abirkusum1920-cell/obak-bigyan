@@ -72,6 +72,8 @@ def main():
         "trigger": "নিজে থেকে" if os.environ.get("GITHUB_EVENT_NAME") == "schedule" else "হাতে চালানো",
         "kind": info.get("kind") or os.environ.get("RUN_KIND", "short"),
         "title": info.get("title", ""),
+        "series": info.get("series", ""),
+        "episode": info.get("episode"),
         "topic": info.get("topic", ""),
         "seconds": info.get("seconds"),
         "release": os.environ.get("RELEASE_TAG", ""),
