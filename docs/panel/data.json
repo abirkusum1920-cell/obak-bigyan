@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 12:25",
+ "updated": "2026-12-02 12:51",
  "auto_upload": true,
  "facebook": true,
  "replied_comments": 0,
@@ -69,10 +69,11 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 417,
+   "views": 497,
    "likes": 4,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 40,
    "fb_likes": 0,
    "fb_comments": 0
   },
@@ -117,7 +118,7 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 5,
+   "views": 0,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
@@ -129,6 +130,5 @@
   "name": "অবাক বিজ্ঞান",
   "followers": 1,
   "link": "https://www.facebook.com/1567904266397053"
- },
- "fb_insights_missing": true
+ }
 }
