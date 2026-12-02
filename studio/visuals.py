@@ -70,6 +70,21 @@ def pexels_photo(query, w, h, path):
     return None
 
 
+GENERIC = {"photo", "image", "close", "closeup", "macro", "view", "scene", "with", "from", "under", "inside", "glowing",
+           "blue", "red", "light", "dark", "background", "realistic", "underwater", "fast", "slow", "shot", "video",
+           "footage", "cinematic", "the", "and", "into", "over", "near"}
+
+
+def keywords(query):
+    ks = [k for k in query.lower().split() if len(k) > 3 and k not in GENERIC]
+    return ks or query.lower().split()
+
+
+def relevant(tags, query):
+    t = (tags or "").lower()
+    return any(k in t or k.rstrip("s") in t for k in keywords(query))
+
+
 def pixabay_video(query, w, h, path, min_dur):
     """Pixabay — ফ্রি চলমান ভিডিও (বাণিজ্যিক ব্যবহারও বৈধ)।"""
     if not config.PIXABAY_API_KEY:
@@ -79,7 +94,7 @@ def pixabay_video(query, w, h, path, min_dur):
     if r.status_code != 200:
         print(f"  [Pixabay ভিডিও] HTTP {r.status_code}")
         return None
-    hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used]
+    hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used and relevant(v.get("tags"), query)]
     vertical = h > w
     # খাড়া ভিডিওর জন্য খাড়া ক্লিপ আগে, তারপর যথেষ্ট লম্বা ক্লিপ
     hits.sort(key=lambda v: (((v["videos"].get("medium") or {}).get("height", 0) >
@@ -109,7 +124,8 @@ def pixabay_photo(query, w, h, path):
         "orientation": "vertical" if h > w else "horizontal"})
     if r.status_code != 200:
         return None
-    for p in [x for x in r.json().get("hits", []) if ("pbp", x["id"]) not in _used][:4]:
+    for p in [x for x in r.json().get("hits", []) if ("pbp", x["id"]) not in _used
+              and relevant(x.get("tags"), query)][:4]:
         try:
             _download(p["largeImageURL"], path)
             _used.add(("pbp", p["id"]))
@@ -243,6 +259,11 @@ def get_visual(scene, idx, w, h, workdir, min_dur):
     }.get(want, ["video", "photo", "commons", "ai"])
     if spacey:
         order.insert(order.index("commons"), "nasa")
+    def done(p, k, ai=False):
+        if not ai:
+            scene["label"] = ""  # আসল ফুটেজ/ছবি — "AI চিত্র" লেখা লাগবে না
+        return p, k
+
     for kind in order:
         try:
             if kind == "video":
@@ -251,28 +272,28 @@ def get_visual(scene, idx, w, h, workdir, min_dur):
                 if not p and len(q.split()) > 2:  # কম শব্দে আবার খোঁজ
                     p = pixabay_video(" ".join(q.split()[:2]), w, h, base.with_suffix(".mp4"), min_dur)
                 if p:
-                    return p, "video"
+                    return done(p, "video")
             elif kind == "photo":
                 p = pixabay_photo(q, w, h, base.with_suffix(".jpg")) or pexels_photo(q, w, h, base.with_suffix(".jpg"))
                 if p:
-                    return p, "image"
+                    return done(p, "image")
             elif kind == "commons":
                 p = commons_image(q, w, h, base.with_suffix(".wm.jpg"))
                 if not p and len(q.split()) > 2:  # কম শব্দে আবার খোঁজ
                     p = commons_image(" ".join(q.split()[:2]), w, h, base.with_suffix(".wm.jpg"))
                 if p:
-                    return p, "image"
+                    return done(p, "image")
             elif kind == "nasa":
                 p = nasa_image(q, w, h, base.with_suffix(".nasa.jpg"))
                 if p:
-                    return p, "image"
+                    return done(p, "image")
             else:
                 prompt = scene.get("image_prompt_en") or q
                 p = ai_image(prompt, w, h, base.with_suffix(".ai.jpg"))
                 if p:
                     if not scene.get("label"):
                         scene["label"] = "AI চিত্র"
-                    return p, "image"
+                    return done(p, "image", ai=True)
         except Exception as e:
             print(f"  [দৃশ্য {idx}] {kind} ব্যর্থ: {e}")
     print(f"  [দৃশ্য {idx}] কোনো দৃশ্য পাওয়া গেল না — বিকল্প পটভূমি")

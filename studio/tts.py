@@ -146,7 +146,7 @@ def split_by_silence(audio, texts, workdir):
     return files, durs
 
 
-def speak_all(texts, voice, workdir, chunk=6):
+def speak_all(texts, voice, workdir, chunk=9):
     """পুরো স্ক্রিপ্ট কম অনুরোধে (Shorts-এ ১টা) — Gemini-র দৈনিক ফ্রি সীমা বাঁচাতে।
     না পারলে দৃশ্য ধরে ধরে বিকল্প কণ্ঠে।"""
     plan = config.VOICES.get(voice) or [tuple(voice.split(":", 1))]
