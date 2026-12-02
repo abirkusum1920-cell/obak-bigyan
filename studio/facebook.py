@@ -122,6 +122,14 @@ if __name__ == "__main__":
         else:
             p = page()
             print(f"✅ Facebook সংযোগ ঠিক — পেজ: {p.get('name')} (ID {p.get('id')}) · ফলোয়ার: {p.get('followers_count')}")
+            print("   পেজের লিংক:", p.get("link"))
+            vid = os.environ.get("FB_VIDEO_ID", "").strip()
+            if vid:
+                try:
+                    print("   ভিডিও অবস্থা:", json.dumps(_ok(requests.get(f"{GRAPH}/{vid}", timeout=30, params={
+                        "fields": "status,permalink_url,published,length", "access_token": token()}), "ভিডিও"), ensure_ascii=False))
+                except FBError as e:
+                    print("   ভিডিও অবস্থা দেখা গেল না:", e)
             try:
                 dt = requests.get(f"{GRAPH}/debug_token", timeout=30, params={
                     "input_token": token(), "access_token": token()}).json().get("data", {})

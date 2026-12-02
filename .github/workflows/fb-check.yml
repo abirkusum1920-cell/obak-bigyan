@@ -7,6 +7,10 @@ on:
         description: "কোনো পুরোনো ভিডিও পোস্ট করতে চাইলে তার Release নাম (না হলে খালি — শুধু যাচাই)"
         type: string
         default: ""
+      video_id:
+        description: "কোনো Facebook ভিডিওর অবস্থা দেখতে চাইলে তার ID"
+        type: string
+        default: ""
 
 jobs:
   check:
@@ -21,6 +25,7 @@ jobs:
       - name: যাচাই (শুধু পড়া)
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_VIDEO_ID: ${{ inputs.video_id }}
         run: python -m studio.facebook check
       - name: পুরোনো ভিডিও পোস্ট (চাইলে)
         if: inputs.release != ''
