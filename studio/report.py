@@ -97,6 +97,43 @@ def instagram_section(start, end):
                        f"💬 {st.get('comments', 0)} · 🔖 {st.get('saved', 0)} — [{r.get('title', '')[:60]}]({r.get('ig_url', '')})")
         if not week:
             out.append("এই সপ্তাহে Instagram-এ কোনো Reel যায়নি।")
+
+        # কোন সময়ের Reel বেশি চলছে (গত ৩০ দিন, আমাদের পোস্টের সময় ধরে)
+        month = [r for r in runs if r.get("time", "")[:10] >= (end - timedelta(days=30)).isoformat()]
+        groups = {}
+        for r in month:
+            st = instagram.media_stats(r["ig_id"])
+            h = int(r["time"][11:13])
+            k = "সকাল (৫–১১টা)" if 5 <= h < 12 else "দুপুর–বিকেল (১২–৫টা)" if 12 <= h < 18 else "সন্ধ্যা–রাত"
+            groups.setdefault(k, []).append(st.get("views", st.get("reach", st.get("likes", 0))) or 0)
+        out.append("\n## ⏰ Instagram-এ কোন সময়ের Reel বেশি চলছে (গত ৩০ দিন)")
+        if sum(len(x) for x in groups.values()) < 6:
+            out.append("এখনো যথেষ্ট Reel নেই — ২–৩ সপ্তাহ পরে সঠিক তুলনা হবে।")
+        else:
+            for k, xs in sorted(groups.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+                out.append(f"- {k}: {len(xs)}টা, গড়ে **{sum(xs) // len(xs)}** ভিউ")
+
+        # ফলোয়াররা কখন অনলাইন (Instagram দেয় ১০০+ ফলোয়ার হলে)
+        out.append("\n## 👥 আপনার Instagram ফলোয়াররা কখন বেশি অনলাইন (ভারতীয় সময়)")
+        oh = {}
+        try:
+            oh = instagram.online_hours()
+        except Exception as e:
+            print("online_followers:", e)
+        if not oh:
+            n = ig.get("followers_count") or 0
+            out.append(f"Instagram এই তথ্য দেয় ১০০ জন ফলোয়ার হলে — এখন {n} জন। ততদিন এজেন্ট চেষ্টা চালিয়ে যাবে।")
+        else:
+            top = sorted(oh.items(), key=lambda kv: -kv[1])[:4]
+            out.append("সবচেয়ে বেশি অনলাইন: " + ", ".join(f"**{h}টা** (গড়ে {int(v)} জন)" for h, v in top))
+            ours = {6: oh.get(6, 0), 16: oh.get(16, 0)}
+            best_h, best_v = top[0]
+            if best_h not in (5, 6, 7, 15, 16, 17) and best_v > 1.2 * max(ours.values() or [0]):
+                out.append(f"\n💡 **পরামর্শ:** এখন Reel যায় সকাল ৬টা আর বিকেল ৪টায়, কিন্তু আপনার ফলোয়াররা "
+                           f"সবচেয়ে বেশি থাকেন **{best_h}টায়**। Instagram-এর পোস্ট ওই সময়ে সরাতে চাইলে Claude-কে বলুন "
+                           f"(নিজে থেকে বদলানো হয়নি)।")
+            else:
+                out.append("✅ এখনকার পোস্টের সময় (সকাল ৬টা, বিকেল ৪টা) ফলোয়ারদের অনলাইন থাকার সময়ের সাথে মোটামুটি মিলছে।")
     except Exception as e:
         out.append(f"⚠️ Instagram-এর হিসাব আনা যায়নি: {str(e)[:150]}")
     return out

@@ -190,6 +190,31 @@ def media_stats(media_id):
     return out
 
 
+def online_hours(days=7):
+    """ফলোয়াররা দিনের কোন ঘণ্টায় বেশি অনলাইন থাকেন — ভারতীয় সময়ে {ঘণ্টা: গড় সংখ্যা}।
+    Instagram এটা দেয় শুধু ১০০+ ফলোয়ার হলে; না হলে খালি {} ফেরত।
+    Instagram-এর 'দিন' শুরু হয় ক্যালিফোর্নিয়ার মাঝরাত থেকে, তাই end_time দেখে ঘণ্টা মিলিয়ে নেওয়া হয়।"""
+    from datetime import datetime, timedelta, timezone
+    ig = account()
+    until = datetime.now(timezone.utc)
+    since = until - timedelta(days=days)
+    j = requests.get(f"{GRAPH}/{ig['id']}/insights", timeout=30, params={
+        "metric": "online_followers", "period": "lifetime",
+        "since": int(since.timestamp()), "until": int(until.timestamp()), "access_token": token()}).json()
+    tot, cnt = {}, {}
+    for m in j.get("data", []):
+        for v in m.get("values", []):
+            val, end = v.get("value"), v.get("end_time", "")
+            if not isinstance(val, dict) or not val or not end:
+                continue
+            start_utc = datetime.strptime(end[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc) - timedelta(days=1)
+            for h, n in val.items():
+                ist = (start_utc + timedelta(hours=int(h), minutes=330)).hour
+                tot[ist] = tot.get(ist, 0) + (n or 0)
+                cnt[ist] = cnt.get(ist, 0) + 1
+    return {h: tot[h] / cnt[h] for h in tot if cnt[h]}
+
+
 def publish(folder):
     d = Path(folder)
     info = json.loads((d / "info.json").read_text(encoding="utf-8"))

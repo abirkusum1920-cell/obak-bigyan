@@ -5,6 +5,11 @@ on:
     # প্রতি রবিবার রাত ৯টা (ভারতীয় সময়)
     - cron: "30 15 * * 0"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "শুধু দেখা (Issue খুলবে না)"
+        type: boolean
+        default: false
 
 permissions:
   issues: write
@@ -25,10 +30,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: python -m studio.report
+        run: |
+          python -m studio.report
+          cat report.md >> $GITHUB_STEP_SUMMARY
       - name: Issue হিসেবে রাখা (ফোনে নোটিফিকেশন যাবে)
+        if: ${{ !inputs.preview }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat report.md >> $GITHUB_STEP_SUMMARY
           gh issue create -R "${{ github.repository }}" --title "📊 সাপ্তাহিক হিসাব — $(TZ=Asia/Kolkata date +%d/%m/%Y)" --body-file report.md
