@@ -60,6 +60,15 @@ def learn(runs):
             m["ret"] += st["retention"]
             m["views"] += st["views"]
     hooks.sort(key=lambda x: -x["retention"])
+    # গত ৭ দিনের Short-এর হিসাব — রবিবারের বড় ভিডিও এর সেরাটার "পুরো গল্প" হয়
+    week_ago = (datetime.now(IST) - timedelta(days=7)).strftime("%Y-%m-%d")
+    shorts_week = []
+    for r in runs:
+        st = subs.get(r.get("video_id"), {})
+        if r.get("kind") == "short" and r.get("video_id") and r.get("time", "") >= week_ago and r.get("topic"):
+            shorts_week.append({"video_id": r["video_id"], "topic": r["topic"], "title": r.get("title", ""),
+                                "mode": r.get("mode", ""), "series": r.get("series", ""),
+                                "retention": st.get("retention"), "views": st.get("views", r.get("views", 0) or 0)})
     mode_scores = {k: {"n": v["n"], "retention_avg": round(v["ret"] / v["n"], 1), "views_avg": v["views"] // v["n"]}
                    for k, v in modes.items()}
     scores = {}
@@ -71,7 +80,7 @@ def learn(runs):
     Path("state").mkdir(exist_ok=True)
     Path("state/insights.json").write_text(json.dumps(
         {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "series_scores": scores,
-         "hooks": hooks[:10], "mode_scores": mode_scores},
+         "hooks": hooks[:10], "mode_scores": mode_scores, "shorts_week": shorts_week},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print("🧠 সিরিজের ফলাফল:", json.dumps(scores, ensure_ascii=False))
     print("🧠 ধরন অনুযায়ী গড়ে কত % দেখেছে:", json.dumps(mode_scores, ensure_ascii=False))

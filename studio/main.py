@@ -26,9 +26,39 @@ def load_used():
     return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else []
 
 
+BEST_SHORT = {}  # রবিবারের বড় ভিডিও যে Short-এর "পুরো গল্প", তার তথ্য
+
+
+def best_short_of_week():
+    """গত ৭ দিনের যে Short দর্শক সবচেয়ে বেশি শতাংশ দেখেছেন (খুব কম ভিউয়ের ভিডিও বাদ; না পেলে সবচেয়ে বেশি ভিউ)।
+    আগে যেটার পুরো গল্প হয়ে গেছে সেটা বাদ।"""
+    try:
+        wk = json.loads(Path("state/insights.json").read_text(encoding="utf-8")).get("shorts_week", [])
+    except Exception:
+        return None
+    done = " ".join(u for u in load_used() if "পুরো গল্প" in u)
+    wk = [x for x in wk if x.get("topic") and x["topic"] not in done]
+    good = [x for x in wk if x.get("retention") is not None and (x.get("views") or 0) >= 20]
+    if good:
+        return max(good, key=lambda x: (x["retention"], x.get("views") or 0))
+    if wk:
+        return max(wk, key=lambda x: x.get("views") or 0)
+    return None
+
+
 def pick_topic(kind, category, topic, use_trends=False):
     if topic:
         return topic.strip(), (category if category != "auto" else "science")
+    if kind == "long" and use_trends:
+        b = best_short_of_week()
+        if b:
+            BEST_SHORT.clear()
+            BEST_SHORT.update(b)
+            ai_words = ("AI", "এআই", "ChatGPT", "Gemini", "রোবট", "কম্পিউটার")
+            cat = "ai" if any(w in b["topic"] for w in ai_words) else "science"
+            print(f"  [বড় ভিডিও] সপ্তাহের সেরা Short-এর পুরো গল্প: {b['topic']} "
+                  f"(গড়ে {b.get('retention') or '?'}% দেখেছে, {b.get('views', 0)} ভিউ)")
+            return f"{b['topic']} — পুরো গল্প", cat
     data = json.loads(TOPICS.read_text(encoding="utf-8"))
     if use_trends:
         # পালা: আগের ভিডিওর উল্টো বিভাগ (রোজ ১টা বিজ্ঞান, ১টা AI)
@@ -109,6 +139,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         log("🔍 ধাপ ১: গবেষণা চলছে...")
         from . import trends
         brief = dict(trends.LAST)
+        if kind == "long" and BEST_SHORT:
+            brief = {"mode": BEST_SHORT.get("mode", ""), "from_short": f"https://youtu.be/{BEST_SHORT['video_id']}",
+                     "trend": ""}
         notes, sources = writer.research(topic, category, context=brief.get("trend", ""), mode=brief.get("mode", ""))
         log(f"   উৎস পাওয়া গেছে: {len(sources)}টা")
         log("✍️ ধাপ ২: স্ক্রিপ্ট লেখা হচ্ছে...")
@@ -240,7 +273,8 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     src_lines = [f"- {t or u}: {u}" for t, u in sources] or ["- (এই ভিডিওর উৎস স্বয়ংক্রিয়ভাবে পাওয়া যায়নি — প্রকাশের আগে যাচাই করুন)"]
     disclosure = ("এই ভিডিওর কিছু দৃশ্য AI দিয়ে তৈরি চিত্র বা সিমুলেশন (পর্দায় চিহ্নিত)। কণ্ঠ AI-তৈরি।"
                   if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
-    desc = (seo.get("description", "") + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
+    from_short = (f"\n\n🎬 এই ভিডিওর শুরু আমাদের এই Short থেকে: {brief['from_short']}" if brief.get("from_short") else "")
+    desc = (seo.get("description", "") + from_short + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
             + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
             + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
             + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
