@@ -26,6 +26,7 @@ def main():
     replied = load("state/replied.json", [])
     data = {"updated": datetime.now(IST).strftime("%Y-%m-%d %H:%M"),
             "auto_upload": control.get("auto_upload", True),
+            "facebook": control.get("facebook", True),
             "replied_comments": len(replied), "channel": None, "runs": runs[-200:],
             "yt_ok": True, "yt_error": ""}
     try:

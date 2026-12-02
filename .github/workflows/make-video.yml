@@ -112,6 +112,20 @@ jobs:
           set -o pipefail
           python -u -m studio.publish "$D" 2>&1 | tee -a run.log
 
+      - name: Facebook পেজে পোস্ট
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          if [ "$(python -c "import json;print(json.load(open('state/control.json')).get('facebook',True))" 2>/dev/null)" = "False" ]; then
+            echo "FB_PAUSED=1" >> $GITHUB_ENV
+            echo "### ⏸️ Facebook পোস্ট বন্ধ আছে" >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+          D=$(ls -d out/*/ | head -1)
+          set -o pipefail
+          python -u -m studio.facebook "$D" 2>&1 | tee -a fb.log
+
       - name: ফলাফল নিয়ন্ত্রণ কেন্দ্রে লেখা ও বিষয় মনে রাখা
         if: always()
         run: |

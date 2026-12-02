@@ -61,6 +61,10 @@ def main():
     yt = {}
     if d and (d / "youtube.json").exists():
         yt = json.loads((d / "youtube.json").read_text(encoding="utf-8"))
+    fb = {}
+    if d and (d / "facebook.json").exists():
+        fb = json.loads((d / "facebook.json").read_text(encoding="utf-8"))
+    fb_log = Path("fb.log").read_text(encoding="utf-8", errors="ignore") if Path("fb.log").exists() else ""
     log_text = Path(a.log).read_text(encoding="utf-8", errors="ignore") if Path(a.log).exists() else ""
 
     rec = {
@@ -76,7 +80,14 @@ def main():
         "asked_privacy": yt.get("asked_privacy", ""),
         "privacy": yt.get("actual_privacy", ""),
         "upload_paused": bool(os.environ.get("UPLOAD_PAUSED") == "1"),
+        "fb_id": fb.get("video_id", ""),
+        "fb_url": fb.get("permalink") or fb.get("url", ""),
     }
+    if info and not fb.get("video_id"):
+        if os.environ.get("FB_PAUSED") == "1":
+            rec["fb_note"] = "Facebook পোস্ট বন্ধ ছিল"
+        elif "❌" in fb_log:
+            rec["fb_note"] = "Facebook-এ পোস্ট হয়নি: " + fb_log.split("❌", 1)[1].strip()[:160]
     if not info:
         rec["stage"] = "তৈরি ব্যর্থ"
     elif yt.get("video_id"):

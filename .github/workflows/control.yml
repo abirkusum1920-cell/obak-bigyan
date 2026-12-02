@@ -8,6 +8,11 @@ on:
         type: choice
         options: ["চালু", "বন্ধ"]
         default: "চালু"
+      facebook:
+        description: "Facebook পেজে পোস্ট"
+        type: choice
+        options: ["চালু", "বন্ধ"]
+        default: "চালু"
 
 permissions:
   contents: write
@@ -20,11 +25,13 @@ jobs:
       - name: অবস্থা বদলানো
         env:
           CHOICE: ${{ inputs.auto_upload }}
+          FBC: ${{ inputs.facebook }}
         run: |
           if [ "$CHOICE" = "বন্ধ" ]; then V=false; else V=true; fi
-          echo "{\"auto_upload\": $V}" > state/control.json
+          if [ "$FBC" = "বন্ধ" ]; then F=false; else F=true; fi
+          echo "{\"auto_upload\": $V, \"facebook\": $F}" > state/control.json
           cat state/control.json
-          echo "### অটো পোস্ট এখন: **$CHOICE**" >> $GITHUB_STEP_SUMMARY
+          echo "### YouTube অটো পোস্ট: **$CHOICE** · Facebook পোস্ট: **$FBC**" >> $GITHUB_STEP_SUMMARY
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/control.json

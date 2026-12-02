@@ -71,6 +71,7 @@ footer{color:var(--mut);font-size:13.5px;text-align:center;padding:10px 0 30px}
 <main>
   <div id="err"></div>
   <a class="chbtn" href="https://www.youtube.com/@obakbigyan" target="_blank"><img src="../logo.png" alt="">▶️ অবাক বিজ্ঞান চ্যানেলে যান</a>
+  <a class="chbtn" style="background:#1877f2;box-shadow:0 3px 0 #0f4fa8" href="https://www.facebook.com/profile.php?id=1567904266397053" target="_blank"><img src="../logo.png" alt="">📘 অবাক বিজ্ঞান Facebook পেজে যান</a>
   <div class="pills" id="pills"></div>
 
   <section class="card c-count">
@@ -95,7 +96,7 @@ footer{color:var(--mut);font-size:13.5px;text-align:center;padding:10px 0 30px}
     <h2>🎛️ নিজে হাতে চালান</h2>
     <div class="btns">
       <a class="btn" id="b-make" target="_blank">🎬 এখনই ভিডিও বানাও</a>
-      <a class="btn" id="b-toggle" target="_blank">⏯️ অটো পোস্ট চালু/বন্ধ</a>
+      <a class="btn" id="b-toggle" target="_blank">⏯️ অটো পোস্ট / Facebook চালু-বন্ধ</a>
       <a class="btn s" id="b-comments" target="_blank">💬 এখনই কমেন্টের উত্তর</a>
       <a class="btn s" id="b-report" target="_blank">📊 এখনই সাপ্তাহিক হিসাব</a>
       <a class="btn s" id="b-panel" target="_blank">📋 এই পাতা হালনাগাদ</a>
@@ -143,6 +144,7 @@ function counts(runs){
   const inWk=r=>r.time&&new Date(r.time.replace(" ","T")+":00Z")>=new Date(dayKey(wk)+"T00:00:00Z");
   const rows=[["🛠️ তৈরি হয়েছে",r=>!/তৈরি ব্যর্থ/.test(r.stage||""),""],
     ["⬆️ আপলোড হয়েছে",r=>!!r.video_id,"ok"],
+    ["📘 Facebook-এ পোস্ট",r=>!!r.fb_id,"ok"],
     ["❌ ব্যর্থ",r=>/ব্যর্থ/.test(r.stage||""),"bad"],
     ["⛔ আটকানো / বাতিল",r=>!!r.problem,"warn"]];
   return rows.map(([l,f,c])=>`<tr><td>${l}</td><td class="${c}">${bn(runs.filter(r=>inDay(r)&&f(r)).length)}</td><td class="${c}">${bn(runs.filter(r=>inWk(r)&&f(r)).length)}</td><td class="${c}">${bn(runs.filter(f).length)}</td></tr>`).join("");
@@ -168,6 +170,7 @@ function render(){
   document.getElementById("upd").textContent="শেষ হালনাগাদ: "+bn(d.updated)+" (ভারতীয় সময়)";
   document.getElementById("pills").innerHTML=
     `<span class="pill ${d.auto_upload?"ok":"warn"}">${d.auto_upload?"✅ অটো পোস্ট চালু":"⏸️ অটো পোস্ট বন্ধ"}</span>`+
+    `<span class="pill ${d.facebook!==false?"ok":"warn"}">${d.facebook!==false?"📘 Facebook পোস্ট চালু":"⏸️ Facebook পোস্ট বন্ধ"}</span>`+
     `<span class="pill ${d.yt_ok?"ok":"bad"}">${d.yt_ok?"🔗 YouTube সংযোগ ঠিক":"⚠️ YouTube সংযোগে সমস্যা"}</span>`+
     `<span class="pill">💬 উত্তর দেওয়া কমেন্ট: ${bn(d.replied_comments)}</span>`;
   if(!d.yt_ok){const e=document.getElementById("err");e.style.display="block";e.textContent="YouTube সংযোগে সমস্যা: "+d.yt_error;}
@@ -186,8 +189,10 @@ function render(){
       <div class="m">🕒 ${bn(esc(r.time))} · ${kind} · ${esc(r.trigger||"")}${r.seconds?` · ${bn(Math.round(r.seconds))} সেকেন্ড`:""}${stats}</div>
       ${r.now?`<div class="now">${r.problem?"⛔":"🌐"} এখন: ${esc(r.now)}</div>`:""}
       ${r.error?`<div class="err">কারণ: ${esc(r.error)}</div>`:""}
+      ${r.fb_note?`<div class="err" style="color:#b26a00">📘 ${esc(r.fb_note)}</div>`:""}
       <div class="links">
         ${r.video_id?`<a href="https://youtu.be/${esc(r.video_id)}" target="_blank">▶️ YouTube-এ দেখুন</a>`:""}
+        ${r.fb_url?`<a href="${esc(r.fb_url)}" target="_blank">📘 Facebook-এ দেখুন</a>`:""}
         ${r.release?`<a href="${REPO}/releases/tag/${esc(r.release)}" target="_blank">⬇️ ভিডিও ডাউনলোড</a>`:""}
         ${r.run_url&&!/runs\/$/.test(r.run_url)?`<a href="${esc(r.run_url)}" target="_blank">🧾 বিস্তারিত</a>`:""}
       </div></div>`;}).join(""):`<p class="hint">এই ভাগে এখনো কিছু নেই।</p>`;
