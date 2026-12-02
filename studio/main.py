@@ -170,8 +170,8 @@ def produce(kind, category, topic, voice, dry=False):
             f"📝 বর্ণনা (কপি করে YouTube-এ দিন):\n{desc}\n\n"
             f"🔑 কিওয়ার্ড:\n{', '.join(seo.get('keywords', []))}\n\n"
             f"📌 পিন করার কমেন্ট:\n{seo.get('pinned_comment', '')}\n\n"
-            f"⚠️ YouTube-এ আপলোডের সময়: \"Altered or synthetic content\" প্রশ্নে "
-            f"{'Yes' if ai_used else 'প্রয়োজন হলে Yes'} বাছুন।\n\n"
+            f"⚠️ YouTube-এ আপলোডের সময় \"AI use\" প্রশ্নে: "
+            f"{'Yes বাছুন (এই ভিডিওতে AI দিয়ে বানানো বাস্তবের মতো ছবি আছে)' if ai_used else 'No বাছুন (ফুটেজ আসল, কণ্ঠ কাউকে নকল করে না)'}।\n\n"
             f"🧪 তথ্য যাচাইয়ে যা ঠিক করা হয়েছে:\n" + ("\n".join(f"- {p}" for p in problems) or "- কিছু পাওয়া যায়নি") + "\n")
     (outdir / "seo_bn.txt").write_text(pack, encoding="utf-8")
     (outdir / "sources.txt").write_text("\n".join(src_lines), encoding="utf-8")
