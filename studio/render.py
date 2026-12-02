@@ -127,6 +127,29 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
+def soft_text(img, lines_xy, fnt, fill, align="center"):
+    """বাক্স/দাগ ছাড়া লেখা: পেছনে শুধু নরম ঝাপসা ছায়া, যাতে যেকোনো ছবিতে পড়া যায়।"""
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    r = max(2, fnt.size // 9)
+    for (x, y), t in lines_xy:
+        draw_mixed(sd, (x, y), t, fnt, (0, 0, 0, 255), r, align=align)
+    sh = sh.filter(ImageFilter.GaussianBlur(max(3, fnt.size // 7)))
+    img.alpha_composite(sh)
+    img.alpha_composite(sh)
+    d = ImageDraw.Draw(img)
+    for (x, y), t in lines_xy:
+        draw_mixed(d, (x, y), t, fnt, fill, 0, align=align)
+
+
+def draw_block_soft(img, text, fnt, center_x, top, max_w, fill, line_gap=1.22):
+    d = ImageDraw.Draw(img)
+    lines = wrap(d, clean(text), fnt, max_w)
+    lh = int(fnt.size * line_gap)
+    soft_text(img, [((center_x, top + i * lh), l) for i, l in enumerate(lines)], fnt, fill)
+    return top + lh * len(lines)
+
+
 def draw_block(img, text, fnt, center_x, top, max_w, fill, stroke=6, box=None, line_gap=1.22):
     d = ImageDraw.Draw(img)
     lines = wrap(d, clean(text), fnt, max_w)
@@ -160,8 +183,8 @@ def gradient_layer(w, h, kind):
     if kind == "short":
         for y in range(0, 620):
             d.line([(0, y), (w, y)], fill=(0, 0, 0, int(150 * (1 - y / 620))))
-        for y in range(1150, h):
-            d.line([(0, y), (w, y)], fill=(0, 0, 0, int(170 * (y - 1150) / (h - 1150))))
+        for y in range(1250, h):
+            d.line([(0, y), (w, y)], fill=(0, 0, 0, int(120 * (y - 1250) / (h - 1250))))
     else:
         for y in range(0, 260):
             d.line([(0, y), (w, y)], fill=(0, 0, 0, int(140 * (1 - y / 260))))
@@ -171,62 +194,53 @@ def gradient_layer(w, h, kind):
 
 
 def overlay_png(path, kind, on_screen, sub, label):
+    """পর্দার লেখা — YouTube Shorts আর Facebook Reels দুটোর 'নিরাপদ এলাকা' মেনে, বাক্স/দাগ ছাড়া।"""
     f = config.FORMATS[kind]
     w, h = f["w"], f["h"]
     img = gradient_layer(w, h, kind)
     d = ImageDraw.Draw(img)
     if kind == "short":
-        if on_screen:
-            draw_block(img, on_screen, font(92), w // 2, 230, w - 140, YELLOW, stroke=7)
-        if sub:
-            draw_block(img, sub, font(70), w // 2, 1320, w - 160, WHITE, stroke=5, box=(0, 0, 0, 120))
-        lg = logo(78)
-        img.alpha_composite(lg, (w // 2 - 330, 1760))
-        draw_mixed(d, (w // 2 - 236, 1774), f"{config.CHANNEL_NAME} · {config.CHANNEL_HANDLE}", font(42),
-                   WHITE, 3, align="left")
+        # ওপরের ১৭৬px-এ প্ল্যাটফর্মের চিহ্ন; ডানদিকে ~১৮০px-এ বোতামের সারি; নিচের ~৩৫%-এ নাম/লেখা
+        lg = logo(64)
+        img.alpha_composite(lg, (44, 214))
+        soft_text(img, [((122, 222), config.CHANNEL_HANDLE)], font(36), WHITE, align="left")
         if label:
-            fl = font(36)
+            fl = font(38)
             label = clean(label)
-            tw = mixed_len(d, label, fl)
-            d.rounded_rectangle([w - tw - 90, 92, w - 40, 152], radius=28, fill=(0, 0, 0, 150), outline=CYAN, width=3)
-            draw_mixed(d, (w - 65 - tw / 2, 98), label, fl, CYAN, 0)
+            soft_text(img, [((w - 60 - mixed_len(d, label, fl), 222), label)], fl, CYAN, align="left")
+        if on_screen:
+            draw_block_soft(img, on_screen, font(90), w // 2, 320, w - 170, YELLOW)
+        if sub:
+            draw_block_soft(img, sub, font(68), w // 2 - 20, 930, 720, WHITE)
     else:
         if on_screen:
-            draw_block(img, on_screen, font(68), w // 2, 60, w - 400, YELLOW, stroke=6)
+            draw_block_soft(img, on_screen, font(68), w // 2, 60, w - 400, YELLOW)
         if sub:
-            draw_block(img, sub, font(50), w // 2, 900, w - 360, WHITE, stroke=4, box=(0, 0, 0, 120))
+            draw_block_soft(img, sub, font(50), w // 2, 900, w - 360, WHITE)
         img.alpha_composite(logo(70), (40, 30))
         if label:
-            fl = font(32)
+            fl = font(34)
             label = clean(label)
-            tw = mixed_len(d, label, fl)
-            d.rounded_rectangle([w - tw - 90, 40, w - 40, 96], radius=26, fill=(0, 0, 0, 150), outline=CYAN, width=3)
-            draw_mixed(d, (w - 65 - tw / 2, 44), label, fl, CYAN, 0)
+            soft_text(img, [((w - 60 - mixed_len(d, label, fl), 44), label)], fl, CYAN, align="left")
     img.save(path)
     return path
 
 
 def badge_png(path, kind, text, where="top"):
-    """স্বচ্ছ পটে একটা গোল-কোণা ব্যাজ: সিরিজ-পর্বের নাম (ওপরে) বা ফলো করার আহ্বান (নিচে)।"""
+    """সিরিজ-পর্বের নাম (সাবটাইটেলের ওপরে) বা ফলো করার আহ্বান (সাবটাইটেলের নিচে) — বাক্স ছাড়া।"""
     f = config.FORMATS[kind]
     w, h = f["w"], f["h"]
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
     text = clean(text)
     if where == "top":
-        fs = font(44 if kind == "short" else 36)
-        y = 108 if kind == "short" else 40
-        fill, outline, color = (10, 20, 60, 190), YELLOW, YELLOW
+        fs = font(46 if kind == "short" else 36)
+        y = 840 if kind == "short" else 150
+        color = YELLOW
     else:
-        fs = font(54 if kind == "short" else 44)
-        y = 1560 if kind == "short" else 820
-        fill, outline, color = (230, 33, 23, 235), WHITE, WHITE
-    tw = mixed_len(d, text, fs)
-    pad = 34
-    x0 = (w - tw) / 2 - pad
-    d.rounded_rectangle([x0, y, x0 + tw + pad * 2, y + fs.size + 34], radius=(fs.size + 34) // 2,
-                        fill=fill, outline=outline, width=4)
-    draw_mixed(d, (w / 2, y + 12), text, fs, color, 0)
+        fs = font(58 if kind == "short" else 44)
+        y = 1130 if kind == "short" else 820
+        color = (255, 214, 64)
+    soft_text(img, [((w / 2 - (20 if kind == "short" else 0), y), text)], fs, color)
     img.save(path)
     return path
 

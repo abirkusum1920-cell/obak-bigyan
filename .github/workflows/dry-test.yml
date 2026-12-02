@@ -28,7 +28,8 @@ jobs:
           D=$(ls -d out/*/ | head -1)
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "${D}video.mp4")
           ffmpeg -y -loglevel error -ss 1.0 -i "${D}video.mp4" -frames:v 1 first.jpg
+          ffmpeg -y -loglevel error -ss $(python -c "print($DUR/2)") -i "${D}video.mp4" -frames:v 1 mid.jpg
           ffmpeg -y -loglevel error -ss $(python -c "print(max(0,$DUR-1.2))") -i "${D}video.mp4" -frames:v 1 last.jpg
           cp "${D}thumbnail.jpg" thumb.jpg
           gh release delete dry-preview -y --cleanup-tag -R "${{ github.repository }}" || true
-          gh release create dry-preview -R "${{ github.repository }}" --title "🧪 নমুনা পরীক্ষা" --notes "শুধু পরীক্ষা" first.jpg last.jpg thumb.jpg
+          gh release create dry-preview -R "${{ github.repository }}" --title "🧪 নমুনা পরীক্ষা" --notes "শুধু পরীক্ষা" first.jpg mid.jpg last.jpg thumb.jpg
