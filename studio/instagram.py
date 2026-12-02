@@ -98,29 +98,54 @@ def container_status(cid):
         "fields": "status_code,status", "access_token": token()}), "অবস্থা দেখা")
 
 
-def post_reel(video_path, cap, thumb_ms=2000):
-    ig = account()
-    c = _ok(requests.post(f"{GRAPH}/{ig['id']}/media", timeout=60, data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": cap,
-        "share_to_feed": "true", "thumb_offset": str(thumb_ms), "access_token": token()}), "Reel তৈরি শুরু")
-    cid = c["id"]
-    size = Path(video_path).stat().st_size
-    with open(video_path, "rb") as f:
-        _ok(requests.post(f"{RUPLOAD}/{cid}", data=f, timeout=900, headers={
-            "Authorization": f"OAuth {token()}", "offset": "0", "file_size": str(size)}), "Reel আপলোড")
-    # Instagram ভিডিও প্রসেস করা পর্যন্ত অপেক্ষা (সর্বোচ্চ ~১০ মিনিট)
-    st = {}
+def _wait(cid):
+    """Instagram ভিডিও প্রসেস করা পর্যন্ত অপেক্ষা (সর্বোচ্চ ~১০ মিনিট)"""
     for _ in range(40):
         time.sleep(15)
         st = container_status(cid)
         code = st.get("status_code")
         print("   Instagram প্রসেসিং:", code)
         if code == "FINISHED":
-            break
+            return
         if code in ("ERROR", "EXPIRED"):
             raise IGError(f"Instagram ভিডিওটা নিতে পারেনি ({code}): {st.get('status', '')}")
-    else:
-        raise IGError("Instagram-এ প্রসেসিং ১০ মিনিটেও শেষ হয়নি")
+    raise IGError("Instagram-এ প্রসেসিং ১০ মিনিটেও শেষ হয়নি")
+
+
+def _container_upload(ig, video_path, cap, thumb_ms):
+    """পদ্ধতি ১: ভিডিও সরাসরি Meta-র সার্ভারে পাঠানো (resumable upload)"""
+    c = _ok(requests.post(f"{GRAPH}/{ig['id']}/media", timeout=60, data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": cap,
+        "share_to_feed": "true", "thumb_offset": str(thumb_ms), "access_token": token()}), "Reel তৈরি শুরু")
+    cid = c["id"]
+    uri = c.get("uri") or f"{RUPLOAD}/{cid}"
+    size = Path(video_path).stat().st_size
+    with open(video_path, "rb") as f:
+        _ok(requests.post(uri, data=f, timeout=900, headers={
+            "Authorization": f"OAuth {token()}", "offset": "0", "file_size": str(size),
+            "Content-Type": "application/octet-stream"}), "Reel আপলোড")
+    _wait(cid)
+    return cid
+
+
+def _container_url(ig, video_url, cap, thumb_ms):
+    """পদ্ধতি ২: Instagram নিজে পাবলিক লিংক (GitHub Release) থেকে ভিডিও নিয়ে যায়"""
+    c = _ok(requests.post(f"{GRAPH}/{ig['id']}/media", timeout=60, data={
+        "media_type": "REELS", "video_url": video_url, "caption": cap,
+        "share_to_feed": "true", "thumb_offset": str(thumb_ms), "access_token": token()}), "Reel তৈরি (লিংক থেকে)")
+    _wait(c["id"])
+    return c["id"]
+
+
+def post_reel(video_path, cap, thumb_ms=2000, video_url=""):
+    ig = account()
+    try:
+        cid = _container_upload(ig, video_path, cap, thumb_ms)
+    except IGError as e:
+        if not video_url:
+            raise
+        print(f"⚠️ সরাসরি আপলোড হয়নি ({e}) — এবার পাবলিক লিংক থেকে চেষ্টা করছি")
+        cid = _container_url(ig, video_url, cap, thumb_ms)
     pub = _ok(requests.post(f"{GRAPH}/{ig['id']}/media_publish", timeout=60, data={
         "creation_id": cid, "access_token": token()}), "Reel প্রকাশ")
     mid = pub["id"]
@@ -174,7 +199,9 @@ def publish(folder):
     yt = {}
     if (d / "youtube.json").exists():
         yt = json.loads((d / "youtube.json").read_text(encoding="utf-8"))
-    res = post_reel(d / "video.mp4", caption(info, yt.get("url", "")))
+    tag, repo = os.environ.get("RELEASE_TAG", ""), os.environ.get("GITHUB_REPOSITORY", "")
+    vurl = f"https://github.com/{repo}/releases/download/{tag}/{tag}.mp4" if tag and repo else ""
+    res = post_reel(d / "video.mp4", caption(info, yt.get("url", "")), video_url=vurl)
     (d / "instagram.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     msg = f"### 📸 Instagram-এ পোস্ট হয়েছে (@{res['username']})\nলিংক: {res['url']}"
     print(msg)
