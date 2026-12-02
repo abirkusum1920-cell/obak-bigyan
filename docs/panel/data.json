@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 12:59",
+ "updated": "2026-12-02 13:38",
  "auto_upload": true,
  "facebook": true,
  "replied_comments": 0,
@@ -9,7 +9,7 @@
   "handle": "@obakbigyan",
   "subscribers": "2",
   "views": "0",
-  "videos": "2"
+  "videos": "3"
  },
  "runs": [
   {
@@ -69,11 +69,11 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 502,
+   "views": 509,
    "likes": 4,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 46,
+   "fb_plays": 66,
    "fb_likes": 0,
    "fb_comments": 0
   },
@@ -118,10 +118,34 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 0,
+   "views": 5,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)"
+  },
+  {
+   "time": "2026-12-02 13:36",
+   "trigger": "হাতে চালানো",
+   "kind": "short",
+   "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
+   "topic": "চ্যানেল পরিচিতি",
+   "series": "",
+   "release": "special-20261202-132838",
+   "run_url": "",
+   "video_id": "VDaQlcG6prM",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2079887946212607",
+   "fb_url": "https://www.facebook.com/reel/2079887946212607/",
+   "stage": "আপলোড হয়েছে (চ্যানেল পরিচিতি)",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0
   }
  ],
  "yt_ok": true,
