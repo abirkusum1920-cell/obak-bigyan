@@ -7,6 +7,10 @@ on:
         description: "কোনো ভিডিওর অবস্থা দেখতে চাইলে তার ID (না হলে খালি)"
         type: string
         default: ""
+      set_thumb:
+        description: "সর্বশেষ Release-এর থাম্বনেইল ওই ভিডিওতে বসাবে"
+        type: boolean
+        default: false
 
 jobs:
   check:
@@ -25,3 +29,14 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           VIDEO_ID: ${{ inputs.video_id }}
         run: python -m studio.youtube
+      - name: থাম্বনেইল বসানো (চাইলে)
+        if: inputs.set_thumb && inputs.video_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          gh release download -R "${{ github.repository }}" --pattern thumbnail.jpg -D /tmp/t
+          python -c "import os;from studio import youtube;youtube.set_thumbnail(os.environ['VIDEO_ID'],'/tmp/t/thumbnail.jpg');print('✅ থাম্বনেইল বসেছে')"
