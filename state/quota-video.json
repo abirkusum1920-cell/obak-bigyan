@@ -1,0 +1,9 @@
+{
+ "day": "2026-12-02",
+ "counts": {
+  "gemini-3.5-flash": 5,
+  "gemini-flash-lite-latest": 1
+ },
+ "hit": {},
+ "limits_learned": {}
+}
