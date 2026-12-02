@@ -28,7 +28,7 @@ VOICES = {
 FPS = 30
 FORMATS = {
     # Shorts: খাড়া ভিডিও
-    "short": {"w": 1080, "h": 1920, "min_sec": 30, "max_sec": 60, "scenes": "6 থেকে 8", "words": "75 থেকে 100"},
+    "short": {"w": 1080, "h": 1920, "min_sec": 30, "max_sec": 60, "scenes": "6 থেকে 7", "words": "70 থেকে 90"},
     # বড় ভিডিও: চওড়া
     "long": {"w": 1920, "h": 1080, "min_sec": 300, "max_sec": 600, "scenes": "22 থেকে 32", "words": "800 থেকে 1300"},
 }

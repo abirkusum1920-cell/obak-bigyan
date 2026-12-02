@@ -92,7 +92,7 @@ def produce(kind, category, topic, voice, dry=False):
         log("🧪 ধাপ ৩: তথ্য যাচাই...")
         script, problems = writer.fact_check(script, notes)
         log(f"   সংশোধন: {len(problems)}টা")
-        limit = 110 if kind == "short" else 1350
+        limit = 95 if kind == "short" else 1350
         for _ in range(2):
             n = writer.count_words(script)
             if n <= limit:
@@ -156,7 +156,15 @@ def produce(kind, category, topic, voice, dry=False):
     mpath = user_track
     if not mpath and not dry:
         from . import music_library
-        moods = [s.get("mood", "wonder") for s in scenes]
+        moods = [music_library.norm_mood(s.get("mood", "wonder")) for s in scenes]
+        # জোরালো রাখা: শুরু রহস্য/এপিক, মাঝে অন্তত একটা এপিক, শেষটা এপিক (শান্ত সুর শুধু বড় ভিডিওর মাঝে)
+        if moods[0] not in ("mystery", "epic"):
+            moods[0] = "mystery"
+        if kind == "short":
+            moods = [m if m in ("mystery", "epic", "fun") else "epic" for m in moods]
+            if "epic" not in moods[1:]:
+                moods[len(moods) // 2] = "epic"
+        moods[-1] = "epic"
         mpath, music_names = music_library.build(moods, durs, work / "music_real.wav",
                                                  max_segments=3 if kind == "short" else 10)
     if not mpath:
