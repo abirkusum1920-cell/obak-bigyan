@@ -73,12 +73,19 @@ def parse_json(text):
     t = text.strip()
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
     try:
-        out = json.loads(t)
+        out = json.loads(t, strict=False)  # লেখার ভেতরে নতুন-লাইন/ট্যাব থাকলেও চলবে
     except json.JSONDecodeError:
         m = re.search(r"\{.*\}", t, re.S)
         if not m:
             raise
-        out = json.loads(m.group(0))
+        body = m.group(0)
+        try:
+            out = json.loads(body, strict=False)
+        except json.JSONDecodeError:
+            # শেষ চেষ্টা: অদৃশ্য নিয়ন্ত্রণ-অক্ষর আর শেষের বাড়তি কমা সরিয়ে
+            body = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", body)
+            body = re.sub(r",\s*([}\]])", r"\1", body)
+            out = json.loads(body, strict=False)
     if isinstance(out, list):
         out = next((x for x in out if isinstance(x, dict)), {})
     if not isinstance(out, dict):

@@ -46,7 +46,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - name: নির্দিষ্ট সময় পর্যন্ত অপেক্ষা (দরকার হলে)
         if: inputs.start_at != '' || (inputs.kind == 'long' && inputs.trigger == 'auto')
