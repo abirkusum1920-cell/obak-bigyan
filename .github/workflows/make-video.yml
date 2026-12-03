@@ -67,6 +67,8 @@ jobs:
           if [ $W -gt 0 ] && [ $W -lt 9000 ]; then echo "⏳ $START_AT পর্যন্ত $W সেকেন্ড অপেক্ষা"; sleep $W; fi
 
       - uses: actions/checkout@v4
+        with:
+          ref: main  # সবসময় সবচেয়ে নতুন অবস্থা (অপেক্ষার পরে পুরোনো নয়)
 
       - name: আজকের বড় ভিডিও আগেই হয়ে গেছে কি না
         if: inputs.kind == 'long' && inputs.trigger == 'auto'

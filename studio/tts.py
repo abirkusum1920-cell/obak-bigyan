@@ -46,7 +46,15 @@ def gemini_speak(text, voice_name, path):
                               headers={"x-goog-api-key": config.GEMINI_API_KEY}, json=body, timeout=180)
             quota.record(model, r.status_code, r.text[:2000] if r.status_code != 200 else "")
             if r.status_code == 200:
-                parts = r.json()["candidates"][0]["content"]["parts"]
+                cand = (r.json().get("candidates") or [{}])[0]
+                parts = (cand.get("content") or {}).get("parts") or []
+                if not parts:  # কখনো কখনো শব্দ ছাড়াই ফেরত দেয় (finishReason OTHER/SAFETY) — এই অংশটা আবার চেষ্টা
+                    last = f"{model}: খালি উত্তর ({cand.get('finishReason', '?')})"
+                    if attempt >= 1:
+                        break  # দু'বার খালি — এই টুকরো ছোট ভাগে চেষ্টা হবে
+                    print(f"  [কণ্ঠ] {last} — আবার চেষ্টা")
+                    time.sleep(10)
+                    continue
                 data = next((p["inlineData"] for p in parts if "inlineData" in p), None)
                 if not data:
                     last = f"{model}: শব্দ আসেনি"
@@ -159,12 +167,20 @@ def speak_all(texts, voice, workdir, chunk=9):
     if engine == "gemini":
         try:
             files, durs = [], []
-            for c in range(0, len(texts), chunk):
-                part = texts[c:c + chunk]
+            def do(c, part, depth=0):
                 joined = "\n\n...\n\n".join(t.strip() for t in part)
-                full = workdir / f"voice_full{c:02d}.mp3"
-                gemini_speak(joined, name, full)
-                sub = workdir / f"split{c:02d}"
+                full = workdir / f"voice_full{c:02d}_{depth}.mp3"
+                try:
+                    gemini_speak(joined, name, full)
+                except Exception as e:
+                    if len(part) > 2 and depth < 2:  # বড় টুকরো না চললে ছোট দুই ভাগে
+                        print(f"  [কণ্ঠ] {len(part)}টা দৃশ্য একসাথে হলো না ({str(e)[:120]}) — ছোট ভাগে চেষ্টা")
+                        h = len(part) // 2
+                        do(c, part[:h], depth + 1)
+                        do(c + h, part[h:], depth + 1)
+                        return
+                    raise
+                sub = workdir / f"split{c:02d}_{depth}"
                 sub.mkdir(exist_ok=True)
                 f, d = split_by_silence(full, part, sub)
                 for j, (ff, dd) in enumerate(zip(f, d)):
@@ -172,6 +188,9 @@ def speak_all(texts, voice, workdir, chunk=9):
                     ff.replace(target)
                     files.append(target)
                     durs.append(dd)
+
+            for c in range(0, len(texts), chunk):
+                do(c, texts[c:c + chunk])
             print(f"  [কণ্ঠ] Gemini {name} ✓ ({len(texts)}টা দৃশ্য, {-(-len(texts) // chunk)}টা অনুরোধে)")
             LAST_VOICE = f"Gemini {name}"
             return files, durs
