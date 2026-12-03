@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 14:23",
+ "updated": "2026-12-03 14:53",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,8 +9,8 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "2",
-  "views": "560",
-  "videos": "5"
+  "views": "626",
+  "videos": "6"
  },
  "runs": [
   {
@@ -207,7 +207,7 @@
    "fb_plays": 215,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 21,
+   "ig_views": 22,
    "ig_reach": 19,
    "ig_likes": 1,
    "ig_comments": 0,
@@ -241,7 +241,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 116,
+   "fb_plays": 119,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 126,
@@ -281,7 +281,7 @@
    "comments": 0,
    "now": "Google Private-এ আটকে রেখেছে (Audit বাকি)",
    "problem": true,
-   "fb_plays": 154,
+   "fb_plays": 176,
    "fb_likes": 0,
    "fb_comments": 0
   },
