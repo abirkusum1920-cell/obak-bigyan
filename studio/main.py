@@ -275,7 +275,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         voice_files = [work / f"voice{i:02d}.mp3" for i in range(len(texts))]
         speech = [fake_voice(t, vf) for t, vf in zip(texts, voice_files)]
     else:
-        voice_files, speech = tts.speak_all(texts, voice, work)
+        voice_files, speech = tts.speak_all(texts, voice, work, chunk=9 if kind == "short" else 12)
     durs = [sd + pad for sd in speech]
     total = sum(durs)
     log(f"   মোট দৈর্ঘ্য: {total:.1f} সেকেন্ড")
