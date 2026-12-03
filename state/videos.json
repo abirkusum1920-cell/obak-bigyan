@@ -237,5 +237,30 @@
   "ig_url": "",
   "stage": "তৈরি ব্যর্থ",
   "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Invalid control character at: line 131 column 128 (char 5584)"
+ },
+ {
+  "time": "2026-12-03 14:23",
+  "trigger": "হাতে চালানো",
+  "kind": "long",
+  "title": "ব্রহ্মাস্ত্র ও পরমাণু বোমা — পুরাণের কল্পনা, আজকের বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 1,
+  "topic": "ব্রহ্মাস্ত্র ও পরমাণু বোমা — পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "seconds": 578.4,
+  "release": "video-20261203-142130",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47044001056",
+  "video_id": "Oz6JPOpJrwI",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1503492608296299",
+  "fb_url": "https://www.facebook.com/reel/1503492608296299/",
+  "voice": "ব্যাকআপ: Microsoft Bashkar",
+  "mode": "myth",
+  "hook": "সহস্র সূর্যের আলো!",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
