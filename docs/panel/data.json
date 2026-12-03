@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 06:09",
+ "updated": "2026-12-03 06:19",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "2",
   "views": "560",
-  "videos": "4"
+  "videos": "5"
  },
  "runs": [
   {
@@ -213,6 +213,43 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
+  },
+  {
+   "time": "2026-12-03 06:19",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "শীতকালে ঘরের মেঝে এত ঠান্ডা লাগে কেন? আসল রহস্য! | রোজকার বিজ্ঞান পর্ব ১",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 1,
+   "topic": "শীতকালে ঘুম থেকে ওঠার পর হঠাৎ ঘরের মেঝে এত ঠান্ডা লাগে কেন?",
+   "seconds": 40.9,
+   "release": "video-20261203-061720",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47004982020",
+   "video_id": "_3Qyhzncs6Y",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2158323174772674",
+   "fb_url": "https://www.facebook.com/reel/2158323174772674/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "মেঝে এত ঠান্ডা কেন?",
+   "ig_id": "18510909640101645",
+   "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -225,16 +262,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 1,
-  "posts": 2
+  "posts": 3
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 1,
+    "used": 2,
     "limit": 10,
-    "pct": 10,
+    "pct": 20,
     "hit": false,
     "learned": false
    },
@@ -260,26 +297,26 @@
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 1,
-    "limit": 20,
+    "limit": 1,
     "pct": 100,
     "hit": true,
-    "learned": false
+    "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
     "used": 10,
-    "limit": 20,
-    "pct": 50,
-    "hit": false,
-    "learned": false
+    "limit": 10,
+    "pct": 100,
+    "hit": true,
+    "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 3,
+    "used": 9,
     "limit": 20,
-    "pct": 15,
+    "pct": 45,
     "hit": false,
     "learned": false
    },

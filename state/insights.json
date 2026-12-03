@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 06:09",
+ "updated": "2026-12-03 06:20",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 1,
@@ -8,6 +8,14 @@
    "fb_plays_avg": 210.0,
    "ig_views_avg": 21.0,
    "score": 125.5
+  },
+  "রোজকার বিজ্ঞান": {
+   "n": 1,
+   "subs_avg": 0.0,
+   "views_avg": 0.0,
+   "fb_plays_avg": 0.0,
+   "ig_views_avg": 0.0,
+   "score": 0.0
   }
  },
  "hooks": [],
@@ -30,6 +38,15 @@
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
    "views": 10
+  },
+  {
+   "video_id": "_3Qyhzncs6Y",
+   "topic": "শীতকালে ঘুম থেকে ওঠার পর হঠাৎ ঘরের মেঝে এত ঠান্ডা লাগে কেন?",
+   "title": "শীতকালে ঘরের মেঝে এত ঠান্ডা লাগে কেন? আসল রহস্য! | রোজকার বিজ্ঞান পর্ব ১",
+   "mode": "useful",
+   "series": "রোজকার বিজ্ঞান",
+   "retention": null,
+   "views": 0
   }
  ]
 }
