@@ -199,6 +199,16 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         log("🧪 ধাপ ৩: তথ্য যাচাই...")
         script, problems = writer.fact_check(script, notes)
         log(f"   সংশোধন: {len(problems)}টা")
+        if kind == "long":
+            for _ in range(2):
+                if writer.count_words(script) >= 700:
+                    break
+                log(f"   বড় ভিডিওর জন্য কথা কম ({writer.count_words(script)} শব্দ) — আরও তথ্য যোগ হচ্ছে...")
+                before = writer.count_words(script)
+                script = writer.expand(script, notes, 850)
+                if writer.count_words(script) > before:
+                    script, more = writer.fact_check(script, notes)  # নতুন যোগ করা অংশও যাচাই
+                    problems = list(problems or []) + list(more or [])
         limit = 80 if kind == "short" else 1350
         for _ in range(2):
             n = writer.count_words(script)

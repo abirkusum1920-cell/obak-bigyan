@@ -73,7 +73,7 @@ def post_video(video_path, title, description, video_url=""):
     try:
         with open(video_path, "rb") as f:
             j = _ok(requests.post(f"https://graph-video.facebook.com/v21.0/{pg['id']}/videos", timeout=1800,
-                                  data={"title": title[:250], "description": desc, "access_token": token()},
+                                  data={"description": (title + "\n\n" + desc)[:4500], "access_token": token()},
                                   files={"source": ("video.mp4", f, "video/mp4")}), "ভিডিও আপলোড")
     except FBError as e:
         if not video_url:
