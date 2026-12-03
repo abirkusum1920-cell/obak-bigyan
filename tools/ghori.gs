@@ -2,7 +2,7 @@
 const REPO = 'abirkusum1920-cell/obak-bigyan';
 const JOBS = [
   {key: 'short_am', wf: 'make-video.yml', at: 6,  inputs: {kind: 'short', trigger: 'auto'}},
-  {key: 'long_day', wf: 'make-video.yml', at: 8, inputs: {kind: 'long', trigger: 'auto', start_at: '08:30'}},
+  {key: 'long_sun', wf: 'make-video.yml', at: 7,  inputs: {kind: 'long', trigger: 'auto'}},  // রোজ; GitHub ৮:৩০ পর্যন্ত অপেক্ষা করে শুরু করে
   {key: 'short_pm', wf: 'make-video.yml', at: 16, inputs: {kind: 'short', trigger: 'auto'}},
   {key: 'report',   wf: 'weekly-report.yml', at: 21, day: 0},
   {key: 'comments', wf: 'comments.yml', every: 3},

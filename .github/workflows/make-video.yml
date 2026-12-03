@@ -49,14 +49,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: নির্দিষ্ট সময় পর্যন্ত অপেক্ষা (দরকার হলে)
-        if: inputs.start_at != ''
+        if: inputs.start_at != '' || (inputs.kind == 'long' && inputs.trigger == 'auto')
         env:
-          START_AT: ${{ inputs.start_at }}
+          START_AT: ${{ inputs.start_at || '08:30' }}
         run: |
           NOW=$(TZ=Asia/Kolkata date +%s)
           TGT=$(TZ=Asia/Kolkata date -d "today $START_AT" +%s)
           W=$((TGT - NOW))
-          if [ $W -gt 0 ] && [ $W -lt 5400 ]; then echo "⏳ $START_AT পর্যন্ত $W সেকেন্ড অপেক্ষা"; sleep $W; fi
+          if [ $W -gt 0 ] && [ $W -lt 9000 ]; then echo "⏳ $START_AT পর্যন্ত $W সেকেন্ড অপেক্ষা"; sleep $W; fi
 
       - uses: actions/checkout@v4
 
