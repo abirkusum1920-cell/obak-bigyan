@@ -1,9 +1,9 @@
 // অবাক বিজ্ঞান — ঘড়ি। প্রতি ১০ মিনিটে দেখে, ঠিক সময়ে GitHub-কে কাজ চালাতে বলে।
 const REPO = 'abirkusum1920-cell/obak-bigyan';
 const JOBS = [
-  {key: 'short_am', wf: 'make-video.yml', at: 6,  inputs: {kind: 'short', trigger: 'auto'}},
-  {key: 'long_sun', wf: 'make-video.yml', at: 7,  inputs: {kind: 'long', trigger: 'auto'}},  // রোজ; GitHub ৮:৩০ পর্যন্ত অপেক্ষা করে শুরু করে
-  {key: 'short_pm', wf: 'make-video.yml', at: 16, inputs: {kind: 'short', trigger: 'auto'}},
+  {key: 'short_am', wf: 'make-video.yml', at: 7,  inputs: {kind: 'short', trigger: 'auto'}},
+  {key: 'long_sun', wf: 'make-video.yml', at: 14, inputs: {kind: 'long', trigger: 'auto'}},  // রোজ; GitHub ২:৪৫ পর্যন্ত অপেক্ষা করে, ৪টে নাগাদ পোস্ট
+  {key: 'short_pm', wf: 'make-video.yml', at: 18, inputs: {kind: 'short', trigger: 'auto'}},
   {key: 'report',   wf: 'weekly-report.yml', at: 21, day: 0},
   {key: 'comments', wf: 'comments.yml', every: 3},
   {key: 'panel',    wf: 'panel.yml', every: 6},
