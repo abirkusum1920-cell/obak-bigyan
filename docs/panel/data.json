@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 18:10",
+ "updated": "2026-12-03 18:56",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "2",
   "views": "626",
-  "videos": "6"
+  "videos": "7"
  },
  "runs": [
   {
@@ -70,7 +70,7 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 532,
+   "views": 1401,
    "likes": 8,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -142,7 +142,7 @@
    "stage": "আপলোড হয়েছে (চ্যানেল পরিচিতি)",
    "ig_id": "18182492698401385",
    "ig_url": "https://www.instagram.com/reel/DgcQFYEhn-V/",
-   "views": 45,
+   "views": 46,
    "likes": 0,
    "comments": 3,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -241,7 +241,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 155,
+   "fb_plays": 164,
    "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 127,
@@ -341,6 +341,43 @@
    "fb_plays": 4,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-03 18:56",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "Weather Update: AI কীভাবে বলে দিচ্ছে শীতের পারদ পতন? | AI-এর অবাক কাণ্ড পর্ব ২",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 2,
+   "topic": "Weather Update: AI কীভাবে মাত্র ক্লিকেই বলে দিচ্ছে কাল সকালের কুয়াশা বা শীতের পারদ পতনের নিখুঁত অঙ্ক!",
+   "seconds": 63.3,
+   "release": "video-20261203-185425",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47107669639",
+   "video_id": "qdeUVKFJz00",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1182523087451978",
+   "fb_url": "https://www.facebook.com/reel/1182523087451978/",
+   "voice": "Gemini Charon",
+   "mode": "news",
+   "hook": "নামছে পারদ?",
+   "ig_id": "18111441578253957",
+   "ig_url": "https://www.instagram.com/reel/DgfO2glzkcl/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -353,16 +390,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 1,
-  "posts": 3
+  "posts": 4
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 1,
+    "used": 2,
     "limit": 10,
-    "pct": 10,
+    "pct": 20,
     "hit": false,
     "learned": false
    },
@@ -389,25 +426,25 @@
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 0,
     "limit": 1,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
     "used": 2,
-    "limit": 10,
-    "pct": 20,
-    "hit": false,
+    "limit": 2,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 6,
+    "used": 11,
     "limit": 20,
-    "pct": 30,
+    "pct": 55,
     "hit": false,
     "learned": false
    },

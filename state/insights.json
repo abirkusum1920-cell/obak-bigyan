@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-03 18:10",
+ "updated": "2026-12-03 18:56",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
-   "n": 1,
+   "n": 2,
    "subs_avg": 0.0,
-   "views_avg": 11.0,
-   "fb_plays_avg": 215.0,
-   "ig_views_avg": 22.0,
-   "score": 129.5
+   "views_avg": 5.5,
+   "fb_plays_avg": 107.5,
+   "ig_views_avg": 11.0,
+   "score": 64.8
   },
   "রোজকার বিজ্ঞান": {
    "n": 1,
    "subs_avg": 0.0,
    "views_avg": 1.0,
-   "fb_plays_avg": 155.0,
+   "fb_plays_avg": 164.0,
    "ig_views_avg": 127.0,
-   "score": 142.0
+   "score": 146.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 2,
@@ -36,7 +36,7 @@
    "mode": "",
    "series": "",
    "retention": null,
-   "views": 45
+   "views": 46
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -55,6 +55,15 @@
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
    "views": 1
+  },
+  {
+   "video_id": "qdeUVKFJz00",
+   "topic": "Weather Update: AI কীভাবে মাত্র ক্লিকেই বলে দিচ্ছে কাল সকালের কুয়াশা বা শীতের পারদ পতনের নিখুঁত অঙ্ক!",
+   "title": "Weather Update: AI কীভাবে বলে দিচ্ছে শীতের পারদ পতন? | AI-এর অবাক কাণ্ড পর্ব ২",
+   "mode": "news",
+   "series": "AI-এর অবাক কাণ্ড",
+   "retention": null,
+   "views": 0
   }
  ]
 }
