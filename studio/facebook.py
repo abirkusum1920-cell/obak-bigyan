@@ -34,7 +34,10 @@ def _ok(r, what):
         j = {"raw": r.text[:300]}
     if r.status_code >= 300 or (isinstance(j, dict) and j.get("error")):
         err = j.get("error", {}) if isinstance(j, dict) else {}
-        raise FBError(f"{what} ব্যর্থ ({r.status_code}): {err.get('message') or str(j)[:300]}")
+        detail = " · ".join(str(x) for x in (err.get("error_user_title"), err.get("error_user_msg"),
+                                              err.get("error_subcode")) if x)
+        raise FBError(f"{what} ব্যর্থ ({r.status_code}): {err.get('message') or str(j)[:300]}"
+                      + (f" ({detail})" if detail else ""))
     return j
 
 
@@ -64,13 +67,22 @@ def post_reel(video_path, description):
             "url": f"https://www.facebook.com/reel/{vid}"}
 
 
-def post_video(video_path, title, description):
+def post_video(video_path, title, description, video_url=""):
     pg = page()
-    with open(video_path, "rb") as f:
-        j = _ok(requests.post(f"https://graph-video.facebook.com/v21.0/{pg['id']}/videos", timeout=1800,
-                              data={"title": title[:250], "description": description[:5000],
-                                    "access_token": token()},
-                              files={"source": ("video.mp4", f, "video/mp4")}), "ভিডিও আপলোড")
+    desc = description[:4500]
+    try:
+        with open(video_path, "rb") as f:
+            j = _ok(requests.post(f"https://graph-video.facebook.com/v21.0/{pg['id']}/videos", timeout=1800,
+                                  data={"title": title[:250], "description": desc, "access_token": token()},
+                                  files={"source": ("video.mp4", f, "video/mp4")}), "ভিডিও আপলোড")
+    except FBError as e:
+        if not video_url:
+            raise
+        # Meta এখন সব ভিডিওকে Reel হিসেবে নেয় — সরাসরি ফাইল না নিলে পাবলিক লিংক থেকে নেওয়ার চেষ্টা
+        print(f"⚠️ সরাসরি আপলোড হয়নি ({e}) — এবার লিংক থেকে চেষ্টা করছি")
+        j = _ok(requests.post(f"https://graph-video.facebook.com/v21.0/{pg['id']}/videos", timeout=600,
+                              data={"file_url": video_url, "description": (title + "\n\n" + desc)[:4500],
+                                    "access_token": token()}), "ভিডিও আপলোড (লিংক থেকে)")
     return {"type": "video", "video_id": j.get("id"), "page": pg["name"],
             "url": f"https://www.facebook.com/{pg['id']}/videos/{j.get('id')}"}
 
@@ -145,7 +157,9 @@ def publish(folder):
     if info.get("kind") == "short" and (info.get("seconds") or 0) <= 90:
         res = post_reel(d / "video.mp4", cap)
     else:
-        res = post_video(d / "video.mp4", info.get("title", ""), cap)
+        tag, repo = os.environ.get("RELEASE_TAG", ""), os.environ.get("GITHUB_REPOSITORY", "")
+        vurl = f"https://github.com/{repo}/releases/download/{tag}/{tag}.mp4" if tag and repo else ""
+        res = post_video(d / "video.mp4", info.get("title", ""), cap, video_url=vurl)
     time.sleep(15)
     try:
         st = status(res["video_id"])
