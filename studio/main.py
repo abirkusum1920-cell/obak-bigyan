@@ -3,6 +3,7 @@
 ব্যবহার:  python -m studio.main --kind short --category auto --topic "" --voice female
 """
 import argparse
+import os
 import datetime as dt
 import json
 import random
@@ -49,14 +50,14 @@ def best_short_of_week():
 def pick_topic(kind, category, topic, use_trends=False):
     if topic:
         return topic.strip(), (category if category != "auto" else "science")
-    if kind == "long" and use_trends:
+    if kind == "long" and use_trends and os.environ.get("IN_MODE", "auto") in ("", "auto"):
         b = best_short_of_week()
-        if b:
+        if b and (b.get("views") or 0) >= 50:
             BEST_SHORT.clear()
             BEST_SHORT.update(b)
             ai_words = ("AI", "এআই", "ChatGPT", "Gemini", "রোবট", "কম্পিউটার")
             cat = "ai" if any(w in b["topic"] for w in ai_words) else "science"
-            print(f"  [বড় ভিডিও] সপ্তাহের সেরা Short-এর পুরো গল্প: {b['topic']} "
+            print(f"  [বড় ভিডিও] সেরা Short-এর পুরো গল্প: {b['topic']} "
                   f"(গড়ে {b.get('retention') or '?'}% দেখেছে, {b.get('views', 0)} ভিউ)")
             return f"{b['topic']} — পুরো গল্প", cat
     data = json.loads(TOPICS.read_text(encoding="utf-8"))
@@ -80,7 +81,14 @@ def pick_topic(kind, category, topic, use_trends=False):
             elif now.weekday() == 5 and now.hour >= 12:
                 mode, want = "myth", "science"
         else:
-            mode = "news" if now.isocalendar()[1] % 2 else "useful"
+            # রোজের বড় ভিডিও: সপ্তাহের দিন ধরে পালা (সোম খবর, মঙ্গল কাজের, বুধ বিজ্ঞানী, বৃহঃ খবর, শুক্র কাজের, শনি পুরাণ, রবি খবর)
+            mode = ["news", "useful", "scientist", "news", "useful", "myth", "news"][now.weekday()]
+            if mode in ("scientist", "myth"):
+                want = "science"
+        if os.environ.get("IN_MODE", "auto") not in ("", "auto"):
+            mode = os.environ["IN_MODE"]
+            if mode in ("scientist", "myth"):
+                want = "science"
         # আগের Short-এ দর্শককে যে "পরের পর্ব"-এর কথা দেওয়া হয়েছিল — আগে সেটা রাখা
         # (সকালের পালায় সাধারণ সিরিজের, বুধবারে বিজ্ঞানীর, শনিবারে পুরাণের; বিকেলের খবরের পালা সবসময় নতুন খবর)
         if kind == "short":
@@ -178,6 +186,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         log("🔍 ধাপ ১: গবেষণা চলছে...")
         from . import trends
         brief = dict(trends.LAST)
+        if os.environ.get("IN_MODE", "auto") not in ("", "auto") and not brief.get("mode"):
+            brief["mode"] = os.environ["IN_MODE"]
+        brief.setdefault("topic", topic)
         if kind == "long" and BEST_SHORT:
             brief = {"mode": BEST_SHORT.get("mode", ""), "from_short": f"https://youtu.be/{BEST_SHORT['video_id']}",
                      "trend": ""}

@@ -27,6 +27,14 @@ on:
         description: "কে চালাল (auto = Google ঘড়ি নিজে থেকে; হাতে চালালে এটা বদলাবেন না)"
         type: string
         default: "manual"
+      mode:
+        description: "ধাঁচ (auto / news / useful / scientist / myth)"
+        type: string
+        default: "auto"
+      start_at:
+        description: "এই সময় (ভারতীয়, যেমন 08:30) পর্যন্ত অপেক্ষা করে শুরু — খালি = এখনই"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -40,6 +48,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: নির্দিষ্ট সময় পর্যন্ত অপেক্ষা (দরকার হলে)
+        if: inputs.start_at != ''
+        env:
+          START_AT: ${{ inputs.start_at }}
+        run: |
+          NOW=$(TZ=Asia/Kolkata date +%s)
+          TGT=$(TZ=Asia/Kolkata date -d "today $START_AT" +%s)
+          W=$((TGT - NOW))
+          if [ $W -gt 0 ] && [ $W -lt 5400 ]; then echo "⏳ $START_AT পর্যন্ত $W সেকেন্ড অপেক্ষা"; sleep $W; fi
+
       - uses: actions/checkout@v4
 
       - name: যন্ত্রপাতি বসানো (ffmpeg, বাংলা ফন্ট)
@@ -72,9 +90,9 @@ jobs:
           IN_CATEGORY: ${{ inputs.category }}
           IN_TOPIC: ${{ inputs.topic }}
           IN_VOICE: ${{ inputs.voice }}
+          IN_MODE: ${{ inputs.mode }}
         run: |
           KIND="${IN_KIND:-short}"; CAT="${IN_CATEGORY:-auto}"; VOICE="${IN_VOICE:-male}"
-          if [ "${{ github.event.schedule }}" = "30 1 * * 0" ]; then KIND=long; fi
           echo "RUN_KIND=$KIND" >> $GITHUB_ENV
           echo "ধরন: $KIND | বিভাগ: $CAT | কণ্ঠ: $VOICE"
           set -o pipefail

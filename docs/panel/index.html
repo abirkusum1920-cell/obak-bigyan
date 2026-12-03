@@ -166,9 +166,7 @@ function nextRuns(){
   const now=istNow(),out=[];
   for(let i=0;i<8&&out.length<3;i++){
     const d=new Date(now.getTime()+i*864e5),k=dayKey(d),dow=d.getUTCDay();
-    const slots=[["06:00","Short"],["16:00","Short"]];
-    if(dow===0) slots.unshift(["07:00","বড় ভিডিও"]);
-    slots.sort();
+    const slots=[["06:00","Short"],["08:30","বড় ভিডিও (৯টা নাগাদ পোস্ট)"],["16:00","Short"]];
     for(const [t,k2] of slots){
       const when=new Date(k+"T"+t+":00Z");
       if(when>now&&out.length<3) out.push(`${i===0?"আজ":i===1?"কাল":k.slice(8,10)+"/"+k.slice(5,7)} ${bn(t)} — ${k2}`);
