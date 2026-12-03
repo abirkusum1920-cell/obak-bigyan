@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 00:09",
+ "updated": "2026-12-04 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -76,7 +76,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 220,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 28.5
   },
   {
    "time": "2026-12-02 07:35",
@@ -119,10 +120,11 @@
    "privacy": "public",
    "upload_paused": false,
    "stage": "আপলোড হয়েছে",
-   "views": 55,
+   "views": 54,
    "likes": 4,
    "comments": 3,
-   "now": "সবাই দেখতে পাচ্ছে (Public)"
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "retention": 77.9
   },
   {
    "time": "2026-12-02 13:36",
@@ -200,7 +202,7 @@
    "ig_id": "18384467797241732",
    "ig_url": "https://www.instagram.com/reel/DgcfTKHJaZI/",
    "stage": "আপলোড হয়েছে",
-   "views": 17,
+   "views": 19,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -237,7 +239,7 @@
    "ig_id": "18510909640101645",
    "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
    "stage": "আপলোড হয়েছে",
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -334,7 +336,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
