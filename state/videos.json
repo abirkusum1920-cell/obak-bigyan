@@ -186,5 +186,31 @@
   "ig_id": "18510909640101645",
   "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-03 10:26",
+  "trigger": "হাতে চালানো",
+  "kind": "long",
+  "title": "ব্রহ্মাস্ত্র আর পরমাণু বোমা — পুরাণের কল্পনা ও আজকের বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 1,
+  "topic": "ব্রহ্মাস্ত্র আর পরমাণু বোমা — পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "seconds": 193.2,
+  "release": "video-20261203-102520",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47037688880",
+  "video_id": "0jOVq2wpUoI",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "",
+  "fb_url": "",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "২১,৫৮৮ বর্গকিলোমিটার এলাকা!",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "fb_note": "Facebook-এ পোস্ট হয়নি: ভিডিও আপলোড ব্যর্থ (400): Invalid parameter",
+  "stage": "আপলোড হয়েছে"
  }
 ]
