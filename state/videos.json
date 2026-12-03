@@ -212,5 +212,30 @@
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "লুকোনো (নতুন করে বানানো হচ্ছে)",
   "replaced": true
+ },
+ {
+  "time": "2026-12-03 11:06",
+  "trigger": "হাতে চালানো",
+  "kind": "long",
+  "title": "",
+  "series": "",
+  "episode": null,
+  "topic": "",
+  "seconds": null,
+  "release": "",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47042988096",
+  "video_id": "",
+  "asked_privacy": "",
+  "privacy": "",
+  "upload_paused": false,
+  "fb_id": "",
+  "fb_url": "",
+  "voice": "",
+  "mode": "",
+  "hook": "",
+  "ig_id": "",
+  "ig_url": "",
+  "stage": "তৈরি ব্যর্থ",
+  "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Invalid control character at: line 131 column 128 (char 5584)"
  }
 ]
