@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 10:26",
+ "updated": "2026-12-03 10:32",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "2",
   "views": "560",
-  "videos": "5"
+  "videos": "6"
  },
  "runs": [
   {
@@ -241,7 +241,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 89,
+   "fb_plays": 92,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 126,
@@ -266,20 +266,22 @@
    "asked_privacy": "public",
    "privacy": "public",
    "upload_paused": false,
-   "fb_id": "",
-   "fb_url": "",
+   "fb_id": "1462124818859253",
+   "fb_url": "https://www.facebook.com/reel/1462124818859253/",
    "voice": "Gemini Charon",
    "mode": "myth",
    "hook": "২১,৫৮৮ বর্গকিলোমিটার এলাকা!",
    "ig_id": "",
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
-   "fb_note": "Facebook-এ পোস্ট হয়নি: ভিডিও আপলোড ব্যর্থ (400): Invalid parameter",
    "stage": "আপলোড হয়েছে",
    "views": 0,
    "likes": 0,
    "comments": 1,
-   "now": "সবাই দেখতে পাচ্ছে (Public)"
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0
   }
  ],
  "yt_ok": true,
