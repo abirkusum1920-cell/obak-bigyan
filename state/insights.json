@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-05 00:09",
+ "updated": "2026-12-05 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 9.666666666666666,
+   "views_avg": 5.333333333333333,
    "fb_plays_avg": 77.0,
    "ig_views_avg": 30.666666666666668,
-   "score": 63.5
+   "score": 59.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 3,
    "subs_avg": 0.0,
    "views_avg": 3.3333333333333335,
-   "fb_plays_avg": 141.0,
-   "ig_views_avg": 89.66666666666667,
-   "score": 118.7
+   "fb_plays_avg": 142.66666666666666,
+   "ig_views_avg": 90.0,
+   "score": 119.7
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 2,
    "subs_avg": 0.0,
-   "views_avg": 1.0,
+   "views_avg": 2.5,
    "fb_plays_avg": 106.0,
    "ig_views_avg": 0.0,
-   "score": 54.0
+   "score": 55.5
   }
  },
  "hooks": [],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
-   "n": 1,
-   "retention_avg": 28.5,
-   "views_avg": 511
+   "n": 3,
+   "retention_avg": 37.0,
+   "views_avg": 499
   }
  },
  "shorts_week": [
@@ -41,8 +41,8 @@
    "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
    "mode": "",
    "series": "",
-   "retention": null,
-   "views": 48
+   "retention": 45.76,
+   "views": 45
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -50,8 +50,8 @@
    "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 27
+   "retention": 101.94000000000001,
+   "views": 14
   },
   {
    "video_id": "_3Qyhzncs6Y",
@@ -59,8 +59,8 @@
    "title": "শীতকালে ঘরের মেঝে এত ঠান্ডা লাগে কেন? আসল রহস্য! | রোজকার বিজ্ঞান পর্ব ১",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 3
+   "retention": 0,
+   "views": 1
   },
   {
    "video_id": "qdeUVKFJz00",
@@ -78,7 +78,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 3
+   "views": 5
   },
   {
    "video_id": "v8BiJ10f1WY",
