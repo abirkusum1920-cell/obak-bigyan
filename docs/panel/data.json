@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04 07:42",
+ "updated": "2026-12-04 09:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 8,
+ "replied_comments": 9,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
@@ -374,8 +374,8 @@
    "fb_plays": 6,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 23,
-   "ig_reach": 14,
+   "ig_views": 54,
+   "ig_reach": 44,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -408,15 +408,15 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 13,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 0,
-   "ig_reach": 0,
-   "ig_likes": 0,
+   "ig_views": 36,
+   "ig_reach": 22,
+   "ig_likes": 3,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 1
   }
  ],
  "yt_ok": true,
