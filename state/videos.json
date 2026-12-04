@@ -310,5 +310,30 @@
   "ig_id": "18175675510458153",
   "ig_url": "https://www.instagram.com/reel/DggmgzPBv1o/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-04 15:31",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "ChatGPT-র ১টি গোপন বাক্য যা ভুল উত্তর দেওয়া বন্ধ করতে সাহায্য করে! CoT প্রম্পটিং বিজ্ঞান",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 3,
+  "topic": "ChatGPT বা AI-কে দিয়ে নির্ভুল কাজ করানোর 'চেইন-অফ-থট' বিজ্ঞান, যা আজই আপনার ফোনের প্রম্পটে কাজে লাগবে",
+  "seconds": 633.4,
+  "release": "video-20261204-153018",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47299356405",
+  "video_id": "mMPBgoDjZdM",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2212921075978853",
+  "fb_url": "https://www.facebook.com/reel/2212921075978853/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "AI কি আপনাকে ভুল তথ্য দিচ্ছে?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
