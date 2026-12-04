@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-04 18:09",
+ "updated": "2026-12-04 18:51",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 7.666666666666667,
-   "fb_plays_avg": 74.33333333333333,
-   "ig_views_avg": 30.333333333333332,
-   "score": 60.0
+   "views_avg": 9.0,
+   "fb_plays_avg": 75.66666666666667,
+   "ig_views_avg": 30.666666666666668,
+   "score": 62.2
   },
   "রোজকার বিজ্ঞান": {
-   "n": 2,
+   "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 1.5,
-   "fb_plays_avg": 190.5,
-   "ig_views_avg": 121.0,
-   "score": 157.2
+   "views_avg": 1.3333333333333333,
+   "fb_plays_avg": 127.66666666666667,
+   "ig_views_avg": 80.66666666666667,
+   "score": 105.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 2,
@@ -42,7 +42,7 @@
    "mode": "",
    "series": "",
    "retention": null,
-   "views": 47
+   "views": 50
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -51,7 +51,7 @@
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 22
+   "views": 26
   },
   {
    "video_id": "_3Qyhzncs6Y",
@@ -78,7 +78,16 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 2
+   "views": 3
+  },
+  {
+   "video_id": "v8BiJ10f1WY",
+   "topic": "দক্ষিণবঙ্গে হঠাৎ জাঁকিয়ে শীত: হিমালয়ের কনকনে হাওয়া কীভাবে নিমেষে বাংলায় পারদ নামায়?",
+   "title": "দক্ষিণবঙ্গে শীতের প্রবেশ: পারদ নামার আসল বিজ্ঞান! | রোজকার বিজ্ঞান পর্ব ৩",
+   "mode": "news",
+   "series": "রোজকার বিজ্ঞান",
+   "retention": null,
+   "views": 0
   }
  ]
 }
