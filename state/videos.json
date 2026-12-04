@@ -335,5 +335,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-04 18:50",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "দক্ষিণবঙ্গে শীতের প্রবেশ: পারদ নামার আসল বিজ্ঞান! | রোজকার বিজ্ঞান পর্ব ৩",
+  "series": "রোজকার বিজ্ঞান",
+  "episode": 3,
+  "topic": "দক্ষিণবঙ্গে হঠাৎ জাঁকিয়ে শীত: হিমালয়ের কনকনে হাওয়া কীভাবে নিমেষে বাংলায় পারদ নামায়?",
+  "seconds": 75.8,
+  "release": "video-20261204-184842",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47336166851",
+  "video_id": "v8BiJ10f1WY",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2344107366371052",
+  "fb_url": "https://www.facebook.com/reel/2344107366371052/",
+  "voice": "Gemini Charon",
+  "mode": "news",
+  "hook": "পারদ নামল কেন?",
+  "ig_id": "18002054573829510",
+  "ig_url": "https://www.instagram.com/reel/Dghy_odAxei/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
