@@ -90,9 +90,9 @@ def pick_topic(kind, category, topic, use_trends=False):
             if mode in ("scientist", "myth"):
                 want = "science"
         # আগের Short-এ দর্শককে যে "পরের পর্ব"-এর কথা দেওয়া হয়েছিল — আগে সেটা রাখা
-        # (সকালের পালায় সাধারণ সিরিজের, বুধবারে বিজ্ঞানীর, শনিবারে পুরাণের; বিকেলের খবরের পালা সবসময় নতুন খবর)
+        # (সকালে রোজকার সিরিজের, সন্ধ্যায় খবর/AI সিরিজের, বুধবারে বিজ্ঞানীর, শনিবারে পুরাণের)
         if kind == "short":
-            slot = {"scientist": "wed", "myth": "sat", "useful": "morning"}.get(mode)
+            slot = {"scientist": "wed", "myth": "sat", "useful": "morning", "news": "evening"}.get(mode)
             q = [x for x in load_next() if x.get("slot") == slot] if slot else []
             if q:
                 item = q[0]
@@ -135,8 +135,17 @@ def load_next():
     return NEXT_UP["queue"]
 
 
+EVENING_SERIES = {"আজকের খবরের বিজ্ঞান", "মহাকাশের রহস্য", "অবাক আবিষ্কার"}
+
+
 def slot_of(series):
-    return {"বিজ্ঞানীদের অবাক কাহিনি": "wed", "পুরাণের কল্পনা, আজকের বিজ্ঞান": "sat"}.get(series, "morning")
+    """কোন পালায় এই সিরিজের পরের পর্ব আসবে: সকাল = রোজকার কাজে লাগা, সন্ধ্যা = খবর/AI/আবিষ্কার"""
+    special = {"বিজ্ঞানীদের অবাক কাহিনি": "wed", "পুরাণের কল্পনা, আজকের বিজ্ঞান": "sat"}
+    if series in special:
+        return special[series]
+    if series in EVENING_SERIES or series in config.SERIES.get("ai", []):
+        return "evening"
+    return "morning"
 
 
 def save_next():
@@ -252,7 +261,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     if kind == "short" and not dry:
         nt, tz = (script.get("next_topic") or "").strip(), (script.get("next_tease") or "").strip().rstrip("।!.")
         slot = slot_of(series)
-        cap = 2 if slot == "morning" else 1
+        cap = 2 if slot in ("morning", "evening") else 1
         if nt and tz and not special and sum(1 for x in load_next() if x.get("slot") == slot) < cap:
             load_next().append({"series": series, "topic": nt, "tease": tz, "slot": slot,
                                 "made": dt.date.today().isoformat()})

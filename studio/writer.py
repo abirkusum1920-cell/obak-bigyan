@@ -64,9 +64,11 @@ def research(topic, category, context="", mode=""):
         print(f"  [গবেষণা] Google Search এখন পাওয়া গেল না — Wikipedia ব্যবহার করছি")
     # খ) Wikipedia (সবসময় — উৎস নিশ্চিত করতে)
     try:
-        q, _ = generate(f'বিষয়: "{topic}"। এই বিষয়ে ইংরেজি Wikipedia-তে খোঁজার জন্য ২–৩টা ছোট ইংরেজি সার্চ-শব্দ দাও। '
+        q, _ = generate(f'বিষয়: "{topic}"। এই বিষয়ের মূল তথ্য যে ইংরেজি Wikipedia প্রবন্ধগুলোতে আছে, তাদের '
+                        '**সঠিক নাম** ৩–৪টা দাও — নির্দিষ্ট জিনিস/আবিষ্কার/গবেষণা/প্রক্রিয়ার নাম (যেমন "GraphCast", '
+                        '"Numerical weather prediction", "Dry skin"), সাধারণ শব্দ নয় (যেমন "Analytics", "Future" নয়)। '
                         'শুধু JSON: {"terms": ["...", "..."]}', json_mode=True, temperature=0.2)
-        terms = parse_json(q).get("terms", [])[:3]
+        terms = parse_json(q).get("terms", [])[:4]
     except Exception:
         terms = []
     wtext, wsrc = wikipedia(terms or [topic])
@@ -264,7 +266,10 @@ def write_script(topic, category, kind, notes, brief=None):
 - প্রতিটা দৃশ্যের mood গল্পের ওঠানামা মেনে দেবে: সাধারণত শুরু mystery বা epic, মাঝে wonder/epic, শেষ calm বা epic।
 - যেখানে বাস্তব ফুটেজ পাওয়া সম্ভব (প্রাণী, প্রকৃতি, মহাকাশের ছবি, ল্যাব, শহর, মানুষ) সেখানে visual = stock_video।
   যা ক্যামেরায় তোলা সম্ভব নয় (পরমাণুর ভেতর, ব্ল্যাক হোলের কাছে, ভবিষ্যৎ) সেখানে ai_image আর label দেবে।
-- search_en সবসময় সহজ, সাধারণ ইংরেজি শব্দে (স্টক লাইব্রেরিতে পাওয়া যায় এমন)।
+- search_en সবসময় সহজ, সাধারণ ইংরেজি শব্দে (স্টক লাইব্রেরিতে পাওয়া যায় এমন), আর ওই দৃশ্যে **যা বলা হচ্ছে তার
+  চোখে-দেখা আক্ষরিক জিনিস** — যেমন আবহাওয়ার পূর্বাভাসে "weather radar map" বা "storm clouds satellite", গবেষণার কথায়
+  "scientist computer data", ডেটার কথায় "data center servers"। বিমূর্ত শব্দ (fate, future, destiny, probability,
+  concept, idea, mystery) বা কাব্যিক দৃশ্য (lighthouse, sunset, silhouette) একদম নয় — দর্শক যেন দৃশ্য দেখেই কথাটা বোঝেন।
 
 শুধু এই JSON দেবে:
 {SCRIPT_SCHEMA}"""

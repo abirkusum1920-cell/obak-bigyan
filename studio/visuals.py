@@ -80,9 +80,14 @@ def keywords(query):
     return ks or query.lower().split()
 
 
-def relevant(tags, query):
+def relevance(tags, query):
+    """কতগুলো খোঁজার-শব্দ ক্লিপের ট্যাগে মিলছে"""
     t = (tags or "").lower()
-    return any(k in t or k.rstrip("s") in t for k in keywords(query))
+    return sum(1 for k in keywords(query) if k in t or k.rstrip("s") in t)
+
+
+def relevant(tags, query):
+    return relevance(tags, query) > 0
 
 
 def pixabay_video(query, w, h, path, min_dur):
@@ -97,7 +102,8 @@ def pixabay_video(query, w, h, path, min_dur):
     hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used and relevant(v.get("tags"), query)]
     vertical = h > w
     # খাড়া ভিডিওর জন্য খাড়া ক্লিপ আগে, তারপর যথেষ্ট লম্বা ক্লিপ
-    hits.sort(key=lambda v: (((v["videos"].get("medium") or {}).get("height", 0) >
+    hits.sort(key=lambda v: (-relevance(v.get("tags"), query),  # বেশি শব্দ মেলা ক্লিপ আগে
+                             ((v["videos"].get("medium") or {}).get("height", 0) >
                               (v["videos"].get("medium") or {}).get("width", 1)) != vertical,
                              v.get("duration", 0) < min_dur))
     for v in hits[:6]:
