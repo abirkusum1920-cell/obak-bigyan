@@ -409,5 +409,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-05 18:58",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কুম্ভকর্ণের ঘুম কি সত্যি সম্ভব? মহাকাশে মানুষের হাইবারনেশন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৩",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 3,
+  "topic": "কুম্ভকর্ণের দীর্ঘ ঘুম: গভীর মহাকাশযাত্রার জন্য বিজ্ঞান কীভাবে মানুষের হাইবারনেশন সত্যি করছে?",
+  "seconds": 83.5,
+  "release": "video-20261205-185642",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47520768087",
+  "video_id": "99kwdZ5C5QQ",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1466366021631400",
+  "fb_url": "https://www.facebook.com/reel/1466366021631400/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "৬ মাসের ঘুম কি সম্ভব?",
+  "ig_id": "17889807621506337",
+  "ig_url": "https://www.instagram.com/reel/DgkYsJKlQ-M/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
