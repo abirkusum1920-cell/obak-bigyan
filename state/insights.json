@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 18:59",
+ "updated": "2026-12-05 21:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 4,
@@ -13,17 +13,17 @@
    "n": 3,
    "subs_avg": 0.0,
    "views_avg": 4.333333333333333,
-   "fb_plays_avg": 143.0,
-   "ig_views_avg": 91.33333333333333,
-   "score": 121.5
+   "fb_plays_avg": 143.33333333333334,
+   "ig_views_avg": 91.66666666666667,
+   "score": 121.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
    "views_avg": 1.25,
-   "fb_plays_avg": 57.75,
-   "ig_views_avg": 0.0,
-   "score": 30.1
+   "fb_plays_avg": 64.75,
+   "ig_views_avg": 1.25,
+   "score": 34.2
   }
  },
  "hooks": [],
