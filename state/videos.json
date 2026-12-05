@@ -384,5 +384,30 @@
   "ig_url": "https://www.instagram.com/reel/DgjKJlnhbtS/",
   "stage": "লুকোনো (কণ্ঠে ১৫ সেকেন্ড নীরবতা)",
   "replaced": true
+ },
+ {
+  "time": "2026-12-05 15:16",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "মনের নির্দেশে উড়বে বিমান? ব্রেন-কম্পিউটার ইন্টারফেসে পুরাণের কল্পনা",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 2,
+  "topic": "পুষ্পক রথের মতো মনের নির্দেশে উড়বে বিমান? ব্রেন-কম্পিউটার ইন্টারফেসে পুরাণের কল্পনা কীভাবে সত্যি হচ্ছে",
+  "seconds": 799.6,
+  "release": "video-20261205-151441",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47500174278",
+  "video_id": "CITdEw6ZCsg",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1896520761534881",
+  "fb_url": "https://www.facebook.com/reel/1896520761534881/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "মনের নির্দেশে আকাশযান নিয়ন্ত্রণ?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
