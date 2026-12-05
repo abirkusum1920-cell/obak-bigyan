@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 06:09",
+ "updated": "2026-12-05 07:32",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "3",
   "views": "1531",
-  "videos": "10"
+  "videos": "11"
  },
  "runs": [
   {
@@ -481,12 +481,49 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 44,
+   "fb_plays": 45,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 27,
-   "ig_reach": 24,
+   "ig_views": 28,
+   "ig_reach": 25,
    "ig_likes": 1,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-05 07:32",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "এআই কি আবহাওয়ার মতো মানুষের ভাগ্য বলে দিতে পারে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৪",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 4,
+   "topic": "এআই কি আবহাওয়ার মতো মানুষের ভাগ্যও বলে দিতে পারবে?",
+   "seconds": 104.3,
+   "release": "video-20261205-073029",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47462673678",
+   "video_id": "2bz1DCkP0Y4",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "29581647728135461",
+   "fb_url": "https://www.facebook.com/reel/29581647728135461/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "এআই কি ভাগ্য জানে?",
+   "ig_id": "18147495565626486",
+   "ig_url": "https://www.instagram.com/reel/DgjKJlnhbtS/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -502,7 +539,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 6
+  "posts": 7
  },
  "quota": {
   "items": [
@@ -510,17 +547,17 @@
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 8,
-    "limit": 10,
-    "pct": 80,
-    "hit": false,
-    "learned": false
+    "limit": 8,
+    "pct": 100,
+    "hit": true,
+    "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 4,
     "limit": 10,
-    "pct": 30,
+    "pct": 40,
     "hit": false,
     "learned": false
    },
@@ -536,8 +573,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 3,
-    "limit": 3,
+    "used": 6,
+    "limit": 6,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -545,10 +582,10 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 9,
-    "limit": 3,
+    "used": 10,
+    "limit": 9,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
