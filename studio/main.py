@@ -209,7 +209,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
                 if writer.count_words(script) > before:
                     script, more = writer.fact_check(script, notes)  # নতুন যোগ করা অংশও যাচাই
                     problems = list(problems or []) + list(more or [])
-        limit = 150 if kind == "short" else 2000
+        limit = 130 if kind == "short" else 2000
         for _ in range(2):
             n = writer.count_words(script)
             if n <= limit:

@@ -66,7 +66,10 @@ def gemini_speak(text, voice_name, path):
                 if "rate=" in mime:
                     rate = int(mime.split("rate=")[1].split(";")[0])
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
-                                "-i", str(pcm), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,"
+                                "-i", str(pcm), "-af",
+                                # মাঝের লম্বা চুপ (কখনো ১০–১৫ সেকেন্ড আসে) ছেঁটে আধ সেকেন্ডের মতো রাখা
+                                "silenceremove=stop_periods=-1:stop_duration=0.8:stop_threshold=-45dB:stop_silence=0.45,"
+                                "silenceremove=start_periods=1:start_threshold=-50dB,"
                                 "areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",
                                 "-ar", "44100", "-b:a", "192k", str(path)], check=True)
                 pcm.unlink(missing_ok=True)
