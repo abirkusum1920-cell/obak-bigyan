@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 18:09",
+ "updated": "2026-12-06 18:55",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "6",
   "views": "1537",
-  "videos": "14"
+  "videos": "15"
  },
  "runs": [
   {
@@ -588,8 +588,8 @@
    "ig_id": "17889807621506337",
    "ig_url": "https://www.instagram.com/reel/DgkYsJKlQ-M/",
    "stage": "আপলোড হয়েছে",
-   "views": 2,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 205,
@@ -625,7 +625,7 @@
    "ig_id": "18087159353709141",
    "ig_url": "https://www.instagram.com/reel/Dglu73hK-aI/",
    "stage": "আপলোড হয়েছে",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -667,9 +667,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 10,
+   "fb_plays": 12,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-06 18:55",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 6,
+   "topic": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে?",
+   "seconds": 85.0,
+   "release": "video-20261206-185254",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47650447054",
+   "video_id": "OUArxoOeWgc",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1903364414021455",
+   "fb_url": "https://www.facebook.com/reel/1903364414021455/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "AI কি মন পড়ছে?",
+   "ig_id": "17897851419438336",
+   "ig_url": "https://www.instagram.com/reel/Dgm9C-6BFyn/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -682,16 +719,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 9
+  "posts": 10
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 10,
-    "pct": 80,
+    "pct": 90,
     "hit": false,
     "learned": true
    },
@@ -716,9 +753,9 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 6,
+    "used": 10,
     "limit": 14,
-    "pct": 43,
+    "pct": 71,
     "hit": false,
     "learned": true
    },

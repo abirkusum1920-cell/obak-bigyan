@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-06 18:09",
+ "updated": "2026-12-06 18:56",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
-   "n": 5,
+   "n": 6,
    "subs_avg": 0.0,
-   "views_avg": 6.8,
-   "fb_plays_avg": 85.6,
-   "ig_views_avg": 19.4,
-   "score": 59.3
+   "views_avg": 5.666666666666667,
+   "fb_plays_avg": 71.66666666666667,
+   "ig_views_avg": 16.166666666666668,
+   "score": 49.6
   },
   "রোজকার বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 2.0,
+   "views_avg": 2.25,
    "fb_plays_avg": 112.25,
    "ig_views_avg": 97.75,
-   "score": 107.0
+   "score": 107.2
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 2.25,
+   "views_avg": 2.5,
    "fb_plays_avg": 111.5,
    "ig_views_avg": 2.0,
-   "score": 59.0
+   "score": 59.2
   }
  },
  "hooks": [],
@@ -105,7 +105,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 2
+   "views": 3
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -114,7 +114,16 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 3
+   "views": 4
+  },
+  {
+   "video_id": "OUArxoOeWgc",
+   "topic": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে?",
+   "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
+   "mode": "useful",
+   "series": "AI-এর অবাক কাণ্ড",
+   "retention": null,
+   "views": 0
   }
  ]
 }
