@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-06 09:09",
+ "updated": "2026-12-06 12:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 7.0,
+   "views_avg": 8.25,
    "fb_plays_avg": 104.5,
    "ig_views_avg": 24.25,
-   "score": 71.4
+   "score": 72.6
   },
   "রোজকার বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 0.5,
-   "fb_plays_avg": 108.25,
-   "ig_views_avg": 90.5,
-   "score": 99.9
+   "views_avg": 2.0,
+   "fb_plays_avg": 111.25,
+   "ig_views_avg": 97.5,
+   "score": 106.4
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 1.5,
-   "fb_plays_avg": 111.25,
+   "views_avg": 2.0,
+   "fb_plays_avg": 111.5,
    "ig_views_avg": 1.25,
-   "score": 57.8
+   "score": 58.4
   }
  },
  "hooks": [],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 44.9,
-   "views_avg": 385
+   "retention_avg": 42.9,
+   "views_avg": 383
   }
  },
  "shorts_week": [
@@ -41,7 +41,7 @@
    "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
    "mode": "",
    "series": "",
-   "retention": 46.67,
+   "retention": 43.98,
    "views": 52
   },
   {
@@ -50,7 +50,7 @@
    "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 65.44,
+   "retention": 62.33,
    "views": 27
   },
   {
@@ -87,7 +87,7 @@
    "mode": "news",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 0
+   "views": 3
   },
   {
    "video_id": "2bz1DCkP0Y4",
@@ -96,7 +96,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 0
+   "views": 3
   },
   {
    "video_id": "99kwdZ5C5QQ",
@@ -105,7 +105,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 0
+   "views": 2
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -114,7 +114,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 0
+   "views": 3
   }
  ]
 }
