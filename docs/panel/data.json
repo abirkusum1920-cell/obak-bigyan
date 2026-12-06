@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 12:09",
+ "updated": "2026-12-06 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -70,7 +70,7 @@
    "stage": "আপলোড হয়েছে (আপনি নিজে হাতে)",
    "fb_id": "1830701871544242",
    "fb_url": "https://www.facebook.com/reel/1830701871544242/",
-   "views": 1388,
+   "views": 1332,
    "likes": 9,
    "comments": 0,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -203,7 +203,7 @@
    "ig_id": "18384467797241732",
    "ig_url": "https://www.instagram.com/reel/DgcfTKHJaZI/",
    "stage": "আপলোড হয়েছে",
-   "views": 29,
+   "views": 30,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -241,7 +241,7 @@
    "ig_id": "18510909640101645",
    "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
    "stage": "আপলোড হয়েছে",
-   "views": 5,
+   "views": 4,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -557,7 +557,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -629,11 +629,11 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 14,
+   "fb_plays": 18,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 113,
-   "ig_reach": 99,
+   "ig_views": 114,
+   "ig_reach": 101,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -657,18 +657,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 12,
+    "used": 0,
     "limit": 10,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 0,
     "limit": 10,
-    "pct": 30,
+    "pct": 0,
     "hit": false,
     "learned": false
    },
@@ -684,18 +684,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 15,
+    "used": 0,
     "limit": 14,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 1,
+    "used": 0,
     "limit": 9,
-    "pct": 11,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -719,6 +719,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-05"
+  "day": "2026-12-06"
  }
 }
