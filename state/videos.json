@@ -457,5 +457,30 @@
   "ig_id": "18087159353709141",
   "ig_url": "https://www.instagram.com/reel/Dglu73hK-aI/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-06 15:20",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "GTA-র স্ক্রিনের রক্ত-মাংসহীন মানুষদের ভেতরের গোপন বিজ্ঞান! | AI-এর অবাক কাণ্ড পর্ব ৫",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 5,
+  "topic": "GTA-র উন্মাদনার নেপথ্যে এআই: স্ক্রিনের ভার্চুয়াল মানুষগুলো কীভাবে কোনো স্ক্রিপ্ট ছাড়াই রক্ত-মাংসের মতো আচরণ করে?",
+  "seconds": 693.2,
+  "release": "video-20261206-151828",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47628957505",
+  "video_id": "8HcEBwbR-Fs",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "41434717429452317",
+  "fb_url": "https://www.facebook.com/reel/41434717429452317/",
+  "voice": "Gemini Charon",
+  "mode": "news",
+  "hook": "স্ক্রিনের মানুষের কি প্রাণ আছে?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
