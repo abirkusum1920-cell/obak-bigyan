@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-07 00:09",
+ "updated": "2026-12-07 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 6,
    "subs_avg": 0.0,
-   "views_avg": 6.166666666666667,
-   "fb_plays_avg": 88.5,
-   "ig_views_avg": 21.833333333333332,
-   "score": 61.3
+   "views_avg": 7.0,
+   "fb_plays_avg": 97.33333333333333,
+   "ig_views_avg": 23.333333333333332,
+   "score": 67.3
   },
   "রোজকার বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 1.5,
+   "views_avg": 5.5,
    "fb_plays_avg": 117.0,
    "ig_views_avg": 98.0,
-   "score": 109.0
+   "score": 113.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 2.0,
+   "views_avg": 2.25,
    "fb_plays_avg": 115.75,
    "ig_views_avg": 2.25,
-   "score": 61.0
+   "score": 61.2
   }
  },
  "hooks": [],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 42.9,
-   "views_avg": 383
+   "retention_avg": 41.9,
+   "views_avg": 386
   }
  },
  "shorts_week": [
@@ -41,8 +41,8 @@
    "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
    "mode": "",
    "series": "",
-   "retention": 43.98,
-   "views": 52
+   "retention": 48.51,
+   "views": 56
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -50,8 +50,8 @@
    "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 62.33,
-   "views": 27
+   "retention": 53.620000000000005,
+   "views": 32
   },
   {
    "video_id": "_3Qyhzncs6Y",
@@ -59,8 +59,8 @@
    "title": "শীতকালে ঘরের মেঝে এত ঠান্ডা লাগে কেন? আসল রহস্য! | রোজকার বিজ্ঞান পর্ব ১",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 19.51,
-   "views": 2
+   "retention": 72.85,
+   "views": 6
   },
   {
    "video_id": "qdeUVKFJz00",
@@ -68,8 +68,8 @@
    "title": "Weather Update: AI কীভাবে বলে দিচ্ছে শীতের পারদ পতন? | AI-এর অবাক কাণ্ড পর্ব ২",
    "mode": "news",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 0,
-   "views": 1
+   "retention": 16.72,
+   "views": 2
   },
   {
    "video_id": "mlLClvojY_8",
@@ -77,8 +77,8 @@
    "title": "শীতকালে কেন আমাদের ত্বক ফেটে যায় এবং এর আসল বৈজ্ঞানিক কারণ কী | রোজকার বিজ্ঞান পর্ব ২",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 0,
-   "views": 0
+   "retention": 60.809999999999995,
+   "views": 8
   },
   {
    "video_id": "v8BiJ10f1WY",
@@ -86,8 +86,8 @@
    "title": "দক্ষিণবঙ্গে শীতের প্রবেশ: পারদ নামার আসল বিজ্ঞান! | রোজকার বিজ্ঞান পর্ব ৩",
    "mode": "news",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 0
+   "retention": 35.66,
+   "views": 4
   },
   {
    "video_id": "2bz1DCkP0Y4",
@@ -95,7 +95,7 @@
    "title": "এআই কি আবহাওয়ার মতো মানুষের ভাগ্য বলে দিতে পারে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৪",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
+   "retention": 0,
    "views": 0
   },
   {
@@ -123,7 +123,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 4
+   "views": 6
   }
  ]
 }
