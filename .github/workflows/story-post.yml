@@ -1,0 +1,29 @@
+name: "📣 পুরোনো ভিডিওর Story (Instagram ও Facebook)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release-এর নাম (যেমন video-20261205-185642)"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u -m studio.stories release "${{ inputs.release_tag }}"

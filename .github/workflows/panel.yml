@@ -35,10 +35,17 @@ jobs:
         run: |
           git pull -q --rebase || true
           python -m studio.panel
+      - name: কম-দেখা ভিডিওর শিরোনাম বদল
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m studio.refresh
       - name: সাইটে রাখা
         run: |
           git config user.name "obak-bigyan-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/panel/data.json state/insights.json
+          git add docs/panel/data.json state/insights.json state/title_refresh.json 2>/dev/null || git add docs/panel/data.json state/insights.json
           git commit -m "নিয়ন্ত্রণ কেন্দ্র হালনাগাদ" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

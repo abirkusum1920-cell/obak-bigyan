@@ -351,6 +351,11 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     log("🖼️ ধাপ ৮: থাম্বনেইল আর SEO প্যাকেট...")
     render.thumbnail(first_frame_src, script.get("thumbnail_text") or script.get("title") or topic, outdir / "thumbnail.jpg",
                      vertical=(kind == "short"))
+    try:  # Story-তে প্রচারের ছোট ঝলক/ছবি
+        from studio import stories
+        stories.build(outdir, kind)
+    except Exception as e:
+        print("  [Story] ঝলক তৈরি হলো না:", e)
     (outdir / "subtitles_bn.srt").write_text("".join(
         f"{n}\n{render.srt_time(a)} --> {render.srt_time(b)}\n{txt}\n\n" for n, (txt, a, b) in enumerate(srt, 1)),
         encoding="utf-8")

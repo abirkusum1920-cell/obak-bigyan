@@ -194,6 +194,18 @@ def main():
         pass
     lines += [""] + facebook_section(start, end)
     lines += instagram_section(start, end)
+    try:  # কম-দেখা ভিডিওর শিরোনাম বদল আর তার ফল
+        tr = json.load(open("state/title_refresh.json", encoding="utf-8"))
+        if tr:
+            lines += ["", "## ✏️ শিরোনাম বদলে আরেকবার সুযোগ"]
+            for x in tr[-8:]:
+                res = f"বদলের ৩ দিনে **+{x['gain']}** ভিউ" if "gain" in x else "ফল দেখা হবে ৩ দিন পর"
+                lines.append(f"- \"{x['old'][:45]}\" → \"{x['new'][:45]}\" · আগে {x['views_before']} ভিউ · {res}")
+            g = [x["gain"] for x in tr if "gain" in x]
+            if g:
+                lines.append(f"- মোট {len(g)}টা বদলে গড়ে +{sum(g) / len(g):.0f} ভিউ এসেছে")
+    except Exception:
+        pass
     lines.append("\n_এই হিসাব প্রতি রবিবার রাতে নিজে থেকে তৈরি হয়।_")
     text = "\n".join(lines)
     open("report.md", "w", encoding="utf-8").write(text)
