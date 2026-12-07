@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 00:09",
+ "updated": "2026-12-08 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "8",
-  "views": "1501",
+  "views": "1516",
   "videos": "18"
  },
  "runs": [
@@ -457,7 +457,7 @@
    "fb_plays": 16,
    "fb_likes": 2,
    "fb_comments": 0,
-   "retention": 0
+   "retention": 1.4
   },
   {
    "time": "2026-12-04 18:50",
@@ -535,7 +535,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 0
+   "retention": 13.8
   },
   {
    "time": "2026-12-05 15:16",
@@ -567,7 +567,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 39,
    "fb_likes": 2,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 2.1
   },
   {
    "time": "2026-12-05 18:58",
@@ -592,7 +593,7 @@
    "ig_id": "17889807621506337",
    "ig_url": "https://www.instagram.com/reel/DgkYsJKlQ-M/",
    "stage": "আপলোড হয়েছে",
-   "views": 1,
+   "views": 0,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -604,7 +605,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 104.3
   },
   {
    "time": "2026-12-06 07:32",
@@ -629,7 +631,7 @@
    "ig_id": "18087159353709141",
    "ig_url": "https://www.instagram.com/reel/Dglu73hK-aI/",
    "stage": "আপলোড হয়েছে",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -641,7 +643,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 62.1
   },
   {
    "time": "2026-12-06 15:20",
@@ -698,11 +701,11 @@
    "ig_id": "17897851419438336",
    "ig_url": "https://www.instagram.com/reel/Dgm9C-6BFyn/",
    "stage": "আপলোড হয়েছে",
-   "views": 18,
+   "views": 13,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 240,
+   "fb_plays": 241,
    "fb_likes": 4,
    "fb_comments": 0,
    "ig_views": 109,
@@ -735,7 +738,7 @@
    "ig_id": "18106212908181600",
    "ig_url": "https://www.instagram.com/reel/DgoTpYhJ4AH/",
    "stage": "আপলোড হয়েছে",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -808,7 +811,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 217,
+   "fb_plays": 218,
    "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 12,

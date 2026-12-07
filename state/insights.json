@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-08 00:10",
+ "updated": "2026-12-08 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 8,
    "subs_avg": 0.0,
    "views_avg": 6.75,
-   "fb_plays_avg": 117.375,
+   "fb_plays_avg": 117.625,
    "ig_views_avg": 27.375,
-   "score": 79.1
+   "score": 79.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 6.0,
+   "views_avg": 5.6,
    "fb_plays_avg": 165.2,
    "ig_views_avg": 103.2,
-   "score": 140.2
+   "score": 139.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 1.5,
+   "views_avg": 1.75,
    "fb_plays_avg": 119.0,
    "ig_views_avg": 2.25,
-   "score": 62.1
+   "score": 62.4
   }
  },
  "hooks": [],
@@ -51,7 +51,7 @@
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 53.620000000000005,
-   "views": 31
+   "views": 32
   },
   {
    "video_id": "_3Qyhzncs6Y",
@@ -60,7 +60,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 72.85,
-   "views": 5
+   "views": 6
   },
   {
    "video_id": "qdeUVKFJz00",
@@ -95,8 +95,8 @@
    "title": "এআই কি আবহাওয়ার মতো মানুষের ভাগ্য বলে দিতে পারে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৪",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 0,
-   "views": 0
+   "retention": 13.76,
+   "views": 2
   },
   {
    "video_id": "99kwdZ5C5QQ",
@@ -104,8 +104,8 @@
    "title": "কুম্ভকর্ণের ঘুম কি সত্যি সম্ভব? মহাকাশে মানুষের হাইবারনেশন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৩",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": null,
-   "views": 1
+   "retention": 104.29000000000002,
+   "views": 2
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -113,8 +113,8 @@
    "title": "শিশুদের ত্বকে একজিমা কেন হয়? জানুন আসল বৈজ্ঞানিক কারণ | রোজকার বিজ্ঞান পর্ব ৪",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 7
+   "retention": 62.12,
+   "views": 3
   },
   {
    "video_id": "OUArxoOeWgc",
@@ -123,7 +123,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 18
+   "views": 13
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -132,7 +132,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 6
+   "views": 7
   },
   {
    "video_id": "Shu46QIRukA",
