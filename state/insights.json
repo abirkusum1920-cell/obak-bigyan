@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-07 18:49",
+ "updated": "2026-12-07 21:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 8,
    "subs_avg": 0.0,
    "views_avg": 6.75,
-   "fb_plays_avg": 89.75,
-   "ig_views_avg": 25.75,
-   "score": 64.5
+   "fb_plays_avg": 114.0,
+   "ig_views_avg": 27.0,
+   "score": 77.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 4.6,
-   "fb_plays_avg": 153.4,
-   "ig_views_avg": 101.4,
-   "score": 132.0
+   "views_avg": 5.0,
+   "fb_plays_avg": 160.8,
+   "ig_views_avg": 101.8,
+   "score": 136.3
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -30,7 +30,7 @@
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 41.0,
+   "retention_avg": 40.7,
    "views_avg": 370
   }
  },
@@ -41,7 +41,7 @@
    "title": "আপনি তারার তৈরি! 🔭 অবাক বিজ্ঞান — মজার বিজ্ঞান, সত্যি তথ্য, সহজ বাংলায়",
    "mode": "",
    "series": "",
-   "retention": 45.77,
+   "retention": 48.51,
    "views": 54
   },
   {
@@ -50,7 +50,7 @@
    "title": "এআই কেন আত্মবিশ্বাসের সাথে নিখুঁত মিথ্যা বানায়? AI Hallucination | AI-এর অবাক কাণ্ড পর্ব ১",
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 55.00000000000001,
+   "retention": 53.620000000000005,
    "views": 31
   },
   {
@@ -132,7 +132,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 1
+   "views": 3
   },
   {
    "video_id": "Shu46QIRukA",
