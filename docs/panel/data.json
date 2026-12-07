@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 12:09",
+ "updated": "2026-12-07 15:13",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -702,11 +702,11 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 230,
+   "fb_plays": 231,
    "fb_likes": 4,
    "fb_comments": 0,
-   "ig_views": 66,
-   "ig_reach": 49,
+   "ig_views": 98,
+   "ig_reach": 74,
    "ig_likes": 2,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -739,7 +739,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 202,
+   "fb_plays": 263,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 111,
@@ -754,7 +754,7 @@
  "yt_error": "",
  "fb_page": {
   "name": "অবাক বিজ্ঞান",
-  "followers": 10,
+  "followers": 11,
   "link": "https://www.facebook.com/1567904266397053"
  },
  "ig": {
@@ -767,19 +767,19 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 0,
     "limit": 9,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 5,
+    "used": 0,
     "limit": 5,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
@@ -794,18 +794,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 13,
+    "used": 0,
     "limit": 13,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 0,
     "limit": 9,
-    "pct": 33,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -829,6 +829,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-06"
+  "day": "2026-12-07"
  }
 }
