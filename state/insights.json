@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-07 06:09",
+ "updated": "2026-12-07 07:33",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 6,
    "subs_avg": 0.0,
    "views_avg": 8.0,
-   "fb_plays_avg": 114.5,
-   "ig_views_avg": 23.666666666666668,
-   "score": 77.1
+   "fb_plays_avg": 115.0,
+   "ig_views_avg": 24.5,
+   "score": 77.8
   },
   "রোজকার বিজ্ঞান": {
-   "n": 4,
+   "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 5.25,
-   "fb_plays_avg": 119.25,
-   "ig_views_avg": 98.0,
-   "score": 113.9
+   "views_avg": 4.2,
+   "fb_plays_avg": 95.4,
+   "ig_views_avg": 78.4,
+   "score": 91.1
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -124,6 +124,15 @@
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
    "views": 13
+  },
+  {
+   "video_id": "KGzK8KmQMUw",
+   "topic": "শিশুর দুধের দাঁত কেন নিজে থেকেই নড়ে পড়ে যায়",
+   "title": "দুধের দাঁত নিজে থেকেই কেন নড়ে পড়ে যায়? | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৫",
+   "mode": "useful",
+   "series": "রোজকার বিজ্ঞান",
+   "retention": null,
+   "views": 0
   }
  ]
 }
