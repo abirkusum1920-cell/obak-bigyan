@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-08 18:51",
+ "updated": "2026-12-08 21:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 10,
    "subs_avg": 0.0,
-   "views_avg": 6.1,
-   "fb_plays_avg": 97.1,
-   "ig_views_avg": 24.1,
-   "score": 66.7
+   "views_avg": 6.3,
+   "fb_plays_avg": 99.7,
+   "ig_views_avg": 24.2,
+   "score": 68.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 5.6,
-   "fb_plays_avg": 167.0,
+   "views_avg": 4.2,
+   "fb_plays_avg": 167.2,
    "ig_views_avg": 103.4,
-   "score": 140.8
+   "score": 139.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 1.75,
+   "views_avg": 1.25,
    "fb_plays_avg": 120.25,
    "ig_views_avg": 2.25,
-   "score": 63.0
+   "score": 62.5
   }
  },
  "hooks": [],
@@ -31,7 +31,7 @@
   "পুরোনো ধাঁচ": {
    "n": 4,
    "retention_avg": 41.0,
-   "views_avg": 370
+   "views_avg": 367
   }
  },
  "shorts_week": [
@@ -42,7 +42,7 @@
    "mode": "",
    "series": "",
    "retention": 47.62,
-   "views": 54
+   "views": 51
   },
   {
    "video_id": "6bESBLvBMqU",
@@ -51,7 +51,7 @@
    "mode": "",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 55.81,
-   "views": 32
+   "views": 30
   },
   {
    "video_id": "_3Qyhzncs6Y",
@@ -60,7 +60,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 58.050000000000004,
-   "views": 6
+   "views": 4
   },
   {
    "video_id": "qdeUVKFJz00",
@@ -78,7 +78,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 50.6,
-   "views": 8
+   "views": 6
   },
   {
    "video_id": "v8BiJ10f1WY",
@@ -87,7 +87,7 @@
    "mode": "news",
    "series": "রোজকার বিজ্ঞান",
    "retention": 0,
-   "views": 4
+   "views": 0
   },
   {
    "video_id": "2bz1DCkP0Y4",
@@ -123,7 +123,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 18
+   "views": 19
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -132,7 +132,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 7
+   "views": 8
   },
   {
    "video_id": "Shu46QIRukA",
@@ -141,7 +141,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 3
+   "views": 4
   },
   {
    "video_id": "YpE_bXfwWyg",
@@ -150,7 +150,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 0
+   "views": 1
   }
  ]
 }
