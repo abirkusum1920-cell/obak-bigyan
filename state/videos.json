@@ -579,5 +579,30 @@
   "ig_id": "18087148280741483",
   "ig_url": "https://www.instagram.com/reel/DgphG0mhOKy/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-08 07:32",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "",
+  "series": "",
+  "episode": null,
+  "topic": "",
+  "seconds": null,
+  "release": "",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/47964296415",
+  "video_id": "",
+  "asked_privacy": "",
+  "privacy": "",
+  "upload_paused": false,
+  "fb_id": "",
+  "fb_url": "",
+  "voice": "",
+  "mode": "",
+  "hook": "",
+  "ig_id": "",
+  "ig_url": "",
+  "stage": "তৈরি ব্যর্থ",
+  "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
  }
 ]

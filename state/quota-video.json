@@ -1,7 +1,7 @@
 {
  "day": "2026-12-07",
  "counts": {
-  "gemini-3.5-flash": 10,
+  "gemini-3.5-flash": 12,
   "gemini-3.1-flash-tts-preview": 8,
   "gemini-2.5-flash-preview-tts": 3,
   "gemini-flash-lite-latest": 1
@@ -12,7 +12,7 @@
  },
  "limits_learned": {
   "gemini-flash-latest": 13,
-  "gemini-3.5-flash": 9,
+  "gemini-3.5-flash": 12,
   "gemini-3.1-flash-tts-preview": 9,
   "gemini-2.5-flash-preview-tts": 5
  }
