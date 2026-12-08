@@ -604,5 +604,30 @@
   "ig_url": "",
   "stage": "তৈরি ব্যর্থ",
   "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+ },
+ {
+  "time": "2026-12-08 15:21",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "ক্যামেরা কি মিথ্যা বলছে? AI এনহ্যান্সের বৈজ্ঞানিক ফাঁদ! | AI-এর অবাক কাণ্ড পর্ব ৯",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 9,
+  "topic": "স্মার্টফোনের AI ক্যামেরা কীভাবে আপনার ছবিতে না থাকা জিনিস বানিয়ে বসিয়ে দেয়: ফটো এনহ্যান্সের বৈজ্ঞানিক ফাঁদ",
+  "seconds": 612.0,
+  "release": "video-20261208-151947",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48021567220",
+  "video_id": "O3OwEl-eb64",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1699576294945269",
+  "fb_url": "https://www.facebook.com/reel/1699576294945269/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "ক্যামেরার অদৃশ্য চাতুরি",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
