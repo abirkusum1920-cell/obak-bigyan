@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-08 15:21",
+ "updated": "2026-12-08 18:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 19,
+ "replied_comments": 20,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "8",
   "views": "1527",
-  "videos": "18"
+  "videos": "19"
  },
  "runs": [
   {
@@ -526,7 +526,7 @@
    "comments": 0,
    "now": "Google Private-এ আটকে রেখেছে (Audit বাকি)",
    "problem": true,
-   "fb_plays": 199,
+   "fb_plays": 200,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 5,
@@ -631,7 +631,7 @@
    "ig_id": "18087159353709141",
    "ig_url": "https://www.instagram.com/reel/Dglu73hK-aI/",
    "stage": "আপলোড হয়েছে",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -701,7 +701,7 @@
    "ig_id": "17897851419438336",
    "ig_url": "https://www.instagram.com/reel/Dgm9C-6BFyn/",
    "stage": "আপলোড হয়েছে",
-   "views": 15,
+   "views": 18,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -807,16 +807,16 @@
    "ig_id": "18087148280741483",
    "ig_url": "https://www.instagram.com/reel/DgphG0mhOKy/",
    "stage": "আপলোড হয়েছে",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 227,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 16,
-   "ig_reach": 7,
-   "ig_likes": 1,
+   "ig_views": 28,
+   "ig_reach": 18,
+   "ig_likes": 2,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -874,7 +874,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 3,
    "fb_likes": 0,
    "fb_comments": 0
   }
