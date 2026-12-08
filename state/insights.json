@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08 18:09",
+ "updated": "2026-12-08 18:51",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
-   "n": 9,
+   "n": 10,
    "subs_avg": 0.0,
-   "views_avg": 6.777777777777778,
-   "fb_plays_avg": 107.88888888888889,
-   "ig_views_avg": 26.11111111111111,
-   "score": 73.8
+   "views_avg": 6.1,
+   "fb_plays_avg": 97.1,
+   "ig_views_avg": 24.1,
+   "score": 66.7
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
@@ -142,6 +142,15 @@
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
    "views": 3
+  },
+  {
+   "video_id": "YpE_bXfwWyg",
+   "topic": "নিউরোপ্রোস্থেটিক্স ও কৃত্রিম অঙ্গ চালনা",
+   "title": "মস্তিষ্কের চিন্তায় কি অন্যের হাত চালনা সম্ভব? | AI-এর অবাক কাণ্ড পর্ব ১০",
+   "mode": "useful",
+   "series": "AI-এর অবাক কাণ্ড",
+   "retention": null,
+   "views": 0
   }
  ]
 }

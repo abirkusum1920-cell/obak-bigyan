@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 18:09",
+ "updated": "2026-12-08 18:50",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "8",
   "views": "1527",
-  "videos": "19"
+  "videos": "20"
  },
  "runs": [
   {
@@ -814,8 +814,8 @@
    "fb_plays": 227,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 28,
-   "ig_reach": 18,
+   "ig_views": 34,
+   "ig_reach": 24,
    "ig_likes": 2,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -877,6 +877,43 @@
    "fb_plays": 3,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-08 18:50",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "মস্তিষ্কের চিন্তায় কি অন্যের হাত চালনা সম্ভব? | AI-এর অবাক কাণ্ড পর্ব ১০",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 10,
+   "topic": "নিউরোপ্রোস্থেটিক্স ও কৃত্রিম অঙ্গ চালনা",
+   "seconds": 82.3,
+   "release": "video-20261208-184750",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48061780321",
+   "video_id": "YpE_bXfwWyg",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2249493118940365",
+   "fb_url": "https://www.facebook.com/reel/2249493118940365/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "চিন্তা দিয়েই হাত নাড়ানো?",
+   "ig_id": "18082176248742063",
+   "ig_url": "https://www.instagram.com/reel/DgsGEE2Baom/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -889,16 +926,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 12
+  "posts": 13
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 6,
+    "used": 7,
     "limit": 9,
-    "pct": 67,
+    "pct": 78,
     "hit": false,
     "learned": true
    },
@@ -925,16 +962,16 @@
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 0,
     "limit": 13,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 7,
+    "used": 11,
     "limit": 12,
-    "pct": 58,
+    "pct": 92,
     "hit": false,
     "learned": true
    },
