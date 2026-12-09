@@ -286,14 +286,15 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
             load_next().append({"series": series, "topic": nt, "tease": tz, "slot": slot,
                                 "made": dt.date.today().isoformat()})
             tz = tz if tz.startswith("পরের পর্বে") else f"পরের পর্বে {tz}"
-            tease_line = tz + "!"
+            tz = " ".join(tz.split()[:9])  # ছোট রাখা: পুরো ফলো-ডাক ৩–৪ সেকেন্ডে
+            tease_line = tz + " —"
             when = {"wed": " (পরের বুধবার)", "sat": " (পরের শনিবার)"}.get(slot, "")
             log(f"   পরের পর্বের কথা দেওয়া হল{when}: {nt}")
         else:
-            tease_line = "কাল আবার আসছি নতুন এক অবাক তথ্য নিয়ে!"
-        follow = "এমন অবাক তথ্য মিস করতে না চাইলে, এখনই ফলো করুন অবাক বিজ্ঞান!"
+            tease_line = "কাল আরও এক অবাক তথ্য —"
+        follow = "ফলো করুন অবাক বিজ্ঞান!"
         scenes[-1]["narration"] = scenes[-1]["narration"].rstrip() + " " + tease_line + " " + follow
-        script["next_tease"] = (tease_line[len("পরের পর্বে"):].strip(" :!") if tease_line.startswith("পরের পর্বে") else "")
+        script["next_tease"] = (tease_line[len("পরের পর্বে"):].strip(" :!—") if tease_line.startswith("পরের পর্বে") else "")
 
     # ৪. কণ্ঠ
     log("🎙️ ধাপ ৪: বাংলা কণ্ঠ তৈরি...")
@@ -399,7 +400,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     desc = (seo.get("description", "") + from_short + chap + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
             + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
             + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
-            + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))
+            + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])[:3]))
     opts = [t for t in script.get("title_options", []) if t]
     pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"
             + (("🔁 বিকল্প টাইটেল:\n" + "\n".join(f"- {t}" for t in opts) + "\n\n") if opts else "")
@@ -418,6 +419,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     if not dry and not special:
         mark_used(topic)
     base_title = seo.get("title") or script.get("title") or topic
+    base_title = re.sub(r"\s*#\S+", "", base_title).strip() or topic  # শিরোনামে হ্যাশট্যাগ নয়
     ep_tag = "" if special else f" | {series} পর্ব {ep_bn}"
     full_title = base_title + ep_tag if len(base_title + ep_tag) <= 100 else base_title
     if not dry and not special:

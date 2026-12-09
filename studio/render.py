@@ -247,7 +247,7 @@ def badge_png(path, kind, text, where="top"):
 
 def split_subs(text, kind):
     """কথাকে ছোট ছোট সাবটাইটেল টুকরোয় ভাগ করে।"""
-    max_words = 5 if kind == "short" else 8
+    max_words = 4 if kind == "short" else 8  # Short-এ একবারে ২–৪ শব্দ
     parts = [p.strip() for p in re.split(r"(?<=[।!?,;:])\s+", text) if p.strip()]
     chunks = []
     for p in parts:
