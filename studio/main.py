@@ -74,7 +74,8 @@ def pick_topic(kind, category, topic, use_trends=False):
         # বড় ভিডিও সপ্তাহ বদলে বদলে
         now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
         if kind == "short":
-            mode = "useful" if now.hour < 12 else "news"
+            # সকাল = চিরকালের অবাক তথ্য, সন্ধ্যা = রোজকার কাজে লাগা বিজ্ঞান; খবর শুধু রবিবার সন্ধ্যায়
+            mode = "wonder" if now.hour < 12 else ("news" if now.weekday() == 6 else "useful")
             # সপ্তাহে একবার করে বিশেষ তাক: বুধবার সকাল = বিজ্ঞানীদের কাহিনি, শনিবার বিকেল = পুরাণের কল্পনা ও বিজ্ঞান
             if now.weekday() == 2 and now.hour < 12:
                 mode, want = "scientist", "science"
@@ -82,7 +83,7 @@ def pick_topic(kind, category, topic, use_trends=False):
                 mode, want = "myth", "science"
         else:
             # রোজের বড় ভিডিও: সপ্তাহের দিন ধরে পালা (সোম খবর, মঙ্গল কাজের, বুধ বিজ্ঞানী, বৃহঃ খবর, শুক্র কাজের, শনি পুরাণ, রবি খবর)
-            mode = ["news", "useful", "scientist", "news", "useful", "myth", "news"][now.weekday()]
+            mode = ["wonder", "useful", "scientist", "wonder", "useful", "myth", "news"][now.weekday()]
             if mode in ("scientist", "myth"):
                 want = "science"
         if os.environ.get("IN_MODE", "auto") not in ("", "auto"):
@@ -92,14 +93,15 @@ def pick_topic(kind, category, topic, use_trends=False):
         # আগের Short-এ দর্শককে যে "পরের পর্ব"-এর কথা দেওয়া হয়েছিল — আগে সেটা রাখা
         # (সকালে রোজকার সিরিজের, সন্ধ্যায় খবর/AI সিরিজের, বুধবারে বিজ্ঞানীর, শনিবারে পুরাণের)
         if kind == "short":
-            slot = {"scientist": "wed", "myth": "sat", "useful": "morning", "news": "evening"}.get(mode)
+            slot = {"scientist": "wed", "myth": "sat", "wonder": "morning", "useful": "evening",
+                    "news": "evening"}.get(mode)
             q = [x for x in load_next() if x.get("slot") == slot] if slot else []
             if q:
                 item = q[0]
                 load_next().remove(item)
                 NEXT_UP["fulfilling"] = item
                 trends.LAST.clear()
-                trends.LAST.update({"mode": mode if mode in ("scientist", "myth") else "useful", "promised": True,
+                trends.LAST.update({"mode": mode if mode in ("scientist", "myth", "wonder") else "useful", "promised": True,
                                     "series": item["series"], "trend": ""})
                 ai_series = config.SERIES.get("ai", [])
                 cat = "ai" if item["series"] in ai_series else "science"
@@ -166,6 +168,24 @@ def slugify(s):
     return s[:40] or "video"
 
 
+def chapters(scenes, durs, every=90):
+    """বড় ভিডিওর বিবরণে অধ্যায় (YouTube Chapters): ০:০০ থেকে শুরু, অন্তত ৩টে, প্রতিটা ≥১০ সেকেন্ড"""
+    def ts(t):
+        t = int(t)
+        return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+    marks, t, last = [], 0.0, -999.0
+    for s, d in zip(scenes, durs):
+        if not marks or (t - last >= every):
+            name = (s.get("on_screen") or " ".join((s.get("narration") or "").split()[:6])).strip(" .!?।")
+            if name:
+                marks.append((t, name[:60]))
+                last = t
+        t += d
+    if len(marks) < 3 or marks[0][0] != 0:
+        return ""
+    return "\n\n⏱️ অধ্যায়:\n" + "\n".join(f"{ts(a)} {n}" for a, n in marks)
+
+
 def produce(kind, category, topic, voice, dry=False, script_file=""):
     f = config.FORMATS[kind]
     special = None
@@ -218,7 +238,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
                 if writer.count_words(script) > before:
                     script, more = writer.fact_check(script, notes, kind)  # নতুন যোগ করা অংশও যাচাই
                     problems = list(problems or []) + list(more or [])
-        limit = 130 if kind == "short" else 2000
+        limit = 85 if kind == "short" else 2000
         for _ in range(2):
             n = writer.count_words(script)
             if n <= limit:
@@ -292,6 +312,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     # ৫–৬. দৃশ্য + লেখা + সাবটাইটেল
     log("🎞️ ধাপ ৫: দৃশ্য জোগাড় আর এডিটিং...")
     clips, srt, t0, first_frame_src = [], [], 0.0, None
+    theme = random.randrange(1000)  # প্রতি ভিডিওতে তথ্য-কার্ডের রং/ধাঁচ আলাদা
+    for s_ in scenes:
+        s_["_theme"] = theme
     for i, (s, d, sd) in enumerate(zip(scenes, durs, speech)):
         if dry:
             src, sk = visuals.fallback_card(f["w"], f["h"], work / f"v{i:02d}.jpg", i), "image"
@@ -302,7 +325,9 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         chunks = render.time_subs(render.split_subs(s["narration"], kind), sd)
         ovs = []
         for j, (txt, a, b) in enumerate(chunks):
-            png = render.overlay_png(work / f"o{i:02d}_{j:02d}.png", kind, s.get("on_screen", ""), txt, s.get("label", ""))
+            png = render.overlay_png(work / f"o{i:02d}_{j:02d}.png", kind,
+                                      "" if (i > 0 and s.get("visual") == "fact_card" and str(src).endswith(".card.jpg"))
+                                      else s.get("on_screen", ""), txt, s.get("label", ""))
             ovs.append((png, a, (b if j < len(chunks) - 1 else d) + 0.02))
             srt.append((txt, t0 + a, t0 + b))
         if i == 0 and not special:
@@ -370,7 +395,8 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     disclosure = ("এই ভিডিওর কিছু দৃশ্য AI দিয়ে তৈরি চিত্র বা সিমুলেশন (পর্দায় চিহ্নিত)। কণ্ঠ AI-তৈরি।"
                   if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
     from_short = (f"\n\n🎬 এই ভিডিওর শুরু আমাদের এই Short থেকে: {brief['from_short']}" if brief.get("from_short") else "")
-    desc = (seo.get("description", "") + from_short + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
+    chap = chapters(scenes, durs) if kind == "long" else ""
+    desc = (seo.get("description", "") + from_short + chap + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
             + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
             + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
             + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])))

@@ -252,10 +252,81 @@ def fallback_card(w, h, path, seed=0):
     return path
 
 
+THEMES = [  # (ওপরের রং, নিচের রং, চমকের রং, লেখার রং)
+    ((10, 18, 56), (32, 8, 64), (255, 196, 0), (255, 255, 255)),
+    ((4, 40, 48), (0, 82, 86), (110, 255, 214), (255, 255, 255)),
+    ((52, 10, 20), (110, 24, 32), (255, 220, 120), (255, 255, 255)),
+    ((40, 22, 6), (92, 46, 10), (255, 214, 90), (255, 255, 255)),
+]
+
+
+def fact_card(scene, w, h, path, theme_seed=0):
+    """আমাদের নিজের বানানো "তথ্য-কার্ড": বড় সংখ্যা/চমক, বা দুই দিকের তুলনা। প্রতি ভিডিওতে রং ও ধাঁচ বদলায়।"""
+    from . import render
+    card = scene.get("card") or {}
+    rnd = random.Random(theme_seed)
+    top, bot, acc, fg = THEMES[theme_seed % len(THEMES)]
+    im = Image.new("RGB", (w, h), top)
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        k = y / h
+        d.line([(0, y), (w, y)], fill=tuple(int(top[i] * (1 - k) + bot[i] * k) for i in range(3)))
+    # হালকা নকশা: বিন্দু বা রেখা (ধাঁচ বদলায়)
+    style = rnd.choice(["dots", "rings", "lines"])
+    for _ in range(70 if style == "dots" else 9):
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        col = tuple(min(255, int(c * 0.85 + a * 0.15)) for c, a in zip(top, acc))
+        if style == "dots":
+            r = rnd.choice([2, 3, 5])
+            d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+        elif style == "rings":
+            r = rnd.randrange(w // 10, w // 4)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=col, width=3)
+        else:
+            d.line([(x, 0), (x + rnd.randrange(-w // 3, w // 3), h)], fill=col, width=2)
+    im = im.filter(ImageFilter.GaussianBlur(1)).convert("RGBA")
+    vertical = h > w
+    big_sz = int(min(w, h) * (0.17 if vertical else 0.13))
+    line_sz = int(min(w, h) * (0.068 if vertical else 0.052))
+    if card.get("left") and card.get("right"):  # তুলনা-কার্ড
+        half = w // 2 if not vertical else h // 2
+        boxes = ([(0, 0, w, half), (0, half, w, h)] if vertical else [(0, 0, half, h), (half, 0, w, h)])
+        for (x0, y0, x1, y1), val, lab, c in ((boxes[0], card["left"], card.get("left_label", ""), acc),
+                                               (boxes[1], card["right"], card.get("right_label", ""), fg)):
+            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+            y = render.draw_block_soft(im, val, render.font(big_sz), cx, cy - big_sz, (x1 - x0) * 0.86, c)
+            if lab:
+                render.draw_block_soft(im, lab, render.font(line_sz, False), cx, y + 10, (x1 - x0) * 0.86, fg)
+        dd = ImageDraw.Draw(im)
+        if vertical:
+            dd.line([(w * 0.1, h // 2), (w * 0.9, h // 2)], fill=acc, width=6)
+        else:
+            dd.line([(w // 2, h * 0.12), (w // 2, h * 0.88)], fill=acc, width=6)
+    else:  # চমক-কার্ড
+        big = card.get("big") or scene.get("on_screen") or ""
+        line = card.get("line") or ""
+        layout = rnd.choice(["center", "bar"])
+        if layout == "bar":
+            dd = ImageDraw.Draw(im)
+            dd.rounded_rectangle([w * 0.07, h * 0.36, w * 0.07 + 14, h * 0.64], radius=7, fill=acc)
+        cy = int(h * (0.36 if vertical else 0.34))
+        y = render.draw_block_soft(im, big, render.font(big_sz), w // 2, cy, w * 0.84, acc)
+        if line:
+            render.draw_block_soft(im, line, render.font(line_sz), w // 2, y + int(line_sz * 0.6), w * 0.8, fg)
+    im.convert("RGB").save(path, quality=92)
+    return path
+
+
 def get_visual(scene, idx, w, h, workdir, min_dur):
     """ফেরত দেয় (path, 'video'|'image')।"""
     q = (scene.get("search_en") or "science").strip()
     want = scene.get("visual", "stock_video")
+    if want == "fact_card" and (scene.get("card") or scene.get("on_screen")):
+        try:
+            scene["label"] = ""
+            return fact_card(scene, w, h, workdir / f"v{idx:02d}.card.jpg", scene.get("_theme", idx)), "image"
+        except Exception as e:
+            print(f"  [তথ্য-কার্ড] হলো না, স্টক ফুটেজে যাচ্ছি: {e}")
     base = workdir / f"v{idx:02d}"
     spacey = any(k in q.lower() for k in SPACE_WORDS)
     order = {
