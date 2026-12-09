@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 12:10",
+ "updated": "2026-12-09 15:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 10,
@@ -13,9 +13,9 @@
    "n": 5,
    "subs_avg": 0.0,
    "views_avg": 3.4,
-   "fb_plays_avg": 167.2,
+   "fb_plays_avg": 167.4,
    "ig_views_avg": 103.6,
-   "score": 138.8
+   "score": 138.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -28,10 +28,10 @@
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 0.0,
-   "fb_plays_avg": 101.0,
-   "ig_views_avg": 2.0,
-   "score": 51.5
+   "views_avg": 2.0,
+   "fb_plays_avg": 215.0,
+   "ig_views_avg": 3.0,
+   "score": 111.0
   }
  },
  "hooks": [
@@ -179,7 +179,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": null,
-   "views": 0
+   "views": 2
   }
  ]
 }

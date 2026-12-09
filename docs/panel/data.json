@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 12:09",
+ "updated": "2026-12-09 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -486,7 +486,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 54,
+   "fb_plays": 55,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 30,
@@ -941,15 +941,15 @@
    "ig_id": "18128636992927303",
    "ig_url": "https://www.instagram.com/reel/Dgtdh0TBXao/",
    "stage": "আপলোড হয়েছে",
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 101,
-   "fb_likes": 1,
+   "fb_plays": 215,
+   "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 2,
-   "ig_reach": 1,
+   "ig_views": 3,
+   "ig_reach": 2,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -973,18 +973,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 0,
     "limit": 7,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 0,
     "limit": 5,
-    "pct": 60,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1000,18 +1000,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 3,
+    "used": 0,
     "limit": 3,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 13,
+    "used": 0,
     "limit": 12,
-    "pct": 100,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1035,6 +1035,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-08"
+  "day": "2026-12-09"
  }
 }
