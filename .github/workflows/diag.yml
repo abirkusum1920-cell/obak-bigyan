@@ -1,0 +1,36 @@
+name: "🔎 শুধু-পড়ার তদন্ত (ভিডিও তুলনা)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_ids:
+        description: "ভিডিও ID-গুলো, কমা দিয়ে"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: তথ্য পড়া (কিছু বদলাবে না)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_IDS: ${{ inputs.video_ids }}
+        run: python -m studio.diag
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: diag.json
