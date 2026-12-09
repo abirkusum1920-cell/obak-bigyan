@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09 15:09",
+ "updated": "2026-12-09 15:36",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 10,
    "subs_avg": 0.2,
    "views_avg": 6.0,
-   "fb_plays_avg": 118.3,
+   "fb_plays_avg": 118.6,
    "ig_views_avg": 34.6,
-   "score": 92.5
+   "score": 92.6
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
@@ -26,12 +26,12 @@
    "score": 75.5
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
-   "n": 1,
+   "n": 2,
    "subs_avg": 0.0,
-   "views_avg": 2.0,
-   "fb_plays_avg": 215.0,
-   "ig_views_avg": 3.0,
-   "score": 111.0
+   "views_avg": 1.0,
+   "fb_plays_avg": 109.5,
+   "ig_views_avg": 1.5,
+   "score": 56.5
   }
  },
  "hooks": [
