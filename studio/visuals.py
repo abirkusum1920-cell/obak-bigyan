@@ -7,8 +7,35 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
 
+LAST_SOURCE = {}  # শেষ যে দৃশ্য-উৎস নেওয়া হলো (দৃশ্য অনুযায়ী তালিকার জন্য)
+
+
+def _banned_list():
+    try:
+        import json
+        return [b for b in json.loads((config.ROOT / "knowledge" / "banned_media.json").read_text(
+            encoding="utf-8")).get("banned", []) if b]
+    except Exception:
+        return []
+
+
+BANNED = _banned_list()
+
+
+def banned(url):
+    """কপিরাইট-দাবি পাওয়া ক্লিপ আর কখনো নয়"""
+    u = (url or "").lower()
+    return any(b.lower() in u for b in BANNED)
+
 UA = {"User-Agent": "obak-bigyan-studio/1.0 (https://github.com/abirkusum1920-cell/obak-bigyan)"}
-CREDITS = []  # (ধরন, নাম, লিংক) — বর্ণনায় কৃতজ্ঞতা জানাতে
+CREDITS = []
+
+
+def _credit(kind, name, url):
+    CREDITS.append((kind, name, url))
+    LAST_SOURCE.clear()
+    LAST_SOURCE.update({"name": name, "url": url})
+  # (ধরন, নাম, লিংক) — বর্ণনায় কৃতজ্ঞতা জানাতে
 _used = set()
 
 
@@ -30,7 +57,7 @@ def pexels_video(query, w, h, path, min_dur):
     if r.status_code != 200:
         print(f"  [Pexels ভিডিও] HTTP {r.status_code}")
         return None
-    vids = [v for v in r.json().get("videos", []) if v["id"] not in _used]
+    vids = [v for v in r.json().get("videos", []) if v["id"] not in _used and not banned(v.get("url"))]
     vids.sort(key=lambda v: (v.get("duration", 0) < min_dur, random.random()))
     for v in vids[:6]:
         files = [f for f in v.get("video_files", []) if f.get("width") and f.get("height")
@@ -42,7 +69,7 @@ def pexels_video(query, w, h, path, min_dur):
         try:
             _download(files[0]["link"], path)
             _used.add(v["id"])
-            CREDITS.append(("ভিডিও", v.get("user", {}).get("name", "") + " (Pexels)", v.get("url", "https://pexels.com")))
+            _credit(*("ভিডিও", v.get("user", {}).get("name", "") + " (Pexels)", v.get("url", "https://pexels.com")))
             return path
         except Exception as e:
             print(f"  [Pexels ভিডিও] ডাউনলোড ব্যর্থ: {e}")
@@ -57,13 +84,13 @@ def pexels_photo(query, w, h, path):
                      params={"query": query, "orientation": orient, "per_page": 15}, timeout=30)
     if r.status_code != 200:
         return None
-    photos = [p for p in r.json().get("photos", []) if p["id"] not in _used]
+    photos = [p for p in r.json().get("photos", []) if p["id"] not in _used and not banned(p.get("url"))]
     random.shuffle(photos)
     for p in photos[:4]:
         try:
             _download(p["src"]["large2x"], path)
             _used.add(p["id"])
-            CREDITS.append(("ছবি", p.get("photographer", "") + " (Pexels)", p.get("url", "https://pexels.com")))
+            _credit(*("ছবি", p.get("photographer", "") + " (Pexels)", p.get("url", "https://pexels.com")))
             return path
         except Exception as e:
             print(f"  [Pexels ছবি] ডাউনলোড ব্যর্থ: {e}")
@@ -99,7 +126,8 @@ def pixabay_video(query, w, h, path, min_dur):
     if r.status_code != 200:
         print(f"  [Pixabay ভিডিও] HTTP {r.status_code}")
         return None
-    hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used and relevant(v.get("tags"), query)]
+    hits = [v for v in r.json().get("hits", []) if ("pb", v["id"]) not in _used and relevant(v.get("tags"), query)
+            and not banned(v.get("pageURL"))]
     vertical = h > w
     # খাড়া ভিডিওর জন্য খাড়া ক্লিপ আগে, তারপর যথেষ্ট লম্বা ক্লিপ
     hits.sort(key=lambda v: (-relevance(v.get("tags"), query),  # বেশি শব্দ মেলা ক্লিপ আগে
@@ -115,7 +143,7 @@ def pixabay_video(query, w, h, path, min_dur):
         try:
             _download(f["url"], path)
             _used.add(("pb", v["id"]))
-            CREDITS.append(("ভিডিও", f"{v.get('user', '')} (Pixabay)", v.get("pageURL", "https://pixabay.com")))
+            _credit(*("ভিডিও", f"{v.get('user', '')} (Pixabay)", v.get("pageURL", "https://pixabay.com")))
             return path
         except Exception as e:
             print(f"  [Pixabay ভিডিও] ডাউনলোড ব্যর্থ: {e}")
@@ -130,12 +158,12 @@ def pixabay_photo(query, w, h, path):
         "orientation": "vertical" if h > w else "horizontal"})
     if r.status_code != 200:
         return None
-    for p in [x for x in r.json().get("hits", []) if ("pbp", x["id"]) not in _used
+    for p in [x for x in r.json().get("hits", []) if ("pbp", x["id"]) not in _used and not banned(x.get("pageURL"))
               and relevant(x.get("tags"), query)][:4]:
         try:
             _download(p["largeImageURL"], path)
             _used.add(("pbp", p["id"]))
-            CREDITS.append(("ছবি", f"{p.get('user', '')} (Pixabay)", p.get("pageURL", "https://pixabay.com")))
+            _credit(*("ছবি", f"{p.get('user', '')} (Pixabay)", p.get("pageURL", "https://pixabay.com")))
             return path
         except Exception as e:
             print(f"  [Pixabay ছবি] ডাউনলোড ব্যর্থ: {e}")
@@ -179,7 +207,7 @@ def commons_image(query, w, h, path):
             Image.open(path).verify()
             _used.add(pg["title"])
             artist = _strip_html((meta.get("Artist") or {}).get("value", ""))[:60] or "Wikimedia Commons"
-            CREDITS.append(("ছবি", f"{artist} ({lic or 'Wikimedia'})", ii.get("descriptionurl", "")))
+            _credit(*("ছবি", f"{artist} ({lic or 'Wikimedia'})", ii.get("descriptionurl", "")))
             return path
         except Exception as e:
             print(f"  [Commons] ডাউনলোড ব্যর্থ: {e}")
@@ -206,7 +234,7 @@ def nasa_image(query, w, h, path):
             _download(best.replace("http://", "https://"), path)
             Image.open(path).verify()
             _used.add(nid)
-            CREDITS.append(("ছবি", "NASA", f"https://images.nasa.gov/details/{nid}"))
+            _credit(*("ছবি", "NASA", f"https://images.nasa.gov/details/{nid}"))
             return path
         except Exception as e:
             print(f"  [NASA] ব্যর্থ: {e}")

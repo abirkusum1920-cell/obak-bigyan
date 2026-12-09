@@ -1,0 +1,40 @@
+name: "🔎 কপিরাইট-দাবি পাওয়া দৃশ্যের উৎস খোঁজা (শুধু পড়া)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release (যেমন video-20261209-153324)"
+        required: true
+      times:
+        description: "দৃশ্যের সময় সেকেন্ডে, কমা দিয়ে"
+        required: true
+      queries:
+        description: "খোঁজার শব্দ, | দিয়ে আলাদা"
+        required: true
+      ids:
+        description: "সন্দেহের Pixabay ID (ঐচ্ছিক), কমা দিয়ে"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.release_tag }}" -R "${{ github.repository }}" -p "${{ inputs.release_tag }}.mp4" -O v.mp4
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python tools/find_clip.py v.mp4 "${{ inputs.times }}" "${{ inputs.queries }}" "${{ inputs.ids }}"

@@ -320,7 +320,10 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         if dry:
             src, sk = visuals.fallback_card(f["w"], f["h"], work / f"v{i:02d}.jpg", i), "image"
         else:
+            visuals.LAST_SOURCE.clear()
             src, sk = visuals.get_visual(s, i, f["w"], f["h"], work, d)
+            s["_source"] = dict(visuals.LAST_SOURCE) or ({"name": "নিজস্ব তথ্য-কার্ড"} if str(src).endswith(".card.jpg")
+                                                         else {"name": "নিজস্ব/AI"})
         if first_frame_src is None and sk == "image":
             first_frame_src = src
         chunks = render.time_subs(render.split_subs(s["narration"], kind), sd)
@@ -390,17 +393,26 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
     credits = sorted(set(visuals.CREDITS))
     script_md = [f"# {script.get('title', topic)}\n", f"বিষয়: {topic}\n"]
     for i, s in enumerate(scenes, 1):
-        script_md.append(f"\n## দৃশ্য {i}  ({durs[i - 1]:.1f} সে.)\n**পর্দায়:** {s.get('on_screen', '')}\n\n{s['narration']}\n")
+        so = s.get("_source") or {}
+        st = sum(durs[:i - 1])
+        script_md.append(f"\n## দৃশ্য {i}  ({durs[i - 1]:.1f} সে.) · শুরু {int(st // 60)}:{int(st % 60):02d}\n"
+                         f"**পর্দায়:** {s.get('on_screen', '')}\n"
+                         f"**দৃশ্যের উৎস:** {so.get('name', '')} {so.get('url', '')}\n\n{s['narration']}\n")
     (outdir / "script_bn.md").write_text("".join(script_md), encoding="utf-8")
     src_lines = [f"- {t or u}: {u}" for t, u in sources] or ["- (এই ভিডিওর উৎস স্বয়ংক্রিয়ভাবে পাওয়া যায়নি — প্রকাশের আগে যাচাই করুন)"]
     disclosure = ("এই ভিডিওর কিছু দৃশ্য AI দিয়ে তৈরি চিত্র বা সিমুলেশন (পর্দায় চিহ্নিত)। কণ্ঠ AI-তৈরি।"
                   if ai_used else "এই ভিডিওর কণ্ঠ AI-তৈরি। দৃশ্য স্টক ফুটেজ থেকে নেওয়া।")
     from_short = (f"\n\n🎬 এই ভিডিওর শুরু আমাদের এই Short থেকে: {brief['from_short']}" if brief.get("from_short") else "")
     chap = chapters(scenes, durs) if kind == "long" else ""
-    desc = (seo.get("description", "") + from_short + chap + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
-            + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:12]) or "- স্টক/AI")
-            + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
-            + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])[:3]))
+    ncred = 45
+    while True:  # YouTube-এর ৫০০০ অক্ষরের সীমায় রাখতে দরকারে কৃতজ্ঞতা-তালিকা ছোট
+        desc = (seo.get("description", "") + from_short + chap + "\n\n📚 তথ্যসূত্র:\n" + "\n".join(src_lines)
+                + "\n\n🎥 দৃশ্য ও ছবির কৃতজ্ঞতা:\n" + ("\n".join(f"- {n}: {u}" for _, n, u in credits[:ncred]) or "- স্টক/AI")
+                + (("\n\n" + __import__("studio.music_library", fromlist=["x"]).credit_line(music_names)) if music_names else "")
+                + f"\n\nℹ️ {disclosure}\n\n" + " ".join(seo.get("hashtags", [])[:3]))
+        if len(desc) <= 4800 or ncred <= 8:
+            break
+        ncred -= 5
     opts = [t for t in script.get("title_options", []) if t]
     pack = (f"🎬 টাইটেল:\n{seo.get('title', script.get('title', topic))}\n\n"
             + (("🔁 বিকল্প টাইটেল:\n" + "\n".join(f"- {t}" for t in opts) + "\n\n") if opts else "")
