@@ -1,57 +1,57 @@
 {
- "updated": "2026-12-10 00:10",
+ "updated": "2026-12-10 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 11,
    "subs_avg": 0.18181818181818182,
-   "views_avg": 6.363636363636363,
-   "fb_plays_avg": 130.36363636363637,
+   "views_avg": 7.454545454545454,
+   "fb_plays_avg": 130.8181818181818,
    "ig_views_avg": 31.636363636363637,
-   "score": 96.5
+   "score": 97.8
   },
   "রোজকার বিজ্ঞান": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 3.4,
-   "fb_plays_avg": 167.8,
+   "views_avg": 6.2,
+   "fb_plays_avg": 168.0,
    "ig_views_avg": 103.6,
-   "score": 139.1
+   "score": 142.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.25,
-   "views_avg": 1.75,
+   "views_avg": 2.0,
    "fb_plays_avg": 120.25,
    "ig_views_avg": 2.25,
-   "score": 75.5
+   "score": 75.8
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
    "subs_avg": 0.0,
    "views_avg": 3.0,
    "fb_plays_avg": 129.5,
-   "ig_views_avg": 1.5,
-   "score": 68.5
+   "ig_views_avg": 2.0,
+   "score": 68.8
   }
  },
  "hooks": [
   {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 9.48,
-   "views": 15
+   "retention": 29.74,
+   "views": 21
   }
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 40.1,
-   "views_avg": 367
+   "retention_avg": 37.2,
+   "views_avg": 368
   },
   "useful": {
    "n": 1,
-   "retention_avg": 9.5,
-   "views_avg": 15
+   "retention_avg": 29.7,
+   "views_avg": 21
   }
  },
  "shorts_week": [
@@ -61,8 +61,8 @@
    "title": "শীতকালে ঘরের মেঝে এত ঠান্ডা লাগে কেন? আসল রহস্য! | রোজকার বিজ্ঞান পর্ব ১",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 58.050000000000004,
-   "views": 4
+   "retention": 30.12,
+   "views": 6
   },
   {
    "video_id": "qdeUVKFJz00",
@@ -89,7 +89,7 @@
    "mode": "news",
    "series": "রোজকার বিজ্ঞান",
    "retention": 0,
-   "views": 0
+   "views": 2
   },
   {
    "video_id": "2bz1DCkP0Y4",
@@ -106,8 +106,8 @@
    "title": "কুম্ভকর্ণের ঘুম কি সত্যি সম্ভব? মহাকাশে মানুষের হাইবারনেশন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৩",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 104.29000000000002,
-   "views": 2
+   "retention": 56.31,
+   "views": 3
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -116,7 +116,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 46.76,
-   "views": 6
+   "views": 10
   },
   {
    "video_id": "OUArxoOeWgc",
@@ -124,8 +124,8 @@
    "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 9.48,
-   "views": 15
+   "retention": 29.74,
+   "views": 21
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -133,8 +133,8 @@
    "title": "দুধের দাঁত নিজে থেকেই কেন নড়ে পড়ে যায়? | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৫",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 63.519999999999996,
-   "views": 1
+   "retention": 36.76,
+   "views": 7
   },
   {
    "video_id": "Shu46QIRukA",
@@ -142,8 +142,8 @@
    "title": "মস্তিষ্কে সরাসরি তথ্য আদান-প্রদান ও বিটিবিআই প্রযুক্তি | AI-এর অবাক কাণ্ড পর্ব ৮",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 4
+   "retention": 34.62,
+   "views": 2
   },
   {
    "video_id": "YpE_bXfwWyg",
@@ -152,7 +152,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 4
+   "views": 3
   },
   {
    "video_id": "SlP7vHZVOXg",
@@ -170,7 +170,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 9
+   "views": 13
   }
  ]
 }
