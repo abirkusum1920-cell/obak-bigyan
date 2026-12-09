@@ -1,5 +1,6 @@
 """গবেষণা → স্ক্রিপ্ট → তথ্য যাচাই।"""
 import json
+import re
 
 from . import config
 from .gemini import generate, parse_json
@@ -125,6 +126,28 @@ SCRIPT_SCHEMA = """{
 }"""
 
 
+def lessons(kind):
+    """মালিকের শেখানো পাঠ (knowledge/lessons.md) — Short হলে সব নিয়ম, বড় ভিডিওতে [Short] লেখা নিয়ম বাদ"""
+    try:
+        txt = (config.ROOT / "knowledge" / "lessons.md").read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    out, skip = [], False
+    for line in txt.splitlines():
+        if line.startswith("#"):
+            skip = False
+            continue
+        if kind != "short" and re.match(r"\s*\d+\.\s*\[Short\]", line):
+            skip = True
+            continue
+        if skip and line.startswith("   "):
+            continue
+        skip = False
+        out.append(line)
+    body = "\n".join(out).strip()
+    return f"\n--- মালিকের শেখানো পাঠ (অবশ্যই মেনে চলবে; অন্য নিয়মের সঙ্গে না মিললে এটাই আগে) ---\n{body}\n--- পাঠ শেষ ---\n" if body else ""
+
+
 def series_hint(category):
     """কোন সিরিজে সবচেয়ে বেশি নতুন ফলোয়ার এসেছে (state/insights.json থেকে) — সেই ক্রমে সাজানো তালিকা।"""
     names = list(config.SERIES.get(category, config.SERIES["science"]))
@@ -189,7 +212,8 @@ def story_rules(brief, kind):
     mode = (brief or {}).get("mode", "") or "useful"
     a = ACTS.get(mode, ACTS["useful"])
     if kind == "short":
-        t = ("১৫–২০ সেকেন্ড (২–৩টা দৃশ্য)", "২৫–৩৫ সেকেন্ড (২–৩টা দৃশ্য)", "১০–১৫ সেকেন্ড (১টা দৃশ্য)",
+        t = ("প্রথম বাক্যেই (১–২ সেকেন্ড) সবচেয়ে অবাক তথ্য/প্রশ্ন, তারপর গল্প — মোট ১০–১৫ সেকেন্ড (২টা দৃশ্য)",
+             "২৫–৩৫ সেকেন্ড (২–৩টা দৃশ্য)", "১০–১৫ সেকেন্ড (১টা দৃশ্য)",
              "৫–১০ সেকেন্ড (শেষ দৃশ্য)")
     else:
         t = ("প্রায় ২–৩ মিনিট (৭–১০টা দৃশ্য)", "প্রায় ৫–৭ মিনিট (১৫–২০টা দৃশ্য) — সবচেয়ে বড় অংশ",
@@ -207,7 +231,7 @@ def story_rules(brief, kind):
     return f"""
 গল্প বলার নিয়ম (সবচেয়ে জরুরি — তথ্যের তালিকা নয়, একটা জমজমাট গল্প চাই):
 এই ভিডিওটা ৪টে ধাপে একটা গল্পের মতো এগোবে:
- ১) গল্প দিয়ে শুরু [{t[0]}]: {a[0]}। প্রথম বাক্যেই টান — দর্শক যেন গল্পে ঢুকে যান।
+ ১) {'চমক, তারপর গল্প' if kind == 'short' else 'গল্প দিয়ে শুরু'} [{t[0]}]: {a[0]}। প্রথম বাক্যেই টান — {'ভূমিকা বা পটভূমি দিয়ে নয়, সবচেয়ে অবাক কথাটা আগে;' if kind == 'short' else ''} দর্শক যেন গল্পে ঢুকে যান।
  ২) আসল বিজ্ঞান [{t[1]}]: {a[1]}।
  ৩) তুলনা/মিল [{t[2]}]: {a[2]}।
  ৪) শেষ বার্তা ও চমক [{t[3]}]: {a[3]}।
@@ -249,6 +273,7 @@ def write_script(topic, category, kind, notes, brief=None):
 {notes}
 --- শেষ ---
 {short_rules(brief) if kind == "short" else long_rules(brief)}
+{lessons(kind)}
 লেখার নিয়ম:
 - পশ্চিমবঙ্গের চলিত কথ্য বাংলা, গল্প বলার ঢঙে, মজা করে, স্কুল-বইয়ের মতো একঘেয়ে নয়।
 - কঠিন ইংরেজি শব্দ লাগলে সহজ করে বুঝিয়ে দেবে। সংখ্যা বাংলা অঙ্কে লিখবে।
@@ -277,7 +302,7 @@ def write_script(topic, category, kind, notes, brief=None):
     return parse_json(text)
 
 
-def fact_check(script, notes):
+def fact_check(script, notes, kind="short"):
     prompt = f"""তুমি একজন কড়া বিজ্ঞান-সম্পাদক। নিচের স্ক্রিপ্টের প্রতিটা দাবি গবেষণা-নোটের সঙ্গে মিলিয়ে দেখো।
 --- গবেষণা-নোট ---
 {notes}
@@ -285,6 +310,13 @@ def fact_check(script, notes):
 {json.dumps(script, ensure_ascii=False)}
 ---
 নিয়ম: নোটে নেই, ভুল, অতিরঞ্জিত বা অনুমানকে সত্য বলে দেখানো যেকোনো লাইন ঠিক করো (অথবা নরম করো, যেমন "বিজ্ঞানীদের ধারণা...")।
+এছাড়া মিলিয়ে দেখো ও দরকারে ঠিক করো:
+- title, title_options, seo.title, seo.description-এর প্রথম দুই লাইন আর thumbnail_text-এ এমন কোনো দাবি বা শব্দ যেন না থাকে
+  যা narration-এ বলা হয়নি; শিরোনামের মূল বিষয় যেন প্রথম দু'টো দৃশ্যের narration-এ থাকে।
+- স্বাস্থ্য বা টাকা নিয়ে "সেরে যাবে", "নিশ্চিত", ওষুধ/চিকিৎসার সুপারিশ ধরনের কথা থাকলে সরিয়ে প্রমাণিত, নিরাপদ কথায় বদলাও;
+  অসুখের বিষয় হলে একবার "সমস্যা হলে ডাক্তারের পরামর্শ নিন" থাকবে।
+- on_screen-এ গালি, ঘৃণা বা ভয়-দেখানো শব্দ থাকলে বদলাও।
+{lessons(kind)}
 স্ক্রিপ্টের গঠন, দৃশ্যের সংখ্যা আর মজার ঢং একই রাখবে।
 শুধু এই JSON দেবে:
 {{"problems": ["কী কী সমস্যা পেলে, বাংলায়"], "script": <সংশোধিত পুরো স্ক্রিপ্ট, একই গঠনে>}}"""

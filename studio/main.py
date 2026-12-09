@@ -206,7 +206,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
         log("✍️ ধাপ ২: স্ক্রিপ্ট লেখা হচ্ছে...")
         script = writer.write_script(topic, category, kind, notes, brief=brief)
         log("🧪 ধাপ ৩: তথ্য যাচাই...")
-        script, problems = writer.fact_check(script, notes)
+        script, problems = writer.fact_check(script, notes, kind)
         log(f"   সংশোধন: {len(problems)}টা")
         if kind == "long":
             for _ in range(2):
@@ -216,7 +216,7 @@ def produce(kind, category, topic, voice, dry=False, script_file=""):
                 before = writer.count_words(script)
                 script = writer.expand(script, notes, 1400)
                 if writer.count_words(script) > before:
-                    script, more = writer.fact_check(script, notes)  # নতুন যোগ করা অংশও যাচাই
+                    script, more = writer.fact_check(script, notes, kind)  # নতুন যোগ করা অংশও যাচাই
                     problems = list(problems or []) + list(more or [])
         limit = 130 if kind == "short" else 2000
         for _ in range(2):
