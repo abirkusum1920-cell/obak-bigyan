@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 18:09",
+ "updated": "2026-12-09 18:48",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "8",
   "views": "1548",
-  "videos": "22"
+  "videos": "23"
  },
  "runs": [
   {
@@ -983,9 +983,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 15,
+   "fb_plays": 19,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-09 18:48",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "চোখ ছাড়াই দেখার প্রযুক্তি? ব্রেইন ইমপ্ল্যান্টের অবিশ্বাস্য বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১১",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 11,
+   "topic": "কৃত্রিম বুদ্ধিমত্তা ও নিউরাল লিংক প্রযুক্তি",
+   "seconds": 58.5,
+   "release": "video-20261209-184527",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48303744562",
+   "video_id": "m3-15rox-l0",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "987168510860724",
+   "fb_url": "https://www.facebook.com/reel/987168510860724/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
+   "ig_id": "18124803202738807",
+   "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -998,14 +1035,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 14
+  "posts": 15
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 10,
+    "used": 11,
     "limit": 10,
     "pct": 100,
     "hit": true,
@@ -1033,17 +1070,17 @@
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 6,
-    "limit": 3,
+    "limit": 6,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 1,
+    "used": 5,
     "limit": 12,
-    "pct": 8,
+    "pct": 42,
     "hit": false,
     "learned": true
    },
