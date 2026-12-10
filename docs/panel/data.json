@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 18:09",
+ "updated": "2026-12-10 18:48",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -8,9 +8,9 @@
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
-  "subscribers": "8",
+  "subscribers": "10",
   "views": "1588",
-  "videos": "25"
+  "videos": "26"
  },
  "runs": [
   {
@@ -1013,7 +1013,7 @@
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
    "views": 16,
-   "likes": 1,
+   "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 273,
@@ -1050,7 +1050,7 @@
    "ig_url": "https://www.instagram.com/reel/DgwCfXFg6jm/",
    "stage": "আপলোড হয়েছে",
    "views": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 231,
@@ -1088,12 +1088,49 @@
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
    "views": 0,
+   "likes": 1,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 15,
+   "fb_likes": 0,
+   "fb_comments": 0
+  },
+  {
+   "time": "2026-12-10 18:48",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "পারকিনসন চিকিৎসায় মস্তিষ্কের ইমপ্ল্যান্ট প্রযুক্তি | AI-এর অবাক কাণ্ড পর্ব ১৩",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 13,
+   "topic": "মস্তিষ্কের ইমপ্ল্যান্ট চিকিৎসা প্রযুক্তি",
+   "seconds": 57.2,
+   "release": "video-20261210-184435",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48547744353",
+   "video_id": "B_McxMNjuX0",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1168144219254037",
+   "fb_url": "https://www.facebook.com/reel/1168144219254037/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "মস্তিষ্কে নিয়ন্ত্রণ সুইচ?",
+   "ig_id": "18157749787478109",
+   "ig_url": "https://www.instagram.com/reel/DgxPZMfiN7i/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 11,
+   "fb_plays": 0,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -1106,16 +1143,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 16
+  "posts": 17
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 8,
     "limit": 11,
-    "pct": 64,
+    "pct": 73,
     "hit": false,
     "learned": true
    },
@@ -1142,16 +1179,16 @@
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 0,
     "limit": 8,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 4,
+    "used": 8,
     "limit": 12,
-    "pct": 33,
+    "pct": 67,
     "hit": false,
     "learned": true
    },
