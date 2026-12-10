@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-10 06:09",
+ "updated": "2026-12-10 07:37",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 11,
    "subs_avg": 0.18181818181818182,
-   "views_avg": 7.454545454545454,
-   "fb_plays_avg": 131.0909090909091,
+   "views_avg": 7.2727272727272725,
+   "fb_plays_avg": 131.45454545454547,
    "ig_views_avg": 31.636363636363637,
    "score": 97.9
   },
   "রোজকার বিজ্ঞান": {
-   "n": 5,
+   "n": 6,
    "subs_avg": 0.0,
-   "views_avg": 6.2,
-   "fb_plays_avg": 168.0,
-   "ig_views_avg": 103.6,
-   "score": 142.0
+   "views_avg": 4.833333333333333,
+   "fb_plays_avg": 140.0,
+   "ig_views_avg": 86.33333333333333,
+   "score": 118.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.25,
-   "views_avg": 2.0,
+   "views_avg": 1.25,
    "fb_plays_avg": 120.25,
    "ig_views_avg": 2.25,
-   "score": 75.8
+   "score": 75.0
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -98,7 +98,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 13.76,
-   "views": 2
+   "views": 0
   },
   {
    "video_id": "99kwdZ5C5QQ",
@@ -107,7 +107,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": 56.31,
-   "views": 3
+   "views": 1
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -116,7 +116,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 46.76,
-   "views": 10
+   "views": 8
   },
   {
    "video_id": "OUArxoOeWgc",
@@ -171,6 +171,15 @@
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
    "views": 13
+  },
+  {
+   "video_id": "NW7_aMn6xjk",
+   "topic": "মানুষের নখ ও চুল কাটলে কোনো ব্যথা লাগে না কেন",
+   "title": "নখ ও চুল কাটলে কেন কোনো ব্যথা লাগে না? জানুন বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৬",
+   "mode": "wonder",
+   "series": "রোজকার বিজ্ঞান",
+   "retention": null,
+   "views": 0
   }
  ]
 }

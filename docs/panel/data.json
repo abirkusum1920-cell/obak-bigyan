@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 06:09",
+ "updated": "2026-12-10 07:36",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "8",
   "views": "1551",
-  "videos": "23"
+  "videos": "24"
  },
  "runs": [
   {
@@ -1016,11 +1016,48 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 249,
+   "fb_plays": 253,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 2,
    "ig_reach": 1,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-10 07:36",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "নখ ও চুল কাটলে কেন কোনো ব্যথা লাগে না? জানুন বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৬",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 6,
+   "topic": "মানুষের নখ ও চুল কাটলে কোনো ব্যথা লাগে না কেন",
+   "seconds": 51.9,
+   "release": "video-20261210-073236",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48450100417",
+   "video_id": "NW7_aMn6xjk",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2576211686234504",
+   "fb_url": "https://www.facebook.com/reel/2576211686234504/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "ব্যথা লাগে না কেন?",
+   "ig_id": "18581567956078956",
+   "ig_url": "https://www.instagram.com/reel/DgwCfXFg6jm/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
    "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -1037,7 +1074,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 15
+  "posts": 16
  },
  "quota": {
   "items": [
@@ -1045,7 +1082,7 @@
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 11,
-    "limit": 10,
+    "limit": 11,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -1053,7 +1090,7 @@
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 5,
+    "used": 6,
     "limit": 5,
     "pct": 100,
     "hit": false,
@@ -1071,8 +1108,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 6,
-    "limit": 6,
+    "used": 9,
+    "limit": 8,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -1080,9 +1117,9 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 5,
+    "used": 6,
     "limit": 12,
-    "pct": 42,
+    "pct": 50,
     "hit": false,
     "learned": true
    },
