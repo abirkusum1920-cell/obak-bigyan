@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 12:09",
+ "updated": "2026-12-10 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "8",
-  "views": "1551",
+  "views": "1588",
   "videos": "24"
  },
  "runs": [
@@ -242,7 +242,7 @@
    "ig_id": "18510909640101645",
    "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
    "stage": "আপলোড হয়েছে",
-   "views": 6,
+   "views": 7,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1012,11 +1012,11 @@
    "ig_id": "18124803202738807",
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
-   "views": 15,
+   "views": 16,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 271,
+   "fb_plays": 272,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 2,
@@ -1053,7 +1053,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 223,
+   "fb_plays": 224,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 150,
@@ -1081,18 +1081,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 11,
+    "used": 0,
     "limit": 11,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 6,
+    "used": 0,
     "limit": 5,
-    "pct": 100,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1108,18 +1108,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 0,
     "limit": 8,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 6,
+    "used": 0,
     "limit": 12,
-    "pct": 50,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1143,6 +1143,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-09"
+  "day": "2026-12-10"
  }
 }
