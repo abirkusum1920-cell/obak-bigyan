@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11 00:09",
+ "updated": "2026-12-11 00:12",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 27,
+ "replied_comments": 28,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "10",
-  "views": "1588",
+  "views": "1592",
   "videos": "26"
  },
  "runs": [
@@ -1012,7 +1012,7 @@
    "ig_id": "18124803202738807",
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
-   "views": 20,
+   "views": 16,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1089,7 +1089,7 @@
    "stage": "আপলোড হয়েছে",
    "views": 1,
    "likes": 1,
-   "comments": 2,
+   "comments": 3,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 17,
    "fb_likes": 0,
@@ -1177,7 +1177,7 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 1,
     "limit": 8,
     "pct": 100,
     "hit": true,
