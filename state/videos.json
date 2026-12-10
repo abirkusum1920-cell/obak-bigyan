@@ -750,5 +750,30 @@
   "ig_id": "18581567956078956",
   "ig_url": "https://www.instagram.com/reel/DgwCfXFg6jm/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-10 15:16",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "সমুদ্রের অমর জেলিফিশ: কীভাবে বুড়ো বয়স থেকে আবার শিশু হয়? | AI-এর অবাক কাণ্ড পর্ব ১২",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 12,
+  "topic": "যে প্রাণী নিজের শরীরকে জলে গলিয়ে তরল করে ফেলে: গভীর সমুদ্রের জেলিফিশের অমরত্ব",
+  "seconds": 650.5,
+  "release": "video-20261210-151424",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48506575500",
+  "video_id": "L2KsuqWy5CI",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1667699518163195",
+  "fb_url": "https://www.facebook.com/reel/1667699518163195/",
+  "voice": "Gemini Charon",
+  "mode": "wonder",
+  "hook": "মৃত্যু কি সত্যিই আটকানো সম্ভব?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
