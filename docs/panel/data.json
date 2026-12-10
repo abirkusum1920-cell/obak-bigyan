@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 09:09",
+ "updated": "2026-12-10 12:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -535,7 +535,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 13.8
+   "retention": 0
   },
   {
    "time": "2026-12-05 15:16",
@@ -568,7 +568,7 @@
    "fb_plays": 41,
    "fb_likes": 2,
    "fb_comments": 0,
-   "retention": 1.4
+   "retention": 0.7
   },
   {
    "time": "2026-12-05 18:58",
@@ -606,7 +606,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 56.3
+   "retention": 8.3
   },
   {
    "time": "2026-12-06 07:32",
@@ -644,7 +644,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 46.8
+   "retention": 17.2
   },
   {
    "time": "2026-12-06 15:20",
@@ -744,7 +744,7 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 352,
+   "fb_plays": 353,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 125,
@@ -1012,11 +1012,11 @@
    "ig_id": "18124803202738807",
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
-   "views": 13,
+   "views": 15,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 260,
+   "fb_plays": 271,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 2,
@@ -1053,11 +1053,11 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 51,
+   "fb_plays": 223,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 144,
-   "ig_reach": 114,
+   "ig_views": 150,
+   "ig_reach": 132,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
