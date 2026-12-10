@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 00:12",
+ "updated": "2026-12-11 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -217,7 +217,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 46.0
+   "retention": 42.0
   },
   {
    "time": "2026-12-03 06:19",
@@ -715,7 +715,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 29.7
+   "retention": 31.2
   },
   {
    "time": "2026-12-07 07:32",
@@ -753,7 +753,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 36.8
+   "retention": 57.2
   },
   {
    "time": "2026-12-07 15:24",
@@ -824,7 +824,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 34.6
+   "retention": 20.1
   },
   {
    "time": "2026-12-08 07:32",
@@ -881,7 +881,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 6,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 2.8
   },
   {
    "time": "2026-12-08 18:50",
@@ -918,7 +919,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 67.5
   },
   {
    "time": "2026-12-09 07:34",
@@ -955,7 +957,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 25.3
   },
   {
    "time": "2026-12-09 15:35",
@@ -1012,11 +1015,11 @@
    "ig_id": "18124803202738807",
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
-   "views": 16,
+   "views": 21,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 273,
+   "fb_plays": 274,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 2,
@@ -1122,11 +1125,11 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 8,
+   "fb_plays": 15,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 9,
-   "ig_reach": 7,
+   "ig_reach": 9,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,

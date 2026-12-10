@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-11 00:13",
+ "updated": "2026-12-11 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 13,
    "subs_avg": 0.15384615384615385,
-   "views_avg": 6.461538461538462,
-   "fb_plays_avg": 115.07692307692308,
+   "views_avg": 7.615384615384615,
+   "fb_plays_avg": 115.6923076923077,
    "ig_views_avg": 27.46153846153846,
-   "score": 85.4
+   "score": 86.9
   },
   "রোজকার বিজ্ঞান": {
    "n": 6,
    "subs_avg": 0.0,
-   "views_avg": 5.0,
+   "views_avg": 5.833333333333333,
    "fb_plays_avg": 179.0,
    "ig_views_avg": 111.33333333333333,
-   "score": 150.2
+   "score": 151.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -28,30 +28,30 @@
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
    "subs_avg": 0.0,
-   "views_avg": 3.5,
+   "views_avg": 1.5,
    "fb_plays_avg": 130.5,
    "ig_views_avg": 2.0,
-   "score": 69.8
+   "score": 67.8
   }
  },
  "hooks": [
   {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 29.74,
-   "views": 21
+   "retention": 31.19,
+   "views": 26
   }
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 37.2,
-   "views_avg": 368
+   "retention_avg": 36.2,
+   "views_avg": 369
   },
   "useful": {
    "n": 1,
-   "retention_avg": 29.7,
-   "views_avg": 21
+   "retention_avg": 31.2,
+   "views_avg": 26
   }
  },
  "shorts_week": [
@@ -98,7 +98,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 17.19,
-   "views": 8
+   "views": 9
   },
   {
    "video_id": "OUArxoOeWgc",
@@ -106,8 +106,8 @@
    "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 29.74,
-   "views": 21
+   "retention": 31.19,
+   "views": 26
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -115,8 +115,8 @@
    "title": "দুধের দাঁত নিজে থেকেই কেন নড়ে পড়ে যায়? | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৫",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 36.76,
-   "views": 7
+   "retention": 57.2,
+   "views": 11
   },
   {
    "video_id": "Shu46QIRukA",
@@ -124,8 +124,8 @@
    "title": "মস্তিষ্কে সরাসরি তথ্য আদান-প্রদান ও বিটিবিআই প্রযুক্তি | AI-এর অবাক কাণ্ড পর্ব ৮",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 34.62,
-   "views": 2
+   "retention": 20.1,
+   "views": 5
   },
   {
    "video_id": "YpE_bXfwWyg",
@@ -133,8 +133,8 @@
    "title": "মস্তিষ্কের চিন্তায় কি অন্যের হাত চালনা সম্ভব? | AI-এর অবাক কাণ্ড পর্ব ১০",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 3
+   "retention": 67.47,
+   "views": 1
   },
   {
    "video_id": "SlP7vHZVOXg",
@@ -142,8 +142,8 @@
    "title": "অক্সিজেনের আসল আবিষ্কারক কে ছিলেন? Carl Scheele-এর বিষাক্ত রহস্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ১",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": null,
-   "views": 6
+   "retention": 25.319999999999997,
+   "views": 2
   },
   {
    "video_id": "m3-15rox-l0",
@@ -152,7 +152,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 16
+   "views": 21
   },
   {
    "video_id": "NW7_aMn6xjk",
