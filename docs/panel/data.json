@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 06:09",
+ "updated": "2026-12-11 07:33",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "10",
   "views": "1592",
-  "videos": "26"
+  "videos": "27"
  },
  "runs": [
   {
@@ -242,7 +242,7 @@
    "ig_id": "18510909640101645",
    "ig_url": "https://www.instagram.com/reel/Dgd4QV-BFqy/",
    "stage": "আপলোড হয়েছে",
-   "views": 7,
+   "views": 8,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1134,6 +1134,43 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
+  },
+  {
+   "time": "2026-12-11 07:33",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "প্রতিটি চুলের গোড়ায় ২০টি কোষ! | রোজকার বিজ্ঞান পর্ব ৭",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 7,
+   "topic": "চুলের বৃদ্ধি কীভাবে ঘটে",
+   "seconds": 46.6,
+   "release": "video-20261211-073048",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48691832494",
+   "video_id": "vpQQ0Kii5wA",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1692578362280682",
+   "fb_url": "https://www.facebook.com/reel/1692578362280682/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "প্রতিটি চুলে ২০টি কোষ?",
+   "ig_id": "18128784055980459",
+   "ig_url": "https://www.instagram.com/reel/Dgym9oxOwvm/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -1146,16 +1183,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 17
+  "posts": 18
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 11,
-    "pct": 73,
+    "pct": 82,
     "hit": false,
     "learned": true
    },
@@ -1180,8 +1217,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 1,
-    "limit": 8,
+    "used": 2,
+    "limit": 2,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -1189,18 +1226,18 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 8,
-    "limit": 12,
-    "pct": 67,
-    "hit": false,
+    "used": 9,
+    "limit": 9,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 1,
+    "used": 3,
     "limit": 20,
-    "pct": 5,
+    "pct": 15,
     "hit": false,
     "learned": false
    },
