@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 18:09",
+ "updated": "2026-12-11 18:51",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "10",
   "views": "1599",
-  "videos": "28"
+  "videos": "29"
  },
  "runs": [
   {
@@ -631,7 +631,7 @@
    "ig_id": "18087159353709141",
    "ig_url": "https://www.instagram.com/reel/Dglu73hK-aI/",
    "stage": "আপলোড হয়েছে",
-   "views": 10,
+   "views": 12,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1015,7 +1015,7 @@
    "ig_id": "18124803202738807",
    "ig_url": "https://www.instagram.com/reel/DguqmH6NHPX/",
    "stage": "আপলোড হয়েছে",
-   "views": 22,
+   "views": 23,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1125,7 +1125,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 15,
+   "fb_plays": 17,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 11,
@@ -1158,11 +1158,11 @@
    "ig_id": "18128784055980459",
    "ig_url": "https://www.instagram.com/reel/Dgym9oxOwvm/",
    "stage": "আপলোড হয়েছে",
-   "views": 158,
+   "views": 191,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 249,
+   "fb_plays": 251,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 6,
@@ -1200,9 +1200,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 21,
+   "fb_plays": 26,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-11 18:51",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "চিন্তা দিয়ে অন্যের হাত নাড়ানো? ব্রেন-টু-ব্রেন ইন্টারফেসের আসল বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১৫",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 15,
+   "topic": "ব্রেন-টু-ব্রেন ইন্টারফেস প্রযুক্তি",
+   "seconds": 51.3,
+   "release": "video-20261211-184832",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48784308874",
+   "video_id": "zPE5DsniOkw",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "3334992930021344",
+   "fb_url": "https://www.facebook.com/reel/3334992930021344/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "চিন্তায় অন্যের হাত অনিয়ন্ত্রিত?",
+   "ig_id": "18443489728182298",
+   "ig_url": "https://www.instagram.com/reel/Dgz0iiwB0Ok/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -1215,16 +1252,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 18
+  "posts": 19
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 8,
     "limit": 11,
-    "pct": 64,
+    "pct": 73,
     "hit": false,
     "learned": true
    },
@@ -1249,18 +1286,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 3,
-    "limit": 2,
+    "used": 6,
+    "limit": 6,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 2,
+    "used": 4,
     "limit": 9,
-    "pct": 22,
+    "pct": 44,
     "hit": false,
     "learned": true
    },
