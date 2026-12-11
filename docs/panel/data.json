@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 12:09",
+ "updated": "2026-12-11 15:07",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "10",
-  "views": "1592",
+  "views": "1599",
   "videos": "27"
  },
  "runs": [
@@ -1158,11 +1158,11 @@
    "ig_id": "18128784055980459",
    "ig_url": "https://www.instagram.com/reel/Dgym9oxOwvm/",
    "stage": "আপলোড হয়েছে",
-   "views": 35,
+   "views": 134,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 122,
+   "fb_plays": 245,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 6,
@@ -1171,6 +1171,38 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
+  },
+  {
+   "time": "2026-12-11 15:06",
+   "trigger": "নিজে থেকে",
+   "kind": "long",
+   "title": "শীতের ঠান্ডায় ফোনের চার্জ দ্রুত শেষ হওয়া ঠেকায় স্মার্টফোনের AI | AI-এর অবাক কাণ্ড পর্ব ১৪",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 14,
+   "topic": "শীতের কনকনে ঠান্ডায় ফোনের চার্জ দ্রুত শেষ হওয়া ঠেকায় স্মার্টফোনের AI: এর পেছনের বিজ্ঞান ও আজকের টিপস",
+   "seconds": 601.5,
+   "release": "video-20261211-150515",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48746694094",
+   "video_id": "Ayyt04lQ-Mw",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2339527613556436",
+   "fb_url": "https://www.facebook.com/reel/2339527613556436/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "৮০% চার্জ চোখের পলকে শূন্য?",
+   "ig_id": "",
+   "ig_url": "",
+   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0
   }
  ],
  "yt_ok": true,
@@ -1190,9 +1222,9 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 7,
     "limit": 11,
-    "pct": 82,
+    "pct": 64,
     "hit": false,
     "learned": true
    },
@@ -1217,27 +1249,27 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 2,
+    "used": 3,
     "limit": 2,
     "pct": 100,
-    "hit": true,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 9,
+    "used": 2,
     "limit": 9,
-    "pct": 100,
-    "hit": true,
+    "pct": 22,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 3,
+    "used": 0,
     "limit": 20,
-    "pct": 15,
+    "pct": 0,
     "hit": false,
     "learned": false
    },
@@ -1252,6 +1284,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-10"
+  "day": "2026-12-11"
  }
 }

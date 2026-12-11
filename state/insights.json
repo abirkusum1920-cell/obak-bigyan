@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-11 12:09",
+ "updated": "2026-12-11 15:07",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
-   "n": 13,
-   "subs_avg": 0.15384615384615385,
-   "views_avg": 7.6923076923076925,
-   "fb_plays_avg": 115.76923076923077,
-   "ig_views_avg": 27.615384615384617,
-   "score": 87.1
+   "n": 14,
+   "subs_avg": 0.14285714285714285,
+   "views_avg": 6.857142857142857,
+   "fb_plays_avg": 107.5,
+   "ig_views_avg": 25.642857142857142,
+   "score": 80.6
   },
   "রোজকার বিজ্ঞান": {
    "n": 7,
    "subs_avg": 0.0,
-   "views_avg": 10.0,
-   "fb_plays_avg": 170.85714285714286,
+   "views_avg": 24.142857142857142,
+   "fb_plays_avg": 188.42857142857142,
    "ig_views_avg": 96.28571428571429,
-   "score": 143.6
+   "score": 166.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -39,7 +39,7 @@
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
    "retention": 31.19,
-   "views": 26
+   "views": 22
   }
  ],
  "mode_scores": {
@@ -51,7 +51,7 @@
   "useful": {
    "n": 1,
    "retention_avg": 31.2,
-   "views_avg": 26
+   "views_avg": 22
   }
  },
  "shorts_week": [
@@ -107,7 +107,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 31.19,
-   "views": 26
+   "views": 22
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -179,7 +179,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 35
+   "views": 134
   }
  ]
 }
