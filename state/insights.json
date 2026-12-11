@@ -1,57 +1,63 @@
 {
- "updated": "2026-12-12 00:09",
+ "updated": "2026-12-12 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 15,
    "subs_avg": 0.13333333333333333,
-   "views_avg": 8.133333333333333,
-   "fb_plays_avg": 104.46666666666667,
-   "ig_views_avg": 26.266666666666666,
-   "score": 80.2
+   "views_avg": 8.4,
+   "fb_plays_avg": 104.6,
+   "ig_views_avg": 27.533333333333335,
+   "score": 81.1
   },
   "রোজকার বিজ্ঞান": {
    "n": 7,
    "subs_avg": 0.0,
-   "views_avg": 57.857142857142854,
+   "views_avg": 60.0,
    "fb_plays_avg": 189.57142857142858,
    "ig_views_avg": 96.28571428571429,
-   "score": 200.8
+   "score": 202.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
    "subs_avg": 0.25,
-   "views_avg": 1.25,
+   "views_avg": 1.5,
    "fb_plays_avg": 120.25,
    "ig_views_avg": 2.25,
-   "score": 75.0
+   "score": 75.2
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
    "subs_avg": 0.0,
-   "views_avg": 1.5,
+   "views_avg": 3.5,
    "fb_plays_avg": 130.5,
    "ig_views_avg": 2.0,
-   "score": 67.8
+   "score": 69.8
   }
  },
  "hooks": [
   {
+   "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
+   "mode": "useful",
+   "retention": 33.79,
+   "views": 16
+  },
+  {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 31.19,
-   "views": 22
+   "retention": 30.070000000000004,
+   "views": 25
   }
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 36.2,
-   "views_avg": 369
+   "retention_avg": 35.6,
+   "views_avg": 370
   },
   "useful": {
-   "n": 1,
-   "retention_avg": 31.2,
-   "views_avg": 22
+   "n": 2,
+   "retention_avg": 31.9,
+   "views_avg": 20
   }
  },
  "shorts_week": [
@@ -70,8 +76,8 @@
    "title": "কুম্ভকর্ণের ঘুম কি সত্যি সম্ভব? মহাকাশে মানুষের হাইবারনেশন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৩",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 8.33,
-   "views": 1
+   "retention": 7.32,
+   "views": 2
   },
   {
    "video_id": "sby5Dc8jJEQ",
@@ -80,7 +86,7 @@
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
    "retention": 17.19,
-   "views": 9
+   "views": 10
   },
   {
    "video_id": "OUArxoOeWgc",
@@ -88,8 +94,8 @@
    "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 31.19,
-   "views": 22
+   "retention": 30.070000000000004,
+   "views": 25
   },
   {
    "video_id": "KGzK8KmQMUw",
@@ -97,8 +103,8 @@
    "title": "দুধের দাঁত নিজে থেকেই কেন নড়ে পড়ে যায়? | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৫",
    "mode": "useful",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 57.2,
-   "views": 11
+   "retention": 48.54,
+   "views": 13
   },
   {
    "video_id": "Shu46QIRukA",
@@ -115,8 +121,8 @@
    "title": "মস্তিষ্কের চিন্তায় কি অন্যের হাত চালনা সম্ভব? | AI-এর অবাক কাণ্ড পর্ব ১০",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 67.47,
-   "views": 1
+   "retention": 118.48999999999998,
+   "views": 4
   },
   {
    "video_id": "SlP7vHZVOXg",
@@ -124,8 +130,8 @@
    "title": "অক্সিজেনের আসল আবিষ্কারক কে ছিলেন? Carl Scheele-এর বিষাক্ত রহস্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ১",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 25.319999999999997,
-   "views": 2
+   "retention": 24.13,
+   "views": 6
   },
   {
    "video_id": "m3-15rox-l0",
@@ -133,8 +139,8 @@
    "title": "চোখ ছাড়াই দেখার প্রযুক্তি? ব্রেইন ইমপ্ল্যান্টের অবিশ্বাস্য বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১১",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 23
+   "retention": 33.79,
+   "views": 16
   },
   {
    "video_id": "NW7_aMn6xjk",
@@ -142,8 +148,8 @@
    "title": "নখ ও চুল কাটলে কেন কোনো ব্যথা লাগে না? জানুন বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 1
+   "retention": 0,
+   "views": 0
   },
   {
    "video_id": "B_McxMNjuX0",
@@ -161,7 +167,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 370
+   "views": 379
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -170,7 +176,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 24
+   "views": 26
   }
  ]
 }

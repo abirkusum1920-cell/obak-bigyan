@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 00:09",
+ "updated": "2026-12-12 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "10",
-  "views": "1599",
+  "views": "1762",
   "videos": "29"
  },
  "runs": [
@@ -124,7 +124,7 @@
    "likes": 5,
    "comments": 3,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "retention": 35.2
+   "retention": 35.3
   },
   {
    "time": "2026-12-02 13:36",
@@ -217,7 +217,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 42.0
+   "retention": 39.4
   },
   {
    "time": "2026-12-03 06:19",
@@ -424,7 +424,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 50.6
+   "retention": 41.8
   },
   {
    "time": "2026-12-04 15:31",
@@ -495,7 +495,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 0
+   "retention": 3.2
   },
   {
    "time": "2026-12-05 07:32",
@@ -606,7 +606,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 8.3
+   "retention": 7.3
   },
   {
    "time": "2026-12-06 07:32",
@@ -702,7 +702,7 @@
    "ig_id": "17897851419438336",
    "ig_url": "https://www.instagram.com/reel/Dgm9C-6BFyn/",
    "stage": "আপলোড হয়েছে",
-   "views": 26,
+   "views": 27,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -715,7 +715,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 31.2
+   "retention": 30.1
   },
   {
    "time": "2026-12-07 07:32",
@@ -753,7 +753,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 57.2
+   "retention": 48.5
   },
   {
    "time": "2026-12-07 15:24",
@@ -911,7 +911,7 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 217,
+   "fb_plays": 218,
    "fb_likes": 3,
    "fb_comments": 0,
    "ig_views": 105,
@@ -920,7 +920,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 67.5
+   "retention": 118.5
   },
   {
    "time": "2026-12-09 07:34",
@@ -958,7 +958,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 25.3
+   "retention": 24.1
   },
   {
    "time": "2026-12-09 15:35",
@@ -990,7 +990,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 35,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 85.1
   },
   {
    "time": "2026-12-09 18:48",
@@ -1027,7 +1028,8 @@
    "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 33.8
   },
   {
    "time": "2026-12-10 07:36",
@@ -1064,7 +1066,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 0
   },
   {
    "time": "2026-12-10 15:16",
@@ -1158,7 +1161,7 @@
    "ig_id": "18128784055980459",
    "ig_url": "https://www.instagram.com/reel/Dgym9oxOwvm/",
    "stage": "আপলোড হয়েছে",
-   "views": 370,
+   "views": 379,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1227,15 +1230,15 @@
    "ig_id": "18443489728182298",
    "ig_url": "https://www.instagram.com/reel/Dgz0iiwB0Ok/",
    "stage": "আপলোড হয়েছে",
-   "views": 24,
+   "views": 26,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 26,
+   "fb_plays": 27,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 35,
-   "ig_reach": 23,
+   "ig_views": 54,
+   "ig_reach": 45,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
