@@ -896,5 +896,30 @@
   "ig_id": "17893524279475612",
   "ig_url": "https://www.instagram.com/reel/Dg1LryoBM2y/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-12 15:22",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "বিজ্ঞান কি মানুষকে অদৃশ্য করতে পারে? মেটামেটেরিয়াল ও আলোর রহস্য",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 4,
+  "topic": "পুরাণের অদৃশ্য হওয়ার কল্পনা: আলো বাঁকিয়ে বিজ্ঞান কীভাবে আজ চোখের সামনেই বস্তুকে গায়েব করছে?",
+  "seconds": 803.4,
+  "release": "video-20261212-152049",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48953370713",
+  "video_id": "urqadIQVCXY",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1841290980352544",
+  "fb_url": "https://www.facebook.com/reel/1841290980352544/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "অদৃশ্য হওয়ার প্রাচীন কল্পনা ও বিজ্ঞান",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
