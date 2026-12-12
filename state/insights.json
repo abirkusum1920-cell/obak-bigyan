@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-12 18:50",
+ "updated": "2026-12-12 21:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 15,
    "subs_avg": 0.13333333333333333,
    "views_avg": 8.4,
-   "fb_plays_avg": 104.8,
+   "fb_plays_avg": 104.93333333333334,
    "ig_views_avg": 31.666666666666668,
-   "score": 83.3
+   "score": 83.4
   },
   "রোজকার বিজ্ঞান": {
    "n": 8,
    "subs_avg": 0.0,
-   "views_avg": 136.375,
-   "fb_plays_avg": 193.125,
+   "views_avg": 176.75,
+   "fb_plays_avg": 193.875,
    "ig_views_avg": 85.0,
-   "score": 275.4
+   "score": 316.2
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 6,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 0.8333333333333334,
-   "fb_plays_avg": 82.5,
+   "views_avg": 4.166666666666667,
+   "fb_plays_avg": 93.33333333333333,
    "ig_views_avg": 1.6666666666666667,
-   "score": 51.2
+   "score": 60.0
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -167,7 +167,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 514
+   "views": 641
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -185,7 +185,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 536
+   "views": 732
   },
   {
    "video_id": "e7UlALP6eOM",
@@ -194,7 +194,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 0
+   "views": 20
   }
  ]
 }
