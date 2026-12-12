@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 12:09",
+ "updated": "2026-12-12 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -8,8 +8,8 @@
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
-  "subscribers": "10",
-  "views": "1762",
+  "subscribers": "11",
+  "views": "2014",
   "videos": "30"
  },
  "runs": [
@@ -706,7 +706,7 @@
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 245,
+   "fb_plays": 246,
    "fb_likes": 4,
    "fb_comments": 0,
    "ig_views": 109,
@@ -1161,7 +1161,7 @@
    "ig_id": "18128784055980459",
    "ig_url": "https://www.instagram.com/reel/Dgym9oxOwvm/",
    "stage": "আপলোড হয়েছে",
-   "views": 399,
+   "views": 428,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1230,7 +1230,7 @@
    "ig_id": "18443489728182298",
    "ig_url": "https://www.instagram.com/reel/Dgz0iiwB0Ok/",
    "stage": "আপলোড হয়েছে",
-   "views": 26,
+   "views": 28,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1267,16 +1267,16 @@
    "ig_id": "17893524279475612",
    "ig_url": "https://www.instagram.com/reel/Dg1LryoBM2y/",
    "stage": "আপলোড হয়েছে",
-   "views": 120,
-   "likes": 2,
+   "views": 300,
+   "likes": 4,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 209,
+   "fb_plays": 217,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 4,
-   "ig_reach": 1,
-   "ig_likes": 0,
+   "ig_views": 6,
+   "ig_reach": 2,
+   "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -1286,7 +1286,7 @@
  "yt_error": "",
  "fb_page": {
   "name": "অবাক বিজ্ঞান",
-  "followers": 15,
+  "followers": 16,
   "link": "https://www.facebook.com/1567904266397053"
  },
  "ig": {
@@ -1299,18 +1299,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 0,
     "limit": 11,
-    "pct": 82,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 0,
     "limit": 5,
-    "pct": 60,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1326,19 +1326,19 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 0,
     "limit": 8,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 6,
+    "used": 0,
     "limit": 4,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
@@ -1361,6 +1361,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-11"
+  "day": "2026-12-12"
  }
 }
