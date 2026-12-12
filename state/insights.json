@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-13 00:10",
+ "updated": "2026-12-13 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 15,
-   "subs_avg": 0.13333333333333333,
-   "views_avg": 8.4,
+   "subs_avg": 0.2,
+   "views_avg": 8.866666666666667,
    "fb_plays_avg": 105.0,
    "ig_views_avg": 31.666666666666668,
-   "score": 83.4
+   "score": 87.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 8,
    "subs_avg": 0.0,
-   "views_avg": 227.0,
+   "views_avg": 139.125,
    "fb_plays_avg": 194.125,
-   "ig_views_avg": 85.125,
-   "score": 366.6
+   "ig_views_avg": 85.25,
+   "score": 278.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 6,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 8.666666666666666,
-   "fb_plays_avg": 119.66666666666667,
-   "ig_views_avg": 3.0,
-   "score": 78.3
+   "views_avg": 9.666666666666666,
+   "fb_plays_avg": 120.33333333333333,
+   "ig_views_avg": 3.1666666666666665,
+   "score": 79.8
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -44,8 +44,14 @@
   {
    "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
    "mode": "useful",
-   "retention": 33.79,
-   "views": 16
+   "retention": 28.18,
+   "views": 22
+  },
+  {
+   "hook": "প্রতিটি চুলে ২০টি কোষ?",
+   "mode": "wonder",
+   "retention": 14.279999999999998,
+   "views": 87
   }
  ],
  "mode_scores": {
@@ -56,8 +62,13 @@
   },
   "useful": {
    "n": 2,
-   "retention_avg": 35.6,
-   "views_avg": 20
+   "retention_avg": 32.8,
+   "views_avg": 23
+  },
+  "wonder": {
+   "n": 1,
+   "retention_avg": 14.3,
+   "views_avg": 87
   }
  },
  "shorts_week": [
@@ -121,8 +132,8 @@
    "title": "চোখ ছাড়াই দেখার প্রযুক্তি? ব্রেইন ইমপ্ল্যান্টের অবিশ্বাস্য বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১১",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 33.79,
-   "views": 16
+   "retention": 28.18,
+   "views": 22
   },
   {
    "video_id": "NW7_aMn6xjk",
@@ -130,8 +141,8 @@
    "title": "নখ ও চুল কাটলে কেন কোনো ব্যথা লাগে না? জানুন বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 0,
-   "views": 0
+   "retention": 43.46,
+   "views": 1
   },
   {
    "video_id": "B_McxMNjuX0",
@@ -139,8 +150,8 @@
    "title": "পারকিনসন চিকিৎসায় মস্তিষ্কের ইমপ্ল্যান্ট প্রযুক্তি | AI-এর অবাক কাণ্ড পর্ব ১৩",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 1
+   "retention": 0,
+   "views": 0
   },
   {
    "video_id": "vpQQ0Kii5wA",
@@ -148,8 +159,8 @@
    "title": "প্রতিটি চুলের গোড়ায় ২০টি কোষ! | রোজকার বিজ্ঞান পর্ব ৭",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 792
+   "retention": 14.279999999999998,
+   "views": 87
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -158,7 +169,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 28
+   "views": 30
   },
   {
    "video_id": "xrKfFMC7pO0",
@@ -176,7 +187,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 47
+   "views": 53
   }
  ]
 }
