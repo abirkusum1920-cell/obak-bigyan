@@ -921,5 +921,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-12 18:49",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "ব্রহ্মাস্ত্র কি প্রাচীন পারমাণবিক বোমা ছিল? আসল বিজ্ঞান জানুন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৫",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 5,
+  "topic": "পৌরাণিক ব্রহ্মাস্ত্রের বর্ণনা বনাম আজকের পারমাণবিক বিজ্ঞান",
+  "seconds": 59.5,
+  "release": "video-20261212-184636",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/48975198372",
+  "video_id": "e7UlALP6eOM",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "3878081349001152",
+  "fb_url": "https://www.facebook.com/reel/3878081349001152/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
+  "ig_id": "17944436790402050",
+  "ig_url": "https://www.instagram.com/reel/Dg2ZGEdBK22/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
