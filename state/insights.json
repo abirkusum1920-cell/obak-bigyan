@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 07:33",
+ "updated": "2026-12-12 09:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 15,
@@ -12,10 +12,10 @@
   "রোজকার বিজ্ঞান": {
    "n": 8,
    "subs_avg": 0.0,
-   "views_avg": 52.5,
-   "fb_plays_avg": 165.875,
+   "views_avg": 58.75,
+   "fb_plays_avg": 170.375,
    "ig_views_avg": 84.25,
-   "score": 177.6
+   "score": 186.1
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 4,
@@ -36,16 +36,16 @@
  },
  "hooks": [
   {
+   "hook": "AI কি মন পড়ছে?",
+   "mode": "useful",
+   "retention": 37.32,
+   "views": 25
+  },
+  {
    "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
    "mode": "useful",
    "retention": 33.79,
    "views": 16
-  },
-  {
-   "hook": "AI কি মন পড়ছে?",
-   "mode": "useful",
-   "retention": 30.070000000000004,
-   "views": 25
   }
  ],
  "mode_scores": {
@@ -56,7 +56,7 @@
   },
   "useful": {
    "n": 2,
-   "retention_avg": 31.9,
+   "retention_avg": 35.6,
    "views_avg": 20
   }
  },
@@ -76,7 +76,7 @@
    "title": "কুম্ভকর্ণের ঘুম কি সত্যি সম্ভব? মহাকাশে মানুষের হাইবারনেশন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৩",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 7.32,
+   "retention": 6.309999999999999,
    "views": 2
   },
   {
@@ -94,7 +94,7 @@
    "title": "কৃত্রিম বুদ্ধিমত্তা কি মানুষের মনের গোপন চিন্তা পড়তে পারে? | AI-এর অবাক কাণ্ড পর্ব ৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 30.070000000000004,
+   "retention": 37.32,
    "views": 25
   },
   {
@@ -167,7 +167,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 379
+   "views": 381
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -185,7 +185,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 0
+   "views": 48
   }
  ]
 }
