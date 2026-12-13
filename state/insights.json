@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-14 00:10",
+ "updated": "2026-12-14 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 17,
    "subs_avg": 0.17647058823529413,
-   "views_avg": 8.352941176470589,
-   "fb_plays_avg": 102.47058823529412,
-   "ig_views_avg": 34.294117647058826,
-   "score": 85.6
+   "views_avg": 8.411764705882353,
+   "fb_plays_avg": 106.17647058823529,
+   "ig_views_avg": 34.76470588235294,
+   "score": 87.7
   },
   "রোজকার বিজ্ঞান": {
    "n": 9,
-   "subs_avg": 0.0,
-   "views_avg": 125.11111111111111,
+   "subs_avg": 0.1111111111111111,
+   "views_avg": 79.33333333333333,
    "fb_plays_avg": 173.66666666666666,
-   "ig_views_avg": 77.44444444444444,
-   "score": 250.7
+   "ig_views_avg": 77.66666666666667,
+   "score": 210.6
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 6,
@@ -36,39 +36,51 @@
  },
  "hooks": [
   {
+   "hook": "৩০ ফুট উঁচুতে রক্ত?",
+   "mode": "wonder",
+   "retention": 36.72,
+   "views": 219
+  },
+  {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 37.32,
-   "views": 25
+   "retention": 35.59,
+   "views": 27
   },
   {
    "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
    "mode": "useful",
-   "retention": 28.18,
-   "views": 22
+   "retention": 26.76,
+   "views": 23
+  },
+  {
+   "hook": "চিন্তায় অন্যের হাত অনিয়ন্ত্রিত?",
+   "mode": "useful",
+   "retention": 21.46,
+   "views": 28
   },
   {
    "hook": "প্রতিটি চুলে ২০টি কোষ?",
    "mode": "wonder",
-   "retention": 14.279999999999998,
-   "views": 87
+   "retention": 18.09,
+   "views": 439
   }
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
-   "retention_avg": 35.6,
-   "views_avg": 370
+   "retention_avg": 35.4,
+   "views_avg": 371
   },
   "useful": {
-   "n": 2,
-   "retention_avg": 32.8,
-   "views_avg": 23
+   "n": 3,
+   "retention_avg": 27.9,
+   "views_avg": 26
   },
   "wonder": {
-   "n": 1,
-   "retention_avg": 14.3,
-   "views_avg": 87
+   "n": 2,
+   "retention_avg": 27.4,
+   "views_avg": 329
   }
  },
  "shorts_week": [
@@ -114,8 +126,8 @@
    "title": "চোখ ছাড়াই দেখার প্রযুক্তি? ব্রেইন ইমপ্ল্যান্টের অবিশ্বাস্য বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১১",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 28.18,
-   "views": 22
+   "retention": 26.76,
+   "views": 23
   },
   {
    "video_id": "NW7_aMn6xjk",
@@ -133,7 +145,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 0,
-   "views": 0
+   "views": 1
   },
   {
    "video_id": "vpQQ0Kii5wA",
@@ -141,8 +153,8 @@
    "title": "প্রতিটি চুলের গোড়ায় ২০টি কোষ! | রোজকার বিজ্ঞান পর্ব ৭",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 14.279999999999998,
-   "views": 87
+   "retention": 18.09,
+   "views": 439
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -150,8 +162,8 @@
    "title": "চিন্তা দিয়ে অন্যের হাত নাড়ানো? ব্রেন-টু-ব্রেন ইন্টারফেসের আসল বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১৫",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 31
+   "retention": 21.46,
+   "views": 28
   },
   {
    "video_id": "xrKfFMC7pO0",
@@ -159,8 +171,8 @@
    "title": "হৃৎপিণ্ড পাম্প করে ২০ কোটি লিটার রক্ত! অবিশ্বাস্য ক্ষমতা | রোজকার বিজ্ঞান পর্ব ৮",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 982
+   "retention": 36.72,
+   "views": 219
   },
   {
    "video_id": "e7UlALP6eOM",
@@ -178,7 +190,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 14
+   "views": 11
   },
   {
    "video_id": "Eez3QV4ZypU",
