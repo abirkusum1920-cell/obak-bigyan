@@ -969,5 +969,30 @@
   "ig_id": "18162181813518841",
   "ig_url": "https://www.instagram.com/reel/Dg3wbIzhY7-/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-13 15:08",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "পাখি নাকি বিস্ফোরক ড্রোন: রাডারে এআই কীভাবে আসল বিপদ চেনে? | AI-এর অবাক কাণ্ড পর্ব ১৬",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 16,
+  "topic": "আকাশে সাধারণ পাখি নাকি বিস্ফোরক ড্রোন: রাডারের চোখে লুকিয়ে থাকা এআই কীভাবে মাইক্রো-ডপলার তরঙ্গে নিমেষে আসল বিপদ চিনে ফেলে?",
+  "seconds": 677.2,
+  "release": "video-20261213-150653",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49088186779",
+  "video_id": "BD77eiKohDE",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1206904441679933",
+  "fb_url": "https://www.facebook.com/reel/1206904441679933/",
+  "voice": "Gemini Charon",
+  "mode": "news",
+  "hook": "পাখি নাকি ঘাতক ড্রোন?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
