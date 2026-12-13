@@ -994,5 +994,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-13 18:54",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "মস্তিষ্কের সংকেতে কৃত্রিম অঙ্গ সঞ্চালন! BCI প্রযুক্তির বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১৭",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 17,
+  "topic": "ব্রেন-কম্পিউটার ইন্টারফেস ও কৃত্রিম অঙ্গ সঞ্চালন",
+  "seconds": 55.9,
+  "release": "video-20261213-185123",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49110554425",
+  "video_id": "Eez3QV4ZypU",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1212714411181299",
+  "fb_url": "https://www.facebook.com/reel/1212714411181299/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "স্নায়ু ছাড়াই রোবট হাত!",
+  "ig_id": "18030490346872877",
+  "ig_url": "https://www.instagram.com/reel/Dg4-cPuRmCa/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
