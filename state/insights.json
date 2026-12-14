@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-14 21:10",
+ "updated": "2026-12-15 00:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 18,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 8.222222222222221,
-   "fb_plays_avg": 100.72222222222223,
-   "ig_views_avg": 33.388888888888886,
-   "score": 83.6
+   "views_avg": 11.38888888888889,
+   "fb_plays_avg": 101.16666666666667,
+   "ig_views_avg": 33.44444444444444,
+   "score": 87.0
   },
   "রোজকার বিজ্ঞান": {
    "n": 10,
    "subs_avg": 0.1,
-   "views_avg": 82.2,
+   "views_avg": 83.3,
    "fb_plays_avg": 159.7,
    "ig_views_avg": 83.3,
-   "score": 208.7
+   "score": 209.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 6,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 12.0,
+   "views_avg": 12.166666666666666,
    "fb_plays_avg": 122.83333333333333,
    "ig_views_avg": 5.166666666666667,
-   "score": 84.3
+   "score": 84.5
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -84,24 +84,6 @@
   }
  },
  "shorts_week": [
-  {
-   "video_id": "KGzK8KmQMUw",
-   "topic": "শিশুর দুধের দাঁত কেন নিজে থেকেই নড়ে পড়ে যায়",
-   "title": "দুধের দাঁত নিজে থেকেই কেন নড়ে পড়ে যায়? | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৫",
-   "mode": "useful",
-   "series": "রোজকার বিজ্ঞান",
-   "retention": 48.54,
-   "views": 13
-  },
-  {
-   "video_id": "Shu46QIRukA",
-   "topic": "ব্রেন-টু-ব্রেন ইন্টারফেস ও মস্তিষ্কে তথ্য আদান-প্রদান",
-   "title": "মস্তিষ্কে সরাসরি তথ্য আদান-প্রদান ও বিটিবিআই প্রযুক্তি | AI-এর অবাক কাণ্ড পর্ব ৮",
-   "mode": "useful",
-   "series": "AI-এর অবাক কাণ্ড",
-   "retention": 20.1,
-   "views": 4
-  },
   {
    "video_id": "YpE_bXfwWyg",
    "topic": "নিউরোপ্রোস্থেটিক্স ও কৃত্রিম অঙ্গ চালনা",
@@ -181,7 +163,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 62
+   "views": 63
   },
   {
    "video_id": "AVT3bNNT9lw",
@@ -208,7 +190,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 104
+   "views": 115
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -217,7 +199,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 0
+   "views": 56
   }
  ]
 }
