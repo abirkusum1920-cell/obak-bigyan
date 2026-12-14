@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 18:09",
+ "updated": "2026-12-14 18:53",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "3607",
-  "videos": "36"
+  "videos": "37"
  },
  "runs": [
   {
@@ -1383,7 +1383,7 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 10,
+   "fb_plays": 11,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 19,
@@ -1452,7 +1452,7 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 216,
+   "fb_plays": 217,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 126,
@@ -1489,11 +1489,11 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 30,
+   "fb_plays": 31,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 131,
-   "ig_reach": 111,
+   "ig_views": 132,
+   "ig_reach": 112,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -1523,6 +1523,43 @@
    "ig_url": "",
    "stage": "তৈরি ব্যর্থ",
    "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+  },
+  {
+   "time": "2026-12-14 18:53",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "জীবন্ত মস্তিষ্ক জুড়ে আস্ত কম্পিউটার? | জৈব কম্পিউটারের রহস্য | AI-এর অবাক কাণ্ড পর্ব ১৮",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 18,
+   "topic": "একাধিক প্রাণীর মস্তিষ্ক জুড়ে জৈব কম্পিউটার তৈরির রহস্য",
+   "seconds": 51.3,
+   "release": "video-20261214-185036",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49288122129",
+   "video_id": "OpmFpdgKGbQ",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1514547923930686",
+   "fb_url": "https://www.facebook.com/reel/1514547923930686/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "মস্তিষ্কের জৈব কম্পিউটার?",
+   "ig_id": "17955278202084182",
+   "ig_url": "https://www.instagram.com/reel/Dg7jJoJuHiW/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -1535,16 +1572,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 24
+  "posts": 25
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 1,
     "limit": 7,
-    "pct": 0,
+    "pct": 14,
     "hit": false,
     "learned": true
    },
@@ -1569,10 +1606,10 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 5,
-    "limit": 10,
-    "pct": 50,
-    "hit": false,
+    "used": 9,
+    "limit": 6,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
@@ -1587,9 +1624,9 @@
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 0,
+    "used": 1,
     "limit": 20,
-    "pct": 0,
+    "pct": 5,
     "hit": false,
     "learned": false
    },
