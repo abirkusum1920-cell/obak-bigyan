@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-15 00:10",
+ "updated": "2026-12-15 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 18,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 11.38888888888889,
+   "views_avg": 12.333333333333334,
    "fb_plays_avg": 101.16666666666667,
    "ig_views_avg": 33.44444444444444,
-   "score": 87.0
+   "score": 88.0
   },
   "রোজকার বিজ্ঞান": {
    "n": 10,
-   "subs_avg": 0.1,
-   "views_avg": 83.3,
+   "subs_avg": 0.2,
+   "views_avg": 205.4,
    "fb_plays_avg": 159.7,
    "ig_views_avg": 83.3,
-   "score": 209.8
+   "score": 336.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 6,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 12.166666666666666,
+   "views_avg": 10.333333333333334,
    "fb_plays_avg": 122.83333333333333,
    "ig_views_avg": 5.166666666666667,
-   "score": 84.5
+   "score": 82.7
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -36,10 +36,16 @@
  },
  "hooks": [
   {
+   "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
+   "mode": "myth",
+   "retention": 53.290000000000006,
+   "views": 57
+  },
+  {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
-   "retention": 36.72,
-   "views": 219
+   "retention": 50.42,
+   "views": 984
   },
   {
    "hook": "AI কি মন পড়ছে?",
@@ -54,16 +60,16 @@
    "views": 23
   },
   {
-   "hook": "চিন্তায় অন্যের হাত অনিয়ন্ত্রিত?",
-   "mode": "useful",
-   "retention": 21.46,
-   "views": 28
-  },
-  {
    "hook": "প্রতিটি চুলে ২০টি কোষ?",
    "mode": "wonder",
-   "retention": 18.09,
-   "views": 439
+   "retention": 22.47,
+   "views": 895
+  },
+  {
+   "hook": "চিন্তায় অন্যের হাত অনিয়ন্ত্রিত?",
+   "mode": "useful",
+   "retention": 21.09,
+   "views": 31
   }
  ],
  "mode_scores": {
@@ -74,13 +80,18 @@
   },
   "useful": {
    "n": 3,
-   "retention_avg": 27.9,
-   "views_avg": 26
+   "retention_avg": 27.8,
+   "views_avg": 27
   },
   "wonder": {
    "n": 2,
-   "retention_avg": 27.4,
-   "views_avg": 329
+   "retention_avg": 36.4,
+   "views_avg": 939
+  },
+  "myth": {
+   "n": 1,
+   "retention_avg": 53.3,
+   "views_avg": 57
   }
  },
  "shorts_week": [
@@ -127,7 +138,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 0,
-   "views": 1
+   "views": 2
   },
   {
    "video_id": "vpQQ0Kii5wA",
@@ -135,8 +146,8 @@
    "title": "প্রতিটি চুলের গোড়ায় ২০টি কোষ! | রোজকার বিজ্ঞান পর্ব ৭",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 18.09,
-   "views": 439
+   "retention": 22.47,
+   "views": 895
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -144,8 +155,8 @@
    "title": "চিন্তা দিয়ে অন্যের হাত নাড়ানো? ব্রেন-টু-ব্রেন ইন্টারফেসের আসল বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১৫",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 21.46,
-   "views": 28
+   "retention": 21.09,
+   "views": 31
   },
   {
    "video_id": "xrKfFMC7pO0",
@@ -153,8 +164,8 @@
    "title": "হৃৎপিণ্ড পাম্প করে ২০ কোটি লিটার রক্ত! অবিশ্বাস্য ক্ষমতা | রোজকার বিজ্ঞান পর্ব ৮",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 36.72,
-   "views": 219
+   "retention": 50.42,
+   "views": 984
   },
   {
    "video_id": "e7UlALP6eOM",
@@ -162,8 +173,8 @@
    "title": "ব্রহ্মাস্ত্র কি প্রাচীন পারমাণবিক বোমা ছিল? আসল বিজ্ঞান জানুন | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৫",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": null,
-   "views": 63
+   "retention": 53.290000000000006,
+   "views": 57
   },
   {
    "video_id": "AVT3bNNT9lw",
@@ -171,8 +182,8 @@
    "title": "মস্তিষ্কে বিদ্যুৎ তৈরি হয় কীভাবে? বায়োইলেকট্রিসিটির রহস্য | রোজকার বিজ্ঞান পর্ব ৯",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 15
+   "retention": 34.19,
+   "views": 14
   },
   {
    "video_id": "Eez3QV4ZypU",
@@ -181,7 +192,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 16
+   "views": 19
   },
   {
    "video_id": "lskpUE-hzlk",
@@ -190,7 +201,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 115
+   "views": 116
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -199,7 +210,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 56
+   "views": 65
   }
  ]
 }
