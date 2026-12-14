@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 06:09",
+ "updated": "2026-12-14 07:32",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "3591",
-  "videos": "35"
+  "videos": "36"
  },
  "runs": [
   {
@@ -1455,9 +1455,46 @@
    "fb_plays": 214,
    "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 118,
-   "ig_reach": 97,
+   "ig_views": 123,
+   "ig_reach": 100,
    "ig_likes": 2,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-14 07:31",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "মস্তিষ্ক ছাড়াই হৃৎপিণ্ড কীভাবে চলে? হৃৎপিণ্ডের নিজস্ব পেসমেকার | রোজকার বিজ্ঞান পর্ব ১০",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 10,
+   "topic": "হৃৎপিণ্ডের নিজস্ব পেসমেকার ও বৈদ্যুতিক ছন্দ",
+   "seconds": 51.3,
+   "release": "video-20261214-072926",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49193078699",
+   "video_id": "lskpUE-hzlk",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2262073204724874",
+   "fb_url": "https://www.facebook.com/reel/2262073204724874/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
+   "ig_id": "18100735166664898",
+   "ig_url": "https://www.instagram.com/reel/Dg6VL7nzKiH/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -1473,14 +1510,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 23
+  "posts": 24
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 7,
     "pct": 100,
     "hit": false,
@@ -1507,10 +1544,10 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 9,
-    "limit": 13,
-    "pct": 69,
-    "hit": false,
+    "used": 13,
+    "limit": 10,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
