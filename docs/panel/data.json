@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 18:09",
+ "updated": "2026-12-15 18:55",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "3869",
-  "videos": "39"
+  "videos": "40"
  },
  "runs": [
   {
@@ -1625,13 +1625,50 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 2,
+   "views": 4,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 0,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-15 18:55",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "ল্যাবে তৈরি হচ্ছে মানুষের মিনি ব্রেন? অর্গানয়েড প্রযুক্তির অবাক বিজ্ঞান! | AI-এর অবাক কাণ্ড পর্ব ১৯",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 19,
+   "topic": "ল্যাবে তৈরি কৃত্রিম মিনি ব্রেন বা অর্গানয়েড",
+   "seconds": 53.2,
+   "release": "video-20261215-185026",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49541880868",
+   "video_id": "s2L4fEZlrPA",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1497526358559583",
+   "fb_url": "https://www.facebook.com/reel/1497526358559583/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
+   "ig_id": "17961884571292645",
+   "ig_url": "https://www.instagram.com/reel/Dg-ICLHqVlY/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -1644,7 +1681,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 26
+  "posts": 27
  },
  "quota": {
   "items": [
@@ -1652,17 +1689,17 @@
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 8,
-    "limit": 1,
+    "limit": 8,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 4,
+    "used": 5,
     "limit": 5,
-    "pct": 80,
+    "pct": 100,
     "hit": false,
     "learned": true
    },
@@ -1678,16 +1715,16 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 2,
-    "limit": 12,
-    "pct": 17,
-    "hit": false,
+    "used": 5,
+    "limit": 4,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 4,
+    "used": 5,
     "limit": 4,
     "pct": 100,
     "hit": false,
