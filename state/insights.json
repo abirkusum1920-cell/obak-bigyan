@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-16 00:10",
+ "updated": "2026-12-16 03:09",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 19,
    "subs_avg": 0.15789473684210525,
-   "views_avg": 15.473684210526315,
-   "fb_plays_avg": 99.0,
+   "views_avg": 15.68421052631579,
+   "fb_plays_avg": 99.05263157894737,
    "ig_views_avg": 38.26315789473684,
-   "score": 92.0
+   "score": 92.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.18181818181818182,
-   "views_avg": 187.27272727272728,
-   "fb_plays_avg": 164.1818181818182,
+   "views_avg": 184.54545454545453,
+   "fb_plays_avg": 164.27272727272728,
    "ig_views_avg": 76.0,
-   "score": 316.5
+   "score": 313.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 9.428571428571429,
+   "views_avg": 10.428571428571429,
    "fb_plays_avg": 105.42857142857143,
    "ig_views_avg": 4.428571428571429,
-   "score": 71.5
+   "score": 72.5
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 2,
@@ -39,19 +39,37 @@
    "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
    "mode": "myth",
    "retention": 53.290000000000006,
-   "views": 57
+   "views": 59
+  },
+  {
+   "hook": "স্নায়ু ছাড়াই রোবট হাত!",
+   "mode": "useful",
+   "retention": 51.84000000000001,
+   "views": 15
   },
   {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
    "retention": 50.42,
-   "views": 984
+   "views": 988
+  },
+  {
+   "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
+   "mode": "wonder",
+   "retention": 46.69,
+   "views": 85
+  },
+  {
+   "hook": "মাথায় বিদ্যুৎ চমক?",
+   "mode": "wonder",
+   "retention": 41.51,
+   "views": 16
   },
   {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 35.59,
-   "views": 27
+   "retention": 36.32,
+   "views": 30
   },
   {
    "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
@@ -79,19 +97,19 @@
    "views_avg": 371
   },
   "useful": {
-   "n": 3,
-   "retention_avg": 27.8,
-   "views_avg": 27
+   "n": 4,
+   "retention_avg": 34.0,
+   "views_avg": 24
   },
   "wonder": {
-   "n": 2,
-   "retention_avg": 36.4,
-   "views_avg": 939
+   "n": 4,
+   "retention_avg": 40.3,
+   "views_avg": 495
   },
   "myth": {
    "n": 1,
    "retention_avg": 53.3,
-   "views_avg": 57
+   "views_avg": 59
   }
  },
  "shorts_week": [
@@ -119,8 +137,8 @@
    "title": "নখ ও চুল কাটলে কেন কোনো ব্যথা লাগে না? জানুন বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 43.46,
-   "views": 1
+   "retention": 40.87,
+   "views": 2
   },
   {
    "video_id": "B_McxMNjuX0",
@@ -156,7 +174,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 50.42,
-   "views": 984
+   "views": 988
   },
   {
    "video_id": "e7UlALP6eOM",
@@ -165,7 +183,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": 53.290000000000006,
-   "views": 57
+   "views": 59
   },
   {
    "video_id": "AVT3bNNT9lw",
@@ -173,8 +191,8 @@
    "title": "মস্তিষ্কে বিদ্যুৎ তৈরি হয় কীভাবে? বায়োইলেকট্রিসিটির রহস্য | রোজকার বিজ্ঞান পর্ব ৯",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 34.19,
-   "views": 14
+   "retention": 41.51,
+   "views": 16
   },
   {
    "video_id": "Eez3QV4ZypU",
@@ -182,8 +200,8 @@
    "title": "মস্তিষ্কের সংকেতে কৃত্রিম অঙ্গ সঞ্চালন! BCI প্রযুক্তির বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ১৭",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 21
+   "retention": 51.84000000000001,
+   "views": 15
   },
   {
    "video_id": "lskpUE-hzlk",
@@ -191,8 +209,8 @@
    "title": "মস্তিষ্ক ছাড়াই হৃৎপিণ্ড কীভাবে চলে? হৃৎপিণ্ডের নিজস্ব পেসমেকার | রোজকার বিজ্ঞান পর্ব ১০",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 122
+   "retention": 46.69,
+   "views": 85
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -219,7 +237,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 69
+   "views": 77
   }
  ]
 }
