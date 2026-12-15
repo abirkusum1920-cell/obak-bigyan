@@ -1140,5 +1140,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-15 18:55",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "ল্যাবে তৈরি হচ্ছে মানুষের মিনি ব্রেন? অর্গানয়েড প্রযুক্তির অবাক বিজ্ঞান! | AI-এর অবাক কাণ্ড পর্ব ১৯",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 19,
+  "topic": "ল্যাবে তৈরি কৃত্রিম মিনি ব্রেন বা অর্গানয়েড",
+  "seconds": 53.2,
+  "release": "video-20261215-185026",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49541880868",
+  "video_id": "s2L4fEZlrPA",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1497526358559583",
+  "fb_url": "https://www.facebook.com/reel/1497526358559583/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
+  "ig_id": "17961884571292645",
+  "ig_url": "https://www.instagram.com/reel/Dg-ICLHqVlY/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
