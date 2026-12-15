@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 06:09",
+ "updated": "2026-12-15 07:35",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "3717",
-  "videos": "37"
+  "videos": "38"
  },
  "runs": [
   {
@@ -1554,12 +1554,49 @@
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 10,
-   "fb_likes": 0,
+   "fb_plays": 14,
+   "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 1,
    "ig_reach": 1,
    "ig_likes": 1,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-15 07:35",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "ভয় পেলে হৃৎপিণ্ডের গতি হঠাৎ বেড়ে যায় কেন? | রোজকার বিজ্ঞান পর্ব ১১",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 11,
+   "topic": "ভয় পেলে হৃৎপিণ্ডের গতি হঠাৎ বেড়ে যায় কেন",
+   "seconds": 51.3,
+   "release": "video-20261215-073154",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49440040868",
+   "video_id": "Qe-noa-Vo7s",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1749535896785092",
+   "fb_url": "https://www.facebook.com/reel/1749535896785092/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "ভয়ে হাড়ের সংকেত?",
+   "ig_id": "17990821251094452",
+   "ig_url": "https://www.instagram.com/reel/Dg86RhxO9gG/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -1575,7 +1612,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 25
+  "posts": 26
  },
  "quota": {
   "items": [
@@ -1583,17 +1620,17 @@
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 1,
-    "limit": 7,
-    "pct": 14,
-    "hit": false,
+    "limit": 1,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 1,
     "limit": 5,
-    "pct": 0,
+    "pct": 20,
     "hit": false,
     "learned": true
    },
@@ -1609,8 +1646,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 9,
-    "limit": 6,
+    "used": 12,
+    "limit": 12,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -1618,9 +1655,9 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 2,
     "limit": 4,
-    "pct": 0,
+    "pct": 50,
     "hit": false,
     "learned": true
    },
