@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 12:09",
+ "updated": "2026-12-15 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "12",
-  "views": "3717",
+  "views": "3869",
   "videos": "38"
  },
  "runs": [
@@ -1557,8 +1557,8 @@
    "fb_plays": 14,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 1,
-   "ig_reach": 1,
+   "ig_views": 2,
+   "ig_reach": 2,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -1591,8 +1591,8 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 87,
-   "fb_likes": 2,
+   "fb_plays": 160,
+   "fb_likes": 3,
    "fb_comments": 0,
    "ig_views": 2,
    "ig_reach": 1,
@@ -1619,18 +1619,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 1,
+    "used": 0,
     "limit": 1,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 1,
+    "used": 0,
     "limit": 5,
-    "pct": 20,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -1646,27 +1646,27 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 12,
+    "used": 0,
     "limit": 12,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 2,
+    "used": 0,
     "limit": 4,
-    "pct": 50,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 1,
+    "used": 0,
     "limit": 20,
-    "pct": 5,
+    "pct": 0,
     "hit": false,
     "learned": false
    },
@@ -1681,6 +1681,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-14"
+  "day": "2026-12-15"
  }
 }
