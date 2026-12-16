@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16 07:34",
+ "updated": "2026-12-16 09:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 42,
+ "replied_comments": 43,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
@@ -1347,7 +1347,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 226,
+   "fb_plays": 227,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 22,
@@ -1594,7 +1594,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 208,
+   "fb_plays": 209,
    "fb_likes": 4,
    "fb_comments": 0,
    "ig_views": 3,
@@ -1700,12 +1700,12 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 28,
    "fb_likes": 0,
    "fb_comments": 0,
-   "ig_views": 0,
-   "ig_reach": 0,
-   "ig_likes": 0,
+   "ig_views": 7,
+   "ig_reach": 3,
+   "ig_likes": 2,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -1721,7 +1721,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 28
+  "posts": 29
  },
  "quota": {
   "items": [
