@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 06:09",
+ "updated": "2026-12-17 07:40",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "3988",
-  "videos": "43"
+  "videos": "44"
  },
  "runs": [
   {
@@ -1630,7 +1630,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 21,
+   "views": 22,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1661,7 +1661,7 @@
    "ig_id": "17961884571292645",
    "ig_url": "https://www.instagram.com/reel/Dg-ICLHqVlY/",
    "stage": "আপলোড হয়েছে",
-   "views": 81,
+   "views": 82,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1771,12 +1771,49 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 131,
+   "fb_plays": 135,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 11,
-   "ig_reach": 8,
+   "ig_views": 26,
+   "ig_reach": 14,
    "ig_likes": 1,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-17 07:40",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "মস্তিষ্কে ভয়ের স্মৃতি কেন মোছে না? অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ১২",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 12,
+   "topic": "মস্তিষ্ক কীভাবে ভয়ের স্মৃতি দীর্ঘকাল জমা রাখে",
+   "seconds": 49.5,
+   "release": "video-20261217-073738",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/49952415780",
+   "video_id": "C-pcn-A_y4w",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1835325367520792",
+   "fb_url": "https://www.facebook.com/reel/1835325367520792/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "ভয়ের স্মৃতি কেন মোছে না?",
+   "ig_id": "18001278291107424",
+   "ig_url": "https://www.instagram.com/reel/DhCEhC2BnEj/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -1792,14 +1829,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 2,
-  "posts": 31
+  "posts": 32
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 10,
     "limit": 8,
     "pct": 100,
     "hit": false,
@@ -1826,8 +1863,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 6,
-    "limit": 4,
+    "used": 7,
+    "limit": 7,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -1835,18 +1872,18 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 2,
+    "used": 5,
     "limit": 4,
-    "pct": 50,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 2,
+    "used": 3,
     "limit": 20,
-    "pct": 10,
+    "pct": 15,
     "hit": false,
     "learned": false
    },
