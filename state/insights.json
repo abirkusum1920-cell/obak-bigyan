@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-18 00:10",
+ "updated": "2026-12-18 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 22,
    "subs_avg": 0.13636363636363635,
-   "views_avg": 17.40909090909091,
-   "fb_plays_avg": 98.5,
-   "ig_views_avg": 38.77272727272727,
-   "score": 92.9
+   "views_avg": 17.272727272727273,
+   "fb_plays_avg": 99.63636363636364,
+   "ig_views_avg": 38.81818181818182,
+   "score": 93.3
   },
   "রোজকার বিজ্ঞান": {
    "n": 12,
    "subs_avg": 0.16666666666666666,
-   "views_avg": 175.25,
+   "views_avg": 176.0,
    "fb_plays_avg": 159.33333333333334,
    "ig_views_avg": 71.33333333333333,
-   "score": 298.9
+   "score": 299.7
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 18.142857142857142,
+   "views_avg": 12.857142857142858,
    "fb_plays_avg": 105.85714285714286,
    "ig_views_avg": 4.428571428571429,
-   "score": 80.4
+   "score": 75.1
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 10.0,
+   "views_avg": 7.666666666666667,
    "fb_plays_avg": 107.0,
    "ig_views_avg": 39.333333333333336,
-   "score": 83.2
+   "score": 80.8
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -44,6 +44,12 @@
  },
  "hooks": [
   {
+   "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
+   "mode": "useful",
+   "retention": 58.9,
+   "views": 78
+  },
+  {
    "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
    "mode": "myth",
    "retention": 53.17000000000001,
@@ -53,7 +59,7 @@
    "hook": "স্নায়ু ছাড়াই রোবট হাত!",
    "mode": "useful",
    "retention": 52.92,
-   "views": 20
+   "views": 21
   },
   {
    "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
@@ -65,7 +71,7 @@
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
    "retention": 50.33,
-   "views": 996
+   "views": 1000
   },
   {
    "hook": "মাথায় বিদ্যুৎ চমক?",
@@ -83,25 +89,19 @@
    "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
    "mode": "wonder",
    "retention": 43.37,
-   "views": 121
+   "views": 124
   },
   {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
    "retention": 39.08,
-   "views": 32
+   "views": 33
   },
   {
    "hook": "মস্তিষ্কের জৈব কম্পিউটার?",
    "mode": "useful",
    "retention": 38.27,
    "views": 66
-  },
-  {
-   "hook": "চোখ ছাড়াই দেখার প্রযুক্তি?",
-   "mode": "useful",
-   "retention": 26.780000000000005,
-   "views": 25
   }
  ],
  "mode_scores": {
@@ -111,14 +111,14 @@
    "views_avg": 372
   },
   "useful": {
-   "n": 7,
-   "retention_avg": 39.8,
-   "views_avg": 29
+   "n": 8,
+   "retention_avg": 42.2,
+   "views_avg": 35
   },
   "wonder": {
    "n": 4,
    "retention_avg": 40.8,
-   "views_avg": 507
+   "views_avg": 509
   },
   "myth": {
    "n": 1,
@@ -133,8 +133,8 @@
    "title": "প্রতিটি চুলের গোড়ায় ২০টি কোষ! | রোজকার বিজ্ঞান পর্ব ৭",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 22.65,
-   "views": 896
+   "retention": 22.63,
+   "views": 897
   },
   {
    "video_id": "zPE5DsniOkw",
@@ -152,7 +152,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 50.33,
-   "views": 996
+   "views": 1000
   },
   {
    "video_id": "e7UlALP6eOM",
@@ -179,7 +179,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 52.92,
-   "views": 20
+   "views": 21
   },
   {
    "video_id": "lskpUE-hzlk",
@@ -188,7 +188,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 43.37,
-   "views": 121
+   "views": 124
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -205,8 +205,8 @@
    "title": "ভয় পেলে হৃৎপিণ্ডের গতি হঠাৎ বেড়ে যায় কেন? | রোজকার বিজ্ঞান পর্ব ১১",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 0,
-   "views": 0
+   "retention": 13.269999999999998,
+   "views": 1
   },
   {
    "video_id": "s2L4fEZlrPA",
@@ -214,8 +214,8 @@
    "title": "ল্যাবে তৈরি হচ্ছে মানুষের মিনি ব্রেন? অর্গানয়েড প্রযুক্তির অবাক বিজ্ঞান! | AI-এর অবাক কাণ্ড পর্ব ১৯",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 83
+   "retention": 58.9,
+   "views": 78
   },
   {
    "video_id": "_klGiREU9yo",
@@ -223,8 +223,8 @@
    "title": "এডিসন বনাম টেসলার বিদ্যুৎ যুদ্ধ: আসল সত্যটি কী? | অবাক বিজ্ঞান | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৩",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": null,
-   "views": 18
+   "retention": 85.15,
+   "views": 11
   },
   {
    "video_id": "ELN69GwCXXM",
