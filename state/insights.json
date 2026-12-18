@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-19 00:10",
+ "updated": "2026-12-19 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 23,
    "subs_avg": 0.13043478260869565,
-   "views_avg": 16.782608695652176,
-   "fb_plays_avg": 100.1304347826087,
+   "views_avg": 17.608695652173914,
+   "fb_plays_avg": 101.52173913043478,
    "ig_views_avg": 37.30434782608695,
-   "score": 92.0
+   "score": 93.5
   },
   "রোজকার বিজ্ঞান": {
    "n": 13,
    "subs_avg": 0.15384615384615385,
-   "views_avg": 162.76923076923077,
-   "fb_plays_avg": 149.76923076923077,
+   "views_avg": 162.69230769230768,
+   "fb_plays_avg": 149.84615384615384,
    "ig_views_avg": 66.0,
    "score": 278.3
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 12.857142857142858,
+   "views_avg": 16.857142857142858,
    "fb_plays_avg": 105.85714285714286,
    "ig_views_avg": 4.428571428571429,
-   "score": 75.1
+   "score": 79.1
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 7.666666666666667,
+   "views_avg": 8.666666666666666,
    "fb_plays_avg": 107.33333333333333,
    "ig_views_avg": 39.333333333333336,
-   "score": 81.0
+   "score": 82.0
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 13.0,
+   "views_avg": 0.0,
    "fb_plays_avg": 42.0,
    "ig_views_avg": 0.0,
-   "score": 34.0
+   "score": 21.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
@@ -54,8 +54,8 @@
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
    "mode": "useful",
-   "retention": 58.9,
-   "views": 78
+   "retention": 54.67999999999999,
+   "views": 84
   },
   {
    "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
@@ -67,7 +67,7 @@
    "hook": "স্নায়ু ছাড়াই রোবট হাত!",
    "mode": "useful",
    "retention": 52.92,
-   "views": 21
+   "views": 22
   },
   {
    "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
@@ -102,8 +102,8 @@
   {
    "hook": "AI কি মন পড়ছে?",
    "mode": "useful",
-   "retention": 39.08,
-   "views": 33
+   "retention": 39.53,
+   "views": 35
   },
   {
    "hook": "মস্তিষ্কের জৈব কম্পিউটার?",
@@ -119,9 +119,9 @@
    "views_avg": 372
   },
   "useful": {
-   "n": 8,
-   "retention_avg": 42.2,
-   "views_avg": 35
+   "n": 9,
+   "retention_avg": 40.9,
+   "views_avg": 38
   },
   "wonder": {
    "n": 4,
@@ -129,9 +129,9 @@
    "views_avg": 509
   },
   "myth": {
-   "n": 1,
-   "retention_avg": 53.2,
-   "views_avg": 64
+   "n": 2,
+   "retention_avg": 45.5,
+   "views_avg": 48
   }
  },
  "shorts_week": [
@@ -169,7 +169,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 52.92,
-   "views": 21
+   "views": 22
   },
   {
    "video_id": "lskpUE-hzlk",
@@ -196,7 +196,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 13.269999999999998,
-   "views": 1
+   "views": 2
   },
   {
    "video_id": "s2L4fEZlrPA",
@@ -204,8 +204,8 @@
    "title": "ল্যাবে তৈরি হচ্ছে মানুষের মিনি ব্রেন? অর্গানয়েড প্রযুক্তির অবাক বিজ্ঞান! | AI-এর অবাক কাণ্ড পর্ব ১৯",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 58.9,
-   "views": 78
+   "retention": 54.67999999999999,
+   "views": 84
   },
   {
    "video_id": "_klGiREU9yo",
@@ -222,7 +222,7 @@
    "title": "জৈব কম্পিউটারের আসল সত্য | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২০",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
+   "retention": 34.47,
    "views": 47
   },
   {
@@ -231,8 +231,8 @@
    "title": "মস্তিষ্কে ভয়ের স্মৃতি কেন মোছে না? অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ১২",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 15
+   "retention": 40.52,
+   "views": 12
   },
   {
    "video_id": "z16KL2AY_iY",
@@ -259,7 +259,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 5
+   "views": 6
   }
  ]
 }
