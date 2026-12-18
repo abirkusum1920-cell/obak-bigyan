@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-18 09:09",
+ "updated": "2026-12-18 12:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 22,
    "subs_avg": 0.13636363636363635,
    "views_avg": 17.318181818181817,
    "fb_plays_avg": 101.13636363636364,
-   "ig_views_avg": 38.81818181818182,
+   "ig_views_avg": 38.86363636363637,
    "score": 94.1
   },
   "রোজকার বিজ্ঞান": {
    "n": 13,
    "subs_avg": 0.15384615384615385,
    "views_avg": 162.69230769230768,
-   "fb_plays_avg": 147.46153846153845,
+   "fb_plays_avg": 149.07692307692307,
    "ig_views_avg": 66.0,
-   "score": 277.1
+   "score": 277.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 7,
@@ -36,10 +36,10 @@
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 5.0,
+   "views_avg": 7.0,
    "fb_plays_avg": 42.0,
    "ig_views_avg": 0.0,
-   "score": 26.0
+   "score": 28.0
   }
  },
  "hooks": [
@@ -89,7 +89,7 @@
    "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
    "mode": "wonder",
    "retention": 43.37,
-   "views": 124
+   "views": 123
   },
   {
    "hook": "AI কি মন পড়ছে?",
@@ -188,7 +188,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 43.37,
-   "views": 124
+   "views": 123
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -260,7 +260,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 3
+   "views": 4
   }
  ]
 }
