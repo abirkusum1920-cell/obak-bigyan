@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 15:09",
+ "updated": "2026-12-18 15:10",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "4157",
-  "videos": "47"
+  "videos": "48"
  },
  "runs": [
   {
@@ -341,7 +341,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 7,
+   "views": 8,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1926,6 +1926,38 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
+  },
+  {
+   "time": "2026-12-18 15:10",
+   "trigger": "নিজে থেকে",
+   "kind": "long",
+   "title": "ল্যাবে তৈরি কৃত্রিম মিনি ব্রেন: রক্তনালী ছাড়া কীভাবে বাঁচে এই কোষ? | অবাক আবিষ্কার পর্ব ১",
+   "series": "অবাক আবিষ্কার",
+   "episode": 1,
+   "topic": "ল্যাবে তৈরি কৃত্রিম মিনি ব্রেন বা অর্গানয়েড — পুরো গল্প",
+   "seconds": 743.2,
+   "release": "video-20261218-150637",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50258662955",
+   "video_id": "rpHQFfbu1gE",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2209275953290683",
+   "fb_url": "https://www.facebook.com/reel/2209275953290683/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "কাচের পাত্রে জীবন্ত কোষ?",
+   "ig_id": "",
+   "ig_url": "",
+   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0
   }
  ],
  "yt_ok": true,
@@ -1945,18 +1977,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 7,
     "limit": 8,
-    "pct": 0,
+    "pct": 88,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 3,
     "limit": 5,
-    "pct": 0,
+    "pct": 60,
     "hit": false,
     "learned": true
    },
@@ -1972,9 +2004,9 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 4,
     "limit": 8,
-    "pct": 0,
+    "pct": 50,
     "hit": false,
     "learned": true
    },

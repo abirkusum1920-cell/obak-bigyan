@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 15:10",
+ "updated": "2026-12-18 15:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 22,
@@ -40,6 +40,14 @@
    "fb_plays_avg": 42.0,
    "ig_views_avg": 0.0,
    "score": 29.0
+  },
+  "অবাক আবিষ্কার": {
+   "n": 1,
+   "subs_avg": 0.0,
+   "views_avg": 0.0,
+   "fb_plays_avg": 0.0,
+   "ig_views_avg": 0.0,
+   "score": 0.0
   }
  },
  "hooks": [
