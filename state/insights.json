@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-18 15:11",
+ "updated": "2026-12-18 18:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 22,
    "subs_avg": 0.13636363636363635,
    "views_avg": 17.318181818181817,
    "fb_plays_avg": 101.13636363636364,
-   "ig_views_avg": 38.86363636363637,
-   "score": 94.1
+   "ig_views_avg": 38.90909090909091,
+   "score": 94.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 13,
    "subs_avg": 0.15384615384615385,
    "views_avg": 162.76923076923077,
-   "fb_plays_avg": 149.6153846153846,
+   "fb_plays_avg": 149.69230769230768,
    "ig_views_avg": 66.0,
    "score": 278.3
   },
@@ -36,18 +36,18 @@
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 8.0,
+   "views_avg": 10.0,
    "fb_plays_avg": 42.0,
    "ig_views_avg": 0.0,
-   "score": 29.0
+   "score": 31.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
    "views_avg": 0.0,
-   "fb_plays_avg": 0.0,
+   "fb_plays_avg": 1.0,
    "ig_views_avg": 0.0,
-   "score": 0.0
+   "score": 0.5
   }
  },
  "hooks": [
@@ -96,7 +96,7 @@
   {
    "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
    "mode": "wonder",
-   "retention": 43.37,
+   "retention": 42.62,
    "views": 123
   },
   {
@@ -125,7 +125,7 @@
   },
   "wonder": {
    "n": 4,
-   "retention_avg": 40.8,
+   "retention_avg": 40.6,
    "views_avg": 509
   },
   "myth": {
@@ -195,7 +195,7 @@
    "title": "মস্তিষ্ক ছাড়াই হৃৎপিণ্ড কীভাবে চলে? হৃৎপিণ্ডের নিজস্ব পেসমেকার | রোজকার বিজ্ঞান পর্ব ১০",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 43.37,
+   "retention": 42.62,
    "views": 123
   },
   {
