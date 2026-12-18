@@ -1359,5 +1359,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-18 18:49",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট কীভাবে কাজ করে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৩",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 23,
+  "topic": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট কীভাবে কাজ করে",
+  "seconds": 48.5,
+  "release": "video-20261218-184643",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50296991394",
+  "video_id": "hXyYz9NaiYs",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1214057131059962",
+  "fb_url": "https://www.facebook.com/reel/1214057131059962/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "কণার অদৃশ্য টান?",
+  "ig_id": "18098994434693200",
+  "ig_url": "https://www.instagram.com/reel/DhF140JhmJ5/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
