@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 00:09",
+ "updated": "2026-12-20 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -348,7 +348,7 @@
    "fb_plays": 9,
    "fb_likes": 2,
    "fb_comments": 0,
-   "retention": 26.4
+   "retention": 41.1
   },
   {
    "time": "2026-12-03 18:56",
@@ -457,7 +457,7 @@
    "fb_plays": 17,
    "fb_likes": 2,
    "fb_comments": 0,
-   "retention": 12.9
+   "retention": 17.1
   },
   {
    "time": "2026-12-04 18:50",
@@ -786,7 +786,7 @@
    "fb_plays": 14,
    "fb_likes": 0,
    "fb_comments": 0,
-   "retention": 27.1
+   "retention": 16.0
   },
   {
    "time": "2026-12-07 18:49",
@@ -1067,7 +1067,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 52.2
+   "retention": 50.3
   },
   {
    "time": "2026-12-10 15:16",
@@ -1100,7 +1100,7 @@
    "fb_plays": 17,
    "fb_likes": 0,
    "fb_comments": 0,
-   "retention": 4.2
+   "retention": 26.2
   },
   {
    "time": "2026-12-10 18:48",
@@ -1311,7 +1311,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 13,
+   "views": 14,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1637,7 +1637,7 @@
    "fb_plays": 3,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 37.8
+   "retention": 35.7
   },
   {
    "time": "2026-12-15 18:55",
@@ -1713,7 +1713,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 85.2
+   "retention": 75.9
   },
   {
    "time": "2026-12-16 15:18",
@@ -1746,7 +1746,7 @@
    "fb_plays": 43,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 0
+   "retention": 31.5
   },
   {
    "time": "2026-12-16 18:55",
@@ -1822,7 +1822,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 40.5
+   "retention": 40.1
   },
   {
    "time": "2026-12-17 15:23",
@@ -1854,7 +1854,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 67,
    "fb_likes": 1,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 0
   },
   {
    "time": "2026-12-17 18:55",
@@ -1891,7 +1892,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 49.7
   },
   {
    "time": "2026-12-18 07:42",
@@ -1916,7 +1918,7 @@
    "ig_id": "17955743841054659",
    "ig_url": "https://www.instagram.com/reel/DhEpnPNhGes/",
    "stage": "আপলোড হয়েছে",
-   "views": 10,
+   "views": 12,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1928,7 +1930,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 31.9
   },
   {
    "time": "2026-12-18 15:10",
@@ -1954,7 +1957,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1985,7 +1988,7 @@
    "ig_id": "18098994434693200",
    "ig_url": "https://www.instagram.com/reel/DhF140JhmJ5/",
    "stage": "আপলোড হয়েছে",
-   "views": 11,
+   "views": 12,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2086,11 +2089,11 @@
    "ig_id": "18087035870404609",
    "ig_url": "https://www.instagram.com/reel/DhIbTM-qofM/",
    "stage": "আপলোড হয়েছে",
-   "views": 976,
+   "views": 1214,
    "likes": 16,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 203,
+   "fb_plays": 208,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 179,

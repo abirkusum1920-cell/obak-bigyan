@@ -1,56 +1,62 @@
 {
- "updated": "2026-12-20 00:10",
+ "updated": "2026-12-20 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 23,
    "subs_avg": 0.13043478260869565,
-   "views_avg": 17.869565217391305,
+   "views_avg": 18.304347826086957,
    "fb_plays_avg": 102.78260869565217,
    "ig_views_avg": 37.30434782608695,
-   "score": 94.4
+   "score": 94.9
   },
   "রোজকার বিজ্ঞান": {
    "n": 14,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 151.42857142857142,
+   "views_avg": 151.57142857142858,
    "fb_plays_avg": 154.78571428571428,
    "ig_views_avg": 61.285714285714285,
-   "score": 266.6
+   "score": 266.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.1111111111111111,
-   "views_avg": 121.55555555555556,
-   "fb_plays_avg": 105.11111111111111,
+   "views_avg": 152.66666666666666,
+   "fb_plays_avg": 105.66666666666667,
    "ig_views_avg": 23.333333333333332,
-   "score": 191.3
+   "score": 222.7
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 8.666666666666666,
+   "views_avg": 11.333333333333334,
    "fb_plays_avg": 107.66666666666667,
    "ig_views_avg": 39.333333333333336,
-   "score": 82.2
+   "score": 84.8
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 0.0,
+   "views_avg": 8.0,
    "fb_plays_avg": 43.0,
    "ig_views_avg": 0.0,
-   "score": 21.5
+   "score": 29.5
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 7.0,
+   "views_avg": 8.0,
    "fb_plays_avg": 8.0,
    "ig_views_avg": 0.0,
-   "score": 11.0
+   "score": 12.0
   }
  },
  "hooks": [
+  {
+   "hook": "বিদ্যুতের মহাযুদ্ধ!",
+   "mode": "scientist",
+   "retention": 75.93,
+   "views": 18
+  },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
    "mode": "useful",
@@ -85,31 +91,25 @@
    "hook": "মাথায় বিদ্যুৎ চমক?",
    "mode": "wonder",
    "retention": 46.79,
-   "views": 17
+   "views": 18
   },
   {
    "hook": "দাঁতের শিকড় কোথায় গেল?",
    "mode": "useful",
    "retention": 43.81,
-   "views": 15
+   "views": 16
   },
   {
    "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
    "mode": "wonder",
    "retention": 42.62,
-   "views": 122
+   "views": 123
   },
   {
-   "hook": "AI কি মন পড়ছে?",
-   "mode": "useful",
-   "retention": 39.53,
-   "views": 35
-  },
-  {
-   "hook": "মস্তিষ্কের জৈব কম্পিউটার?",
-   "mode": "useful",
-   "retention": 38.27,
-   "views": 66
+   "hook": "ভয়ের স্মৃতি কেন মোছে না?",
+   "mode": "wonder",
+   "retention": 40.06,
+   "views": 15
   }
  ],
  "mode_scores": {
@@ -124,14 +124,19 @@
    "views_avg": 38
   },
   "wonder": {
-   "n": 4,
-   "retention_avg": 40.6,
-   "views_avg": 509
+   "n": 5,
+   "retention_avg": 40.5,
+   "views_avg": 410
   },
   "myth": {
    "n": 2,
-   "retention_avg": 45.5,
-   "views_avg": 48
+   "retention_avg": 44.5,
+   "views_avg": 67
+  },
+  "scientist": {
+   "n": 1,
+   "retention_avg": 75.9,
+   "views_avg": 18
   }
  },
  "shorts_week": [
@@ -142,7 +147,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 46.79,
-   "views": 17
+   "views": 18
   },
   {
    "video_id": "Eez3QV4ZypU",
@@ -160,7 +165,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 42.62,
-   "views": 122
+   "views": 123
   },
   {
    "video_id": "OpmFpdgKGbQ",
@@ -195,8 +200,8 @@
    "title": "এডিসন বনাম টেসলার বিদ্যুৎ যুদ্ধ: আসল সত্যটি কী? | অবাক বিজ্ঞান | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৩",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 85.15,
-   "views": 11
+   "retention": 75.93,
+   "views": 18
   },
   {
    "video_id": "ELN69GwCXXM",
@@ -213,8 +218,8 @@
    "title": "মস্তিষ্কে ভয়ের স্মৃতি কেন মোছে না? অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ১২",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 40.52,
-   "views": 12
+   "retention": 40.06,
+   "views": 15
   },
   {
    "video_id": "z16KL2AY_iY",
@@ -222,8 +227,8 @@
    "title": "একসাথে ০ এবং ১: কোয়ান্টাম কম্পিউটার কীভাবে কাজ করে? | AI-এর অবাক কাণ্ড পর্ব ২২",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 10
+   "retention": 49.72,
+   "views": 9
   },
   {
    "video_id": "PrwodsG3Eng",
@@ -231,8 +236,8 @@
    "title": "খাবার ছাড়াই কুকুরের লালা ঝরার আসল রহস্য কী? | রোজকার বিজ্ঞান পর্ব ১৩",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 10
+   "retention": 31.94,
+   "views": 5
   },
   {
    "video_id": "hXyYz9NaiYs",
@@ -241,7 +246,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 11
+   "views": 12
   },
   {
    "video_id": "2DSJ9fNqEtc",
@@ -259,7 +264,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": null,
-   "views": 976
+   "views": 1214
   }
  ]
 }
