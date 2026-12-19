@@ -1,14 +1,11 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "counts": {
-  "gemini-flash-latest": 11,
+  "gemini-flash-latest": 7,
   "gemini-3.1-flash-tts-preview": 9,
-  "gemini-2.5-flash-preview-tts": 3,
-  "gemini-3.5-flash": 2
+  "gemini-2.5-flash-preview-tts": 4
  },
- "hit": {
-  "gemini-flash-latest": true
- },
+ "hit": {},
  "limits_learned": {
   "gemini-flash-latest": 10,
   "gemini-3.5-flash": 4,

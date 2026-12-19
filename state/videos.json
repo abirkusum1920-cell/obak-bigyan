@@ -1408,5 +1408,30 @@
   "ig_url": "",
   "ig_note": "Instagram-এ পোস্ট হয়নি: Reel আপলোড ব্যর্থ (400): {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-19 15:21",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "স্বর্গে কয়েক মিনিট, পৃথিবীতে লক্ষ বছর: কীভাবে সম্ভব? টাইম ডাইলেশন",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 7,
+  "topic": "কয়েক মুহূর্তেই পৃথিবীতে যুগ পার: পুরাণের সময় ভ্রমণের গল্প বনাম আইনস্টাইনের টাইম ডাইলেশন",
+  "seconds": 903.9,
+  "release": "video-20261219-151958",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50466324828",
+  "video_id": "oI2TgRYHask",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2235705793957549",
+  "fb_url": "https://www.facebook.com/reel/2235705793957549/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "কয়েক মুহূর্তেই পার ২৭ যুগ?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
