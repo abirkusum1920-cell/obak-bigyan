@@ -1383,5 +1383,30 @@
   "ig_id": "18098994434693200",
   "ig_url": "https://www.instagram.com/reel/DhF140JhmJ5/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-19 07:36",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কুকুরের রস বিক্রি করে কীভাবে ল্যাব চালাতেন বিজ্ঞানী পাভলভ? | রোজকার বিজ্ঞান পর্ব ১৪",
+  "series": "রোজকার বিজ্ঞান",
+  "episode": 14,
+  "topic": "পাভলভের ল্যাবে কুকুরের গ্যাস্ট্রিক জুস বিক্রি করে কীভাবে ল্যাব চলত",
+  "seconds": 57.3,
+  "release": "video-20261219-073255",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50426574787",
+  "video_id": "2DSJ9fNqEtc",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2013817796258644",
+  "fb_url": "https://www.facebook.com/reel/2013817796258644/",
+  "voice": "Gemini Charon",
+  "mode": "wonder",
+  "hook": "কুকুরের রসে ল্যাব?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "Instagram-এ পোস্ট হয়নি: Reel আপলোড ব্যর্থ (400): {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+  "stage": "আপলোড হয়েছে"
  }
 ]
