@@ -1433,5 +1433,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-19 18:54",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "প্রাচীন উড়ন্ত রথ কি সত্যি উড়তে পারত? | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৮",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 8,
+  "topic": "প্রাচীন উড়ন্ত রথের বর্ণনা বনাম আধুনিক বিমান চালনা",
+  "seconds": 58.6,
+  "release": "video-20261219-185112",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50488390201",
+  "video_id": "a1BL5NeUblk",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1199311575928199",
+  "fb_url": "https://www.facebook.com/reel/1199311575928199/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "প্রাচীন বিমান কি উড়ত?",
+  "ig_id": "18087035870404609",
+  "ig_url": "https://www.instagram.com/reel/DhIbTM-qofM/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
