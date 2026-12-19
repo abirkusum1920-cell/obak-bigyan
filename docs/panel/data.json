@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19 07:36",
+ "updated": "2026-12-19 09:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 51,
+ "replied_comments": 52,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
@@ -341,7 +341,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 9,
+   "views": 10,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2027,7 +2027,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 184,
    "fb_likes": 0,
    "fb_comments": 0
   }
