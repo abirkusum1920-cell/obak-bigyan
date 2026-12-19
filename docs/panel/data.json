@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-19 15:22",
+ "updated": "2026-12-19 18:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
- "replied_comments": 52,
+ "replied_comments": 53,
  "channel": {
   "id": "UCCUjUkCXsOb21FwyIpNB32w",
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "4231",
-  "videos": "50"
+  "videos": "51"
  },
  "runs": [
   {
@@ -450,7 +450,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 17,
+   "views": 19,
    "likes": 4,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1916,7 +1916,7 @@
    "ig_id": "17955743841054659",
    "ig_url": "https://www.instagram.com/reel/DhEpnPNhGes/",
    "stage": "আপলোড হয়েছে",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2027,7 +2027,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 214,
+   "fb_plays": 215,
    "fb_likes": 0,
    "fb_comments": 0
   },
