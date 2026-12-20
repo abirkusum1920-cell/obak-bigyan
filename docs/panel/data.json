@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 18:09",
+ "updated": "2026-12-20 18:54",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "5504",
-  "videos": "54"
+  "videos": "55"
  },
  "runs": [
   {
@@ -1988,7 +1988,7 @@
    "ig_id": "18098994434693200",
    "ig_url": "https://www.instagram.com/reel/DhF140JhmJ5/",
    "stage": "আপলোড হয়েছে",
-   "views": 15,
+   "views": 16,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2096,7 +2096,7 @@
    "fb_plays": 214,
    "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 183,
+   "ig_views": 185,
    "ig_reach": 162,
    "ig_likes": 6,
    "ig_comments": 0,
@@ -2168,9 +2168,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 151,
+   "fb_plays": 152,
    "fb_likes": 1,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-20 18:53",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কিউবিট কি একই সাথে ০ ও ১ হতে পারে? কোয়ান্টাম সুপারপজিশন | AI-এর অবাক কাণ্ড পর্ব ২৫",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 25,
+   "topic": "কোয়ান্টাম কম্পিউটারের সুপারপজিশন নীতি",
+   "seconds": 56.8,
+   "release": "video-20261220-185056",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50626232548",
+   "video_id": "GQRr4DaeiQ0",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2736397626846727",
+   "fb_url": "https://www.facebook.com/reel/2736397626846727/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "সুপারপজিশন কী?",
+   "ig_id": "18147204091714673",
+   "ig_url": "https://www.instagram.com/reel/DhK_9nhRu7i/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -2183,16 +2220,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 3,
-  "posts": 38
+  "posts": 39
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 11,
-    "pct": 73,
+    "pct": 82,
     "hit": false,
     "learned": true
    },
@@ -2217,27 +2254,27 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 6,
-    "limit": 11,
-    "pct": 55,
-    "hit": false,
+    "used": 7,
+    "limit": 7,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 1,
+    "used": 2,
     "limit": 4,
-    "pct": 25,
+    "pct": 50,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 0,
+    "used": 2,
     "limit": 20,
-    "pct": 0,
+    "pct": 10,
     "hit": false,
     "learned": false
    },
