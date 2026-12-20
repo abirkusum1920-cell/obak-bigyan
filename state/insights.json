@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-21 00:36",
+ "updated": "2026-12-21 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 25,
    "subs_avg": 0.12,
-   "views_avg": 20.4,
-   "fb_plays_avg": 104.08,
+   "views_avg": 21.92,
+   "fb_plays_avg": 104.12,
    "ig_views_avg": 34.52,
-   "score": 95.7
+   "score": 97.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 15,
    "subs_avg": 0.13333333333333333,
-   "views_avg": 144.6,
+   "views_avg": 144.66666666666666,
    "fb_plays_avg": 145.8,
    "ig_views_avg": 57.266666666666666,
-   "score": 252.8
+   "score": 252.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.1111111111111111,
-   "views_avg": 155.22222222222223,
+   "views_avg": 158.22222222222223,
    "fb_plays_avg": 106.44444444444444,
    "ig_views_avg": 24.0,
-   "score": 226.0
+   "score": 229.0
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 11.333333333333334,
+   "views_avg": 13.0,
    "fb_plays_avg": 107.66666666666667,
    "ig_views_avg": 39.333333333333336,
-   "score": 84.8
+   "score": 86.5
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 8.0,
+   "views_avg": 16.0,
    "fb_plays_avg": 43.0,
    "ig_views_avg": 0.0,
-   "score": 29.5
+   "score": 37.5
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 10.0,
+   "views_avg": 0.0,
    "fb_plays_avg": 8.0,
    "ig_views_avg": 0.0,
-   "score": 14.0
+   "score": 4.0
   }
  },
  "hooks": [
@@ -73,7 +73,7 @@
    "hook": "স্নায়ু ছাড়াই রোবট হাত!",
    "mode": "useful",
    "retention": 52.92,
-   "views": 22
+   "views": 23
   },
   {
    "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
@@ -84,8 +84,8 @@
   {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
-   "retention": 50.33,
-   "views": 1000
+   "retention": 50.54,
+   "views": 1002
   },
   {
    "hook": "মাথায় বিদ্যুৎ চমক?",
@@ -119,19 +119,19 @@
    "views_avg": 372
   },
   "useful": {
-   "n": 9,
-   "retention_avg": 40.9,
-   "views_avg": 38
+   "n": 10,
+   "retention_avg": 40.3,
+   "views_avg": 36
   },
   "wonder": {
-   "n": 5,
-   "retention_avg": 40.5,
-   "views_avg": 410
+   "n": 6,
+   "retention_avg": 39.2,
+   "views_avg": 345
   },
   "myth": {
    "n": 2,
-   "retention_avg": 42.9,
-   "views_avg": 67
+   "retention_avg": 42.1,
+   "views_avg": 69
   },
   "scientist": {
    "n": 1,
@@ -155,8 +155,8 @@
    "title": "জীবন্ত মস্তিষ্ক জুড়ে আস্ত কম্পিউটার? | জৈব কম্পিউটারের রহস্য | AI-এর অবাক কাণ্ড পর্ব ১৮",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 38.27,
-   "views": 66
+   "retention": 39.97,
+   "views": 69
   },
   {
    "video_id": "Qe-noa-Vo7s",
@@ -227,8 +227,8 @@
    "title": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট কীভাবে কাজ করে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৩",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 18
+   "retention": 76.73,
+   "views": 8
   },
   {
    "video_id": "2DSJ9fNqEtc",
@@ -236,8 +236,8 @@
    "title": "কুকুরের রস বিক্রি করে কীভাবে ল্যাব চালাতেন বিজ্ঞানী পাভলভ? | রোজকার বিজ্ঞান পর্ব ১৪",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 2
+   "retention": 0,
+   "views": 0
   },
   {
    "video_id": "a1BL5NeUblk",
@@ -255,7 +255,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 48
+   "views": 49
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -264,7 +264,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 84
+   "views": 103
   }
  ]
 }
