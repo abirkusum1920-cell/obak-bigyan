@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-21 18:10",
+ "updated": "2026-12-21 19:02",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
-   "n": 25,
-   "subs_avg": 0.12,
-   "views_avg": 21.92,
-   "fb_plays_avg": 104.32,
-   "ig_views_avg": 34.76,
-   "score": 97.5
+   "n": 26,
+   "subs_avg": 0.11538461538461539,
+   "views_avg": 21.076923076923077,
+   "fb_plays_avg": 100.3076923076923,
+   "ig_views_avg": 33.42307692307692,
+   "score": 93.7
   },
   "রোজকার বিজ্ঞান": {
    "n": 16,
    "subs_avg": 0.125,
-   "views_avg": 143.8125,
-   "fb_plays_avg": 147.9375,
+   "views_avg": 143.75,
+   "fb_plays_avg": 148.6875,
    "ig_views_avg": 61.375,
-   "score": 254.7
+   "score": 255.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.1111111111111111,
-   "views_avg": 160.77777777777777,
+   "views_avg": 160.44444444444446,
    "fb_plays_avg": 106.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 231.7
+   "score": 231.3
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
@@ -255,7 +255,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 56
+   "views": 55
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -274,6 +274,15 @@
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
    "views": 124
+  },
+  {
+   "video_id": "3fPZKB5wdAs",
+   "topic": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্টের রহস্য",
+   "title": "মহাবিশ্বের কণার অদৃশ্য টান ও কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট | AI-এর অবাক কাণ্ড পর্ব ২৬",
+   "mode": "useful",
+   "series": "AI-এর অবাক কাণ্ড",
+   "retention": null,
+   "views": 0
   }
  ]
 }

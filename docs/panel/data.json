@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 18:09",
+ "updated": "2026-12-21 19:00",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "12",
   "views": "5726",
-  "videos": "56"
+  "videos": "57"
  },
  "runs": [
   {
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 61,
+   "views": 58,
    "likes": 2,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2129,7 +2129,7 @@
    "ig_id": "17949370689379434",
    "ig_url": "https://www.instagram.com/reel/DhJyscBsWje/",
    "stage": "আপলোড হয়েছে",
-   "views": 56,
+   "views": 55,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2239,7 +2239,7 @@
    "likes": 3,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 179,
+   "fb_plays": 191,
    "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 123,
@@ -2273,6 +2273,43 @@
    "ig_url": "",
    "stage": "তৈরি ব্যর্থ",
    "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 10999 (char 10998)"
+  },
+  {
+   "time": "2026-12-21 19:00",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "মহাবিশ্বের কণার অদৃশ্য টান ও কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট | AI-এর অবাক কাণ্ড পর্ব ২৬",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 26,
+   "topic": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্টের রহস্য",
+   "seconds": 58.5,
+   "release": "video-20261221-185653",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50802466020",
+   "video_id": "3fPZKB5wdAs",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1993871808242548",
+   "fb_url": "https://www.facebook.com/reel/1993871808242548/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "অদৃশ্য কোয়ান্টাম টান!",
+   "ig_id": "18234768319329881",
+   "ig_url": "https://www.instagram.com/reel/DhNlbujBUBN/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -2285,16 +2322,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 3,
-  "posts": 40
+  "posts": 41
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 1,
     "limit": 11,
-    "pct": 0,
+    "pct": 9,
     "hit": false,
     "learned": true
    },
@@ -2321,8 +2358,8 @@
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 0,
     "limit": 7,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
@@ -2337,18 +2374,18 @@
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 3,
+    "used": 6,
     "limit": 20,
-    "pct": 15,
+    "pct": 30,
     "hit": false,
     "learned": false
    },
    {
     "model": "gemini-3.5-flash-lite",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash-lite (ব্যাকআপ ৩)",
-    "used": 1,
+    "used": 2,
     "limit": 20,
-    "pct": 5,
+    "pct": 10,
     "hit": false,
     "learned": false
    }
