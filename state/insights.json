@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-22 00:11",
+ "updated": "2026-12-22 03:20",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 26,
    "subs_avg": 0.11538461538461539,
-   "views_avg": 26.807692307692307,
+   "views_avg": 28.884615384615383,
    "fb_plays_avg": 108.1923076923077,
-   "ig_views_avg": 36.69230769230769,
-   "score": 105.0
+   "ig_views_avg": 37.92307692307692,
+   "score": 107.7
   },
   "রোজকার বিজ্ঞান": {
    "n": 16,
    "subs_avg": 0.125,
-   "views_avg": 144.4375,
+   "views_avg": 143.4375,
    "fb_plays_avg": 149.0625,
    "ig_views_avg": 61.4375,
-   "score": 255.9
+   "score": 254.9
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.1111111111111111,
-   "views_avg": 162.44444444444446,
+   "views_avg": 154.33333333333334,
    "fb_plays_avg": 106.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 233.3
+   "score": 225.2
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 13.0,
+   "views_avg": 14.666666666666666,
    "fb_plays_avg": 107.66666666666667,
    "ig_views_avg": 39.333333333333336,
-   "score": 86.5
+   "score": 88.2
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 16.0,
+   "views_avg": 25.0,
    "fb_plays_avg": 43.0,
    "ig_views_avg": 0.0,
-   "score": 37.5
+   "score": 46.5
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 0.0,
+   "views_avg": 8.0,
    "fb_plays_avg": 8.0,
    "ig_views_avg": 0.0,
-   "score": 4.0
+   "score": 12.0
   }
  },
  "hooks": [
@@ -55,7 +55,7 @@
    "hook": "বিদ্যুতের মহাযুদ্ধ!",
    "mode": "scientist",
    "retention": 75.93,
-   "views": 18
+   "views": 19
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -85,7 +85,19 @@
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
    "retention": 50.54,
-   "views": 1002
+   "views": 1003
+  },
+  {
+   "hook": "কণার অদৃশ্য টান?",
+   "mode": "useful",
+   "retention": 50.34,
+   "views": 15
+  },
+  {
+   "hook": "প্রাচীন বিমান কি উড়ত?",
+   "mode": "myth",
+   "retention": 47.53,
+   "views": 1214
   },
   {
    "hook": "মাথায় বিদ্যুৎ চমক?",
@@ -94,22 +106,10 @@
    "views": 18
   },
   {
-   "hook": "দাঁতের শিকড় কোথায় গেল?",
-   "mode": "useful",
-   "retention": 43.81,
-   "views": 16
-  },
-  {
    "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
    "mode": "wonder",
-   "retention": 42.62,
-   "views": 123
-  },
-  {
-   "hook": "ভয়ের স্মৃতি কেন মোছে না?",
-   "mode": "wonder",
-   "retention": 40.06,
-   "views": 15
+   "retention": 45.16,
+   "views": 124
   }
  ],
  "mode_scores": {
@@ -119,24 +119,24 @@
    "views_avg": 372
   },
   "useful": {
-   "n": 10,
-   "retention_avg": 40.3,
-   "views_avg": 36
-  },
-  "wonder": {
-   "n": 6,
-   "retention_avg": 39.2,
-   "views_avg": 345
-  },
-  "myth": {
-   "n": 2,
-   "retention_avg": 42.1,
-   "views_avg": 69
+   "n": 11,
+   "retention_avg": 41.7,
+   "views_avg": 35
   },
   "scientist": {
-   "n": 1,
-   "retention_avg": 75.9,
-   "views_avg": 18
+   "n": 2,
+   "retention_avg": 53.1,
+   "views_avg": 17
+  },
+  "wonder": {
+   "n": 7,
+   "retention_avg": 36.4,
+   "views_avg": 301
+  },
+  "myth": {
+   "n": 3,
+   "retention_avg": 44.9,
+   "views_avg": 451
   }
  },
  "shorts_week": [
@@ -165,7 +165,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": 75.93,
-   "views": 18
+   "views": 19
   },
   {
    "video_id": "ELN69GwCXXM",
@@ -174,7 +174,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 34.47,
-   "views": 47
+   "views": 48
   },
   {
    "video_id": "C-pcn-A_y4w",
@@ -182,8 +182,8 @@
    "title": "মস্তিষ্কে ভয়ের স্মৃতি কেন মোছে না? অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ১২",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 40.06,
-   "views": 15
+   "retention": 37.25,
+   "views": 16
   },
   {
    "video_id": "z16KL2AY_iY",
@@ -191,8 +191,8 @@
    "title": "একসাথে ০ এবং ১: কোয়ান্টাম কম্পিউটার কীভাবে কাজ করে? | AI-এর অবাক কাণ্ড পর্ব ২২",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 49.72,
-   "views": 9
+   "retention": 53.36,
+   "views": 10
   },
   {
    "video_id": "PrwodsG3Eng",
@@ -200,8 +200,8 @@
    "title": "খাবার ছাড়াই কুকুরের লালা ঝরার আসল রহস্য কী? | রোজকার বিজ্ঞান পর্ব ১৩",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 31.94,
-   "views": 5
+   "retention": 33.02,
+   "views": 14
   },
   {
    "video_id": "hXyYz9NaiYs",
@@ -209,8 +209,8 @@
    "title": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট কীভাবে কাজ করে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৩",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 76.73,
-   "views": 8
+   "retention": 50.34,
+   "views": 15
   },
   {
    "video_id": "2DSJ9fNqEtc",
@@ -218,8 +218,8 @@
    "title": "কুকুরের রস বিক্রি করে কীভাবে ল্যাব চালাতেন বিজ্ঞানী পাভলভ? | রোজকার বিজ্ঞান পর্ব ১৪",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 0,
-   "views": 0
+   "retention": 52.93,
+   "views": 2
   },
   {
    "video_id": "a1BL5NeUblk",
@@ -227,8 +227,8 @@
    "title": "প্রাচীন উড়ন্ত রথ কি সত্যি উড়তে পারত? | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৮",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": null,
-   "views": 1215
+   "retention": 47.53,
+   "views": 1214
   },
   {
    "video_id": "MXcCzQwVfms",
@@ -236,8 +236,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক চুরির আসল রহস্য | Albert Einstein Brain | রোজকার বিজ্ঞান পর্ব ১৫",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 61
+   "retention": 28.03,
+   "views": 28
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -246,7 +246,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 101
+   "views": 109
   },
   {
    "video_id": "6Ots4V3y0D8",
@@ -255,7 +255,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 129
+   "views": 132
   },
   {
    "video_id": "3fPZKB5wdAs",
@@ -264,7 +264,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 151
+   "views": 183
   }
  ]
 }
