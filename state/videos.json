@@ -1579,5 +1579,29 @@
   "ig_url": "",
   "stage": "তৈরি ব্যর্থ",
   "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 10999 (char 10998)"
+ },
+ {
+  "time": "2026-12-21 19:00",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "মহাবিশ্বের কণার অদৃশ্য টান ও কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট | AI-এর অবাক কাণ্ড পর্ব ২৬",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 26,
+  "topic": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্টের রহস্য",
+  "seconds": 58.5,
+  "release": "video-20261221-185653",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/50802466020",
+  "video_id": "3fPZKB5wdAs",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1993871808242548",
+  "fb_url": "https://www.facebook.com/reel/1993871808242548/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "অদৃশ্য কোয়ান্টাম টান!",
+  "ig_id": "18234768319329881",
+  "ig_url": "https://www.instagram.com/reel/DhNlbujBUBN/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
