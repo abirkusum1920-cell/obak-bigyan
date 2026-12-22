@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-22 12:10",
+ "updated": "2026-12-22 15:06",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 26,
    "subs_avg": 0.11538461538461539,
-   "views_avg": 29.03846153846154,
+   "views_avg": 29.23076923076923,
    "fb_plays_avg": 108.23076923076923,
    "ig_views_avg": 38.0,
-   "score": 107.9
+   "score": 108.1
   },
   "রোজকার বিজ্ঞান": {
    "n": 17,
    "subs_avg": 0.11764705882352941,
-   "views_avg": 136.47058823529412,
-   "fb_plays_avg": 143.88235294117646,
-   "ig_views_avg": 60.76470588235294,
-   "score": 244.7
+   "views_avg": 136.52941176470588,
+   "fb_plays_avg": 146.64705882352942,
+   "ig_views_avg": 62.05882352941177,
+   "score": 246.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
@@ -246,7 +246,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 110
+   "views": 114
   },
   {
    "video_id": "6Ots4V3y0D8",
@@ -255,7 +255,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 135
+   "views": 136
   },
   {
    "video_id": "3fPZKB5wdAs",
