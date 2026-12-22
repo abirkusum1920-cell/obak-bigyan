@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-23 00:10",
+ "updated": "2026-12-23 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 26,
    "subs_avg": 0.11538461538461539,
-   "views_avg": 29.26923076923077,
-   "fb_plays_avg": 108.92307692307692,
+   "views_avg": 29.115384615384617,
+   "fb_plays_avg": 109.1923076923077,
    "ig_views_avg": 38.0,
    "score": 108.5
   },
   "রোজকার বিজ্ঞান": {
    "n": 17,
    "subs_avg": 0.11764705882352941,
-   "views_avg": 137.05882352941177,
-   "fb_plays_avg": 153.47058823529412,
-   "ig_views_avg": 63.529411764705884,
-   "score": 251.4
+   "views_avg": 137.52941176470588,
+   "fb_plays_avg": 153.7058823529412,
+   "ig_views_avg": 63.88235294117647,
+   "score": 252.2
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.1111111111111111,
-   "views_avg": 154.33333333333334,
-   "fb_plays_avg": 107.44444444444444,
+   "views_avg": 160.66666666666666,
+   "fb_plays_avg": 107.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 225.7
+   "score": 232.1
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 3,
    "subs_avg": 0.0,
-   "views_avg": 14.666666666666666,
-   "fb_plays_avg": 108.0,
+   "views_avg": 16.333333333333332,
+   "fb_plays_avg": 108.33333333333333,
    "ig_views_avg": 39.333333333333336,
-   "score": 88.3
+   "score": 90.2
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 25.0,
+   "views_avg": 26.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 47.0
+   "score": 48.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 8.0,
+   "views_avg": 12.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 13.0
+   "score": 17.0
   }
  },
  "hooks": [
@@ -58,10 +58,16 @@
    "views": 19
   },
   {
+   "hook": "কণার অদৃশ্য টান?",
+   "mode": "useful",
+   "retention": 56.76,
+   "views": 18
+  },
+  {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
    "mode": "useful",
-   "retention": 54.67999999999999,
-   "views": 83
+   "retention": 53.59,
+   "views": 85
   },
   {
    "hook": "ব্রহ্মাস্ত্রের প্রাচীন বিবরণ",
@@ -82,34 +88,28 @@
    "views": 15
   },
   {
+   "hook": "নিউটন কি জাদুকর ছিলেন?",
+   "mode": "wonder",
+   "retention": 51.86999999999999,
+   "views": 122
+  },
+  {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
    "retention": 50.54,
    "views": 1003
   },
   {
-   "hook": "কণার অদৃশ্য টান?",
-   "mode": "useful",
-   "retention": 50.34,
-   "views": 15
-  },
-  {
    "hook": "প্রাচীন বিমান কি উড়ত?",
    "mode": "myth",
-   "retention": 47.53,
-   "views": 1214
+   "retention": 47.49,
+   "views": 1215
   },
   {
    "hook": "মাথায় বিদ্যুৎ চমক?",
    "mode": "wonder",
    "retention": 46.79,
    "views": 18
-  },
-  {
-   "hook": "মস্তিষ্ক ছাড়াই স্পন্দন?",
-   "mode": "wonder",
-   "retention": 45.16,
-   "views": 124
   }
  ],
  "mode_scores": {
@@ -119,24 +119,24 @@
    "views_avg": 372
   },
   "useful": {
-   "n": 11,
-   "retention_avg": 41.7,
-   "views_avg": 35
+   "n": 12,
+   "retention_avg": 41.1,
+   "views_avg": 41
   },
   "scientist": {
    "n": 2,
    "retention_avg": 53.1,
-   "views_avg": 17
+   "views_avg": 19
   },
   "wonder": {
-   "n": 7,
-   "retention_avg": 36.4,
-   "views_avg": 301
+   "n": 8,
+   "retention_avg": 39.7,
+   "views_avg": 281
   },
   "myth": {
-   "n": 3,
-   "retention_avg": 44.9,
-   "views_avg": 451
+   "n": 5,
+   "retention_avg": 38.0,
+   "views_avg": 284
   }
  },
  "shorts_week": [
@@ -174,7 +174,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 53.36,
-   "views": 10
+   "views": 11
   },
   {
    "video_id": "PrwodsG3Eng",
@@ -191,8 +191,8 @@
    "title": "কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট কীভাবে কাজ করে? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৩",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 50.34,
-   "views": 15
+   "retention": 56.76,
+   "views": 18
   },
   {
    "video_id": "2DSJ9fNqEtc",
@@ -209,8 +209,8 @@
    "title": "প্রাচীন উড়ন্ত রথ কি সত্যি উড়তে পারত? | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৮",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 47.53,
-   "views": 1214
+   "retention": 47.49,
+   "views": 1215
   },
   {
    "video_id": "MXcCzQwVfms",
@@ -218,8 +218,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক চুরির আসল রহস্য | Albert Einstein Brain | রোজকার বিজ্ঞান পর্ব ১৫",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 28.03,
-   "views": 28
+   "retention": 40.12,
+   "views": 50
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -227,8 +227,8 @@
    "title": "কিউবিট কি একই সাথে ০ ও ১ হতে পারে? কোয়ান্টাম সুপারপজিশন | AI-এর অবাক কাণ্ড পর্ব ২৫",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 116
+   "retention": 29.24,
+   "views": 103
   },
   {
    "video_id": "6Ots4V3y0D8",
@@ -236,8 +236,8 @@
    "title": "আইজ্যাক নিউটনের গোপন আলকেমি ডায়েরি | বিজ্ঞানের শেষ জাদুকর? | রোজকার বিজ্ঞান পর্ব ১৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 136
+   "retention": 51.86999999999999,
+   "views": 122
   },
   {
    "video_id": "3fPZKB5wdAs",
