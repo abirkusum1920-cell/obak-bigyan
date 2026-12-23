@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 18:09",
+ "updated": "2026-12-23 18:54",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "18",
   "views": "6789",
-  "videos": "59"
+  "videos": "60"
  },
  "runs": [
   {
@@ -2465,6 +2465,43 @@
    "ig_url": "",
    "stage": "তৈরি ব্যর্থ",
    "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Expecting ':' delimiter: line 236 column 5 (char 9064)"
+  },
+  {
+   "time": "2026-12-23 18:54",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কোয়ান্টাম কম্পিউটারের সীমাবদ্ধতা ও ধীরগতি | AI-এর অবাক কাণ্ড পর্ব ২৭",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 27,
+   "topic": "কোয়ান্টাম কম্পিউটারের অদ্ভুত ক্ষমতা",
+   "seconds": 46.8,
+   "release": "video-20261223-185132",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51334258927",
+   "video_id": "Fod9wVP-Dhs",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1885407359464396",
+   "fb_url": "https://www.facebook.com/reel/1885407359464396/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "সব গণনায় দ্রুত নয়!",
+   "ig_id": "17896376955454630",
+   "ig_url": "https://www.instagram.com/reel/DhSuaHBw963/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -2477,16 +2514,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 43
+  "posts": 44
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 0,
+    "used": 1,
     "limit": 11,
-    "pct": 0,
+    "pct": 9,
     "hit": false,
     "learned": true
    },
@@ -2512,35 +2549,35 @@
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
     "used": 1,
-    "limit": 4,
-    "pct": 25,
-    "hit": false,
+    "limit": 1,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 2,
     "limit": 2,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 4,
+    "used": 5,
     "limit": 20,
-    "pct": 20,
+    "pct": 25,
     "hit": false,
     "learned": false
    },
    {
     "model": "gemini-3.5-flash-lite",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash-lite (ব্যাকআপ ৩)",
-    "used": 2,
+    "used": 3,
     "limit": 20,
-    "pct": 10,
+    "pct": 15,
     "hit": false,
     "learned": false
    }
