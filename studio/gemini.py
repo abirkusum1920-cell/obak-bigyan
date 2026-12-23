@@ -14,6 +14,17 @@ class GeminiError(RuntimeError):
     pass
 
 
+# Google-এর সার্ভারে ভিড় (503) থাকলে কতক্ষণ পরে পরে আবার চেষ্টা (সেকেন্ড)।
+# খালি = অপেক্ষা নয়; ভিডিও বানানোর সময় main.py এটা চালু করে।
+BUSY_WAITS = []
+BUSY_BUDGET = 3600  # এক রানে সব মিলিয়ে সর্বোচ্চ অপেক্ষা
+_waited = 0
+
+
+def _is_busy(e):
+    return isinstance(e, requests.RequestException) or bool(re.search(r"HTTP 5\d\d", str(e)))
+
+
 def _call(model, body, timeout=240):
     # নতুন "AQ." আর পুরোনো "AIza" দুই ধরনের চাবিই হেডারে পাঠানো হয়
     r = requests.post(API.format(model=model), headers={"x-goog-api-key": config.GEMINI_API_KEY},
@@ -43,28 +54,41 @@ def generate(prompt, *, json_mode=False, search=False, temperature=0.8, retries=
         body["generationConfig"]["responseMimeType"] = "application/json"
     if search:
         body["tools"] = [{"google_search": {}}]
+    global _waited
     last = None
-    for model in config.GEMINI_MODELS:
-        for attempt in range(retries + 1):
-            try:
-                text, cand = _call(model, body)
-                sources = []
-                gm = cand.get("groundingMetadata") or {}
-                for ch in gm.get("groundingChunks", []) or []:
-                    web = ch.get("web") or {}
-                    if web.get("uri"):
-                        sources.append((web.get("title", ""), web["uri"]))
-                print(f"  [Gemini] {model} ✓")
-                return text, sources
-            except (GeminiError, requests.RequestException) as e:
-                last = e
-                print(f"  [Gemini] {model} চেষ্টা {attempt + 1} ব্যর্থ: {e}")
-                msg = str(e)
-                if "HTTP 5" in msg or ("HTTP 429" in msg and not search):
-                    time.sleep(10 * (attempt + 1))
-                    continue
-                break  # 404 বা খোঁজের সীমা শেষ হলে সরাসরি পরের মডেল
-    raise GeminiError(f"সব মডেল ব্যর্থ: {last}")
+    # খোঁজ (search) না পেলে Wikipedia দিয়ে কাজ চলে, তাই সেখানে অপেক্ষা নয়
+    waits = [] if search else list(BUSY_WAITS)
+    while True:
+        busy = False
+        for model in config.GEMINI_MODELS:
+            for attempt in range(retries + 1):
+                try:
+                    text, cand = _call(model, body)
+                    sources = []
+                    gm = cand.get("groundingMetadata") or {}
+                    for ch in gm.get("groundingChunks", []) or []:
+                        web = ch.get("web") or {}
+                        if web.get("uri"):
+                            sources.append((web.get("title", ""), web["uri"]))
+                    print(f"  [Gemini] {model} ✓")
+                    return text, sources
+                except (GeminiError, requests.RequestException) as e:
+                    last = e
+                    busy = busy or _is_busy(e)
+                    print(f"  [Gemini] {model} চেষ্টা {attempt + 1} ব্যর্থ: {e}")
+                    msg = str(e)
+                    if "HTTP 5" in msg or ("HTTP 429" in msg and not search):
+                        time.sleep(10 * (attempt + 1))
+                        continue
+                    break  # 404 বা খোঁজের সীমা শেষ হলে সরাসরি পরের মডেল
+        if not busy or not waits or _waited + waits[0] > BUSY_BUDGET:
+            break
+        pause = waits.pop(0)
+        _waited += pause
+        print(f"  [Gemini] Google সার্ভারে ভিড় — {pause // 60} মিনিট পরে আবার চেষ্টা", flush=True)
+        time.sleep(pause)
+    kind = "Google সার্ভারে ভিড় — " if busy else ""
+    raise GeminiError(f"সব মডেল ব্যর্থ: {kind}{last}")
 
 
 def parse_json(text):

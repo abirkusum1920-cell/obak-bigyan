@@ -46,8 +46,12 @@ def reason_from(log_text):
     if "Traceback (most recent call last)" in tail:
         last = [l.strip() for l in tail.split("Traceback (most recent call last)")[-1].splitlines() if l.strip()]
         err = next((l for l in reversed(last) if "Error" in l or "Exception" in l), last[-1] if last else "")
-        if "RESOURCE_EXHAUSTED" in err or "সব মডেল ব্যর্থ" in err:
+        if "ভিড়" in err or "HTTP 503" in err or "high demand" in err:
+            return "Google সার্ভারে খুব ভিড় ছিল"
+        if "RESOURCE_EXHAUSTED" in err or "HTTP 429" in err:
             return "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+        if "সব মডেল ব্যর্থ" in err:
+            return "Gemini সাড়া দেয়নি: " + err[:160]
         return "কোডে সমস্যা: " + err[:160]
     for needle, bn in REASONS:
         if needle in tail:

@@ -13,7 +13,7 @@ import sys
 import traceback
 from pathlib import Path
 
-from . import config, music, render, tts, visuals
+from . import config, gemini, music, render, tts, visuals
 
 STATE = config.ROOT / "state" / "used_topics.json"
 TOPICS = config.ROOT / "topics.json"
@@ -462,6 +462,7 @@ def main():
     ap.add_argument("--dry", action="store_true", help="ইন্টারনেট ছাড়া পরীক্ষা")
     ap.add_argument("--script", default="", help="তৈরি করা স্ক্রিপ্টের JSON (বিশেষ ভিডিও)")
     a = ap.parse_args()
+    gemini.BUSY_WAITS = [300, 600, 900]  # ভিড় থাকলে ৫, ১০, ১৫ মিনিট পরে আবার
     try:
         produce(a.kind, a.category, a.topic, a.voice, a.dry, a.script)
     except Exception:
