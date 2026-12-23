@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 12:09",
+ "updated": "2026-12-23 15:02",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,7 +9,7 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "18",
-  "views": "6453",
+  "views": "6789",
   "videos": "59"
  },
  "runs": [
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 677,
+   "views": 679,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2427,19 +2427,44 @@
    "ig_id": "18122820896081766",
    "ig_url": "https://www.instagram.com/reel/DhRhOZGAEhB/",
    "stage": "আপলোড হয়েছে",
-   "views": 13,
+   "views": 20,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 34,
-   "fb_likes": 0,
+   "fb_plays": 37,
+   "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 24,
-   "ig_reach": 22,
+   "ig_views": 28,
+   "ig_reach": 24,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
+  },
+  {
+   "time": "2026-12-23 15:01",
+   "trigger": "নিজে থেকে",
+   "kind": "long",
+   "title": "",
+   "series": "",
+   "episode": null,
+   "topic": "",
+   "seconds": null,
+   "release": "",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51288692670",
+   "video_id": "",
+   "asked_privacy": "",
+   "privacy": "",
+   "upload_paused": false,
+   "fb_id": "",
+   "fb_url": "",
+   "voice": "",
+   "mode": "",
+   "hook": "",
+   "ig_id": "",
+   "ig_url": "",
+   "stage": "তৈরি ব্যর্থ",
+   "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Expecting ':' delimiter: line 236 column 5 (char 9064)"
   }
  ],
  "yt_ok": true,
@@ -2461,16 +2486,16 @@
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 0,
     "limit": 11,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 1,
+    "used": 0,
     "limit": 4,
-    "pct": 25,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -2486,41 +2511,41 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 4,
+    "used": 1,
     "limit": 4,
-    "pct": 100,
-    "hit": true,
+    "pct": 25,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 2,
+    "used": 0,
     "limit": 2,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 6,
+    "used": 4,
     "limit": 20,
-    "pct": 30,
+    "pct": 20,
     "hit": false,
     "learned": false
    },
    {
     "model": "gemini-3.5-flash-lite",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash-lite (ব্যাকআপ ৩)",
-    "used": 0,
+    "used": 2,
     "limit": 20,
-    "pct": 0,
+    "pct": 10,
     "hit": false,
     "learned": false
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-22"
+  "day": "2026-12-23"
  }
 }
