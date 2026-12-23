@@ -1701,5 +1701,30 @@
   "ig_id": "18122820896081766",
   "ig_url": "https://www.instagram.com/reel/DhRhOZGAEhB/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-23 15:01",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "",
+  "series": "",
+  "episode": null,
+  "topic": "",
+  "seconds": null,
+  "release": "",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51288692670",
+  "video_id": "",
+  "asked_privacy": "",
+  "privacy": "",
+  "upload_paused": false,
+  "fb_id": "",
+  "fb_url": "",
+  "voice": "",
+  "mode": "",
+  "hook": "",
+  "ig_id": "",
+  "ig_url": "",
+  "stage": "তৈরি ব্যর্থ",
+  "error": "কোডে সমস্যা: json.decoder.JSONDecodeError: Expecting ':' delimiter: line 236 column 5 (char 9064)"
  }
 ]
