@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 15:10",
+ "updated": "2026-12-23 18:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 26,
@@ -28,10 +28,10 @@
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 17.25,
+   "views_avg": 18.5,
    "fb_plays_avg": 90.5,
-   "ig_views_avg": 36.5,
-   "score": 80.8
+   "ig_views_avg": 36.75,
+   "score": 82.1
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -264,7 +264,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": null,
-   "views": 20
+   "views": 25
   }
  ]
 }
