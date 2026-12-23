@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-24 00:11",
+ "updated": "2026-12-24 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 27,
-   "subs_avg": 0.1111111111111111,
-   "views_avg": 28.62962962962963,
+   "subs_avg": 0.14814814814814814,
+   "views_avg": 30.14814814814815,
    "fb_plays_avg": 105.70370370370371,
-   "ig_views_avg": 36.666666666666664,
-   "score": 105.4
+   "ig_views_avg": 36.77777777777778,
+   "score": 108.8
   },
   "রোজকার বিজ্ঞান": {
    "n": 17,
    "subs_avg": 0.11764705882352941,
-   "views_avg": 137.58823529411765,
+   "views_avg": 139.1764705882353,
    "fb_plays_avg": 153.8235294117647,
    "ig_views_avg": 64.41176470588235,
-   "score": 252.6
+   "score": 254.2
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
-   "subs_avg": 0.1111111111111111,
-   "views_avg": 160.66666666666666,
+   "subs_avg": 0.2222222222222222,
+   "views_avg": 191.77777777777777,
    "fb_plays_avg": 107.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 232.1
+   "score": 268.7
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 4,
    "subs_avg": 0.0,
-   "views_avg": 19.5,
+   "views_avg": 19.75,
    "fb_plays_avg": 90.5,
    "ig_views_avg": 36.75,
-   "score": 83.1
+   "score": 83.4
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 26.0,
+   "views_avg": 27.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 48.0
+   "score": 49.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 12.0,
+   "views_avg": 15.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 17.0
+   "score": 20.0
   }
  },
  "hooks": [
@@ -56,6 +56,12 @@
    "mode": "scientist",
    "retention": 75.93,
    "views": 19
+  },
+  {
+   "hook": "নিউটন কি জাদুকর ছিলেন?",
+   "mode": "wonder",
+   "retention": 57.63,
+   "views": 136
   },
   {
    "hook": "কণার অদৃশ্য টান?",
@@ -76,52 +82,56 @@
    "views": 64
   },
   {
-   "hook": "স্নায়ু ছাড়াই রোবট হাত!",
-   "mode": "useful",
-   "retention": 52.92,
-   "views": 23
-  },
-  {
-   "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
-   "mode": "useful",
-   "retention": 52.71,
-   "views": 15
-  },
-  {
-   "hook": "নিউটন কি জাদুকর ছিলেন?",
-   "mode": "wonder",
-   "retention": 51.86999999999999,
-   "views": 122
-  },
-  {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
    "mode": "wonder",
    "retention": 50.54,
    "views": 1003
   },
   {
-   "hook": "প্রাচীন বিমান কি উড়ত?",
+   "hook": "সহস্র সূর্যের আলো!",
    "mode": "myth",
-   "retention": 47.49,
-   "views": 1215
+   "retention": 49.23,
+   "views": 15
   },
   {
-   "hook": "মাথায় বিদ্যুৎ চমক?",
+   "hook": "৩, ৬, ৯ কোড রহস্য!",
    "mode": "wonder",
-   "retention": 46.79,
-   "views": 18
+   "retention": 48.16,
+   "views": 30
+  },
+  {
+   "hook": "প্রাচীন বিমান কি উড়ত?",
+   "mode": "myth",
+   "retention": 47.64,
+   "views": 1219
+  },
+  {
+   "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
+   "mode": "useful",
+   "retention": 47.62,
+   "views": 16
   }
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
    "n": 4,
    "retention_avg": 36.0,
-   "views_avg": 372
+   "views_avg": 373
+  },
+  "myth": {
+   "n": 6,
+   "retention_avg": 39.8,
+   "views_avg": 286
   },
   "useful": {
-   "n": 12,
-   "retention_avg": 41.1,
-   "views_avg": 41
+   "n": 14,
+   "retention_avg": 38.3,
+   "views_avg": 51
+  },
+  "news": {
+   "n": 1,
+   "retention_avg": 16.1,
+   "views_avg": 18
   },
   "scientist": {
    "n": 2,
@@ -129,14 +139,9 @@
    "views_avg": 19
   },
   "wonder": {
-   "n": 8,
-   "retention_avg": 39.7,
-   "views_avg": 281
-  },
-  "myth": {
-   "n": 5,
-   "retention_avg": 38.0,
-   "views_avg": 284
+   "n": 9,
+   "retention_avg": 42.0,
+   "views_avg": 257
   }
  },
  "shorts_week": [
@@ -156,7 +161,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 53.36,
-   "views": 11
+   "views": 13
   },
   {
    "video_id": "PrwodsG3Eng",
@@ -191,8 +196,8 @@
    "title": "প্রাচীন উড়ন্ত রথ কি সত্যি উড়তে পারত? | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ৮",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 47.49,
-   "views": 1215
+   "retention": 47.64,
+   "views": 1219
   },
   {
    "video_id": "MXcCzQwVfms",
@@ -200,8 +205,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক চুরির আসল রহস্য | Albert Einstein Brain | রোজকার বিজ্ঞান পর্ব ১৫",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 40.12,
-   "views": 50
+   "retention": 47.39,
+   "views": 63
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -209,8 +214,8 @@
    "title": "কিউবিট কি একই সাথে ০ ও ১ হতে পারে? কোয়ান্টাম সুপারপজিশন | AI-এর অবাক কাণ্ড পর্ব ২৫",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 29.24,
-   "views": 103
+   "retention": 29.54,
+   "views": 117
   },
   {
    "video_id": "6Ots4V3y0D8",
@@ -218,8 +223,8 @@
    "title": "আইজ্যাক নিউটনের গোপন আলকেমি ডায়েরি | বিজ্ঞানের শেষ জাদুকর? | রোজকার বিজ্ঞান পর্ব ১৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 51.86999999999999,
-   "views": 122
+   "retention": 57.63,
+   "views": 136
   },
   {
    "video_id": "3fPZKB5wdAs",
@@ -227,8 +232,8 @@
    "title": "মহাবিশ্বের কণার অদৃশ্য টান ও কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট | AI-এর অবাক কাণ্ড পর্ব ২৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 183
+   "retention": 37.06,
+   "views": 186
   },
   {
    "video_id": "OldGAkk_3-E",
@@ -236,8 +241,8 @@
    "title": "নিকোলা টেসলার ৩ ৬ ৯ কোডের আসল সত্যি | রোজকার বিজ্ঞান পর্ব ১৭",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 32
+   "retention": 48.16,
+   "views": 30
   },
   {
    "video_id": "U78edZFqmm0",
@@ -246,7 +251,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": null,
-   "views": 29
+   "views": 30
   },
   {
    "video_id": "Fod9wVP-Dhs",
@@ -255,7 +260,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 16
+   "views": 20
   }
  ]
 }
