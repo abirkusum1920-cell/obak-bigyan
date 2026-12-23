@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 06:09",
+ "updated": "2026-12-23 07:40",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "18",
   "views": "6453",
-  "videos": "58"
+  "videos": "59"
  },
  "runs": [
   {
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 659,
+   "views": 674,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2093,7 +2093,7 @@
    "ig_id": "18087035870404609",
    "ig_url": "https://www.instagram.com/reel/DhIbTM-qofM/",
    "stage": "আপলোড হয়েছে",
-   "views": 1217,
+   "views": 1216,
    "likes": 16,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2170,7 +2170,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2340,11 +2340,11 @@
    "ig_id": "18115794233227087",
    "ig_url": "https://www.instagram.com/reel/DhO8HSoh0Nm/",
    "stage": "আপলোড হয়েছে",
-   "views": 31,
+   "views": 32,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 208,
+   "fb_plays": 209,
    "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 112,
@@ -2403,6 +2403,43 @@
    "ig_url": "",
    "stage": "তৈরি ব্যর্থ",
    "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+  },
+  {
+   "time": "2026-12-23 07:39",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "আইনস্টাইনের মস্তিষ্ক সরানোর গোপন বৈজ্ঞানিক সত্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৪",
+   "series": "বিজ্ঞানীদের অবাক কাহিনি",
+   "episode": 4,
+   "topic": "আইনস্টাইনের মস্তিষ্কের গোপন রহস্য",
+   "seconds": 53.5,
+   "release": "video-20261223-073702",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51220350895",
+   "video_id": "U78edZFqmm0",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1199295026384151",
+   "fb_url": "https://www.facebook.com/reel/1199295026384151/",
+   "voice": "Gemini Charon",
+   "mode": "scientist",
+   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
+   "ig_id": "18122820896081766",
+   "ig_url": "https://www.instagram.com/reel/DhRhOZGAEhB/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -2415,7 +2452,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 42
+  "posts": 43
  },
  "quota": {
   "items": [
@@ -2424,16 +2461,16 @@
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 0,
     "limit": 11,
-    "pct": 0,
-    "hit": false,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 1,
     "limit": 4,
-    "pct": 0,
+    "pct": 25,
     "hit": false,
     "learned": true
    },
@@ -2449,17 +2486,17 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 3,
-    "limit": 1,
+    "used": 4,
+    "limit": 4,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 1,
-    "limit": 1,
+    "used": 2,
+    "limit": 2,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -2467,9 +2504,9 @@
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 3,
+    "used": 6,
     "limit": 20,
-    "pct": 15,
+    "pct": 30,
     "hit": false,
     "learned": false
    },
