@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 06:09",
+ "updated": "2026-12-24 07:33",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "18",
   "views": "6825",
-  "videos": "60"
+  "videos": "61"
  },
  "runs": [
   {
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 686,
+   "views": 687,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2491,7 +2491,7 @@
    "ig_id": "17896376955454630",
    "ig_url": "https://www.instagram.com/reel/DhSuaHBw963/",
    "stage": "আপলোড হয়েছে",
-   "views": 20,
+   "views": 21,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2501,6 +2501,43 @@
    "ig_views": 5,
    "ig_reach": 2,
    "ig_likes": 1,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-24 07:32",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "মটরশুঁটি কেটে সূর্য বানানো সম্ভব? গণিতের ৫ টুকরোর রহস্যময় উপপাদ্য! | রোজকার বিজ্ঞান পর্ব ১৮",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 18,
+   "topic": "গণিতের অদ্ভুত কিছু নিয়ম যা আপনি জানেন না",
+   "seconds": 56.0,
+   "release": "video-20261224-072943",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51484260206",
+   "video_id": "iz_JAhWytAo",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1148737774447056",
+   "fb_url": "https://www.facebook.com/reel/1148737774447056/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "মটরশুঁটি থেকে সূর্য?",
+   "ig_id": "18186439312437735",
+   "ig_url": "https://www.instagram.com/reel/DhUFNtXPfp3/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -2516,7 +2553,7 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 44
+  "posts": 45
  },
  "quota": {
   "items": [
@@ -2524,17 +2561,17 @@
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
     "used": 1,
-    "limit": 11,
-    "pct": 9,
-    "hit": false,
+    "limit": 1,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 1,
     "limit": 4,
-    "pct": 0,
+    "pct": 25,
     "hit": false,
     "learned": true
    },
@@ -2550,8 +2587,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 1,
-    "limit": 1,
+    "used": 3,
+    "limit": 3,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -2559,7 +2596,7 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 2,
+    "used": 4,
     "limit": 2,
     "pct": 100,
     "hit": true,
