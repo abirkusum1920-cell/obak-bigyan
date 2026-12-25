@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-26 00:11",
+ "updated": "2026-12-26 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 30,
    "subs_avg": 0.13333333333333333,
-   "views_avg": 61.4,
-   "fb_plays_avg": 106.46666666666667,
-   "ig_views_avg": 33.233333333333334,
-   "score": 137.9
+   "views_avg": 61.766666666666666,
+   "fb_plays_avg": 107.8,
+   "ig_views_avg": 33.3,
+   "score": 139.0
   },
   "রোজকার বিজ্ঞান": {
    "n": 19,
    "subs_avg": 0.10526315789473684,
-   "views_avg": 126.15789473684211,
+   "views_avg": 125.73684210526316,
    "fb_plays_avg": 145.31578947368422,
-   "ig_views_avg": 61.473684210526315,
-   "score": 234.8
+   "ig_views_avg": 62.1578947368421,
+   "score": 234.7
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.4444444444444444,
-   "views_avg": 231.11111111111111,
+   "views_avg": 231.88888888888889,
    "fb_plays_avg": 107.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 319.2
+   "score": 319.9
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 18.0,
+   "views_avg": 21.6,
    "fb_plays_avg": 73.6,
    "ig_views_avg": 29.4,
-   "score": 69.5
+   "score": 73.1
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 27.0,
+   "views_avg": 29.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 49.0
+   "score": 51.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 15.0,
+   "views_avg": 16.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 20.0
+   "score": 21.0
   }
  },
  "hooks": [
@@ -61,7 +61,7 @@
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
    "retention": 58.24,
-   "views": 139
+   "views": 140
   },
   {
    "hook": "কণার অদৃশ্য টান?",
@@ -82,18 +82,6 @@
    "views": 64
   },
   {
-   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
-   "mode": "scientist",
-   "retention": 51.77,
-   "views": 20
-  },
-  {
-   "hook": "একসাথে ০ এবং ১?",
-   "mode": "useful",
-   "retention": 51.59,
-   "views": 16
-  },
-  {
    "hook": "৩, ৬, ৯ কোড রহস্য!",
    "mode": "wonder",
    "retention": 51.07000000000001,
@@ -104,6 +92,18 @@
    "mode": "wonder",
    "retention": 50.54,
    "views": 1003
+  },
+  {
+   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
+   "mode": "scientist",
+   "retention": 49.85,
+   "views": 31
+  },
+  {
+   "hook": "একসাথে ০ এবং ১?",
+   "mode": "useful",
+   "retention": 49.6,
+   "views": 19
   },
   {
    "hook": "সহস্র সূর্যের আলো!",
@@ -121,26 +121,26 @@
   "myth": {
    "n": 6,
    "retention_avg": 39.4,
-   "views_avg": 345
+   "views_avg": 346
   },
   "useful": {
-   "n": 15,
-   "retention_avg": 39.1,
-   "views_avg": 49
+   "n": 16,
+   "retention_avg": 37.7,
+   "views_avg": 47
   },
   "news": {
    "n": 1,
    "retention_avg": 14.4,
-   "views_avg": 20
+   "views_avg": 22
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 52.7,
-   "views_avg": 19
+   "retention_avg": 52.0,
+   "views_avg": 23
   },
   "wonder": {
    "n": 9,
-   "retention_avg": 42.4,
+   "retention_avg": 42.7,
    "views_avg": 258
   }
  },
@@ -170,7 +170,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 47.39,
-   "views": 66
+   "views": 67
   },
   {
    "video_id": "GQRr4DaeiQ0",
@@ -188,7 +188,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 58.24,
-   "views": 139
+   "views": 140
   },
   {
    "video_id": "3fPZKB5wdAs",
@@ -214,8 +214,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক সরানোর গোপন বৈজ্ঞানিক সত্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৪",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 51.77,
-   "views": 20
+   "retention": 49.85,
+   "views": 31
   },
   {
    "video_id": "Fod9wVP-Dhs",
@@ -223,8 +223,8 @@
    "title": "কোয়ান্টাম কম্পিউটারের সীমাবদ্ধতা ও ধীরগতি | AI-এর অবাক কাণ্ড পর্ব ২৭",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 22
+   "retention": 19.85,
+   "views": 21
   },
   {
    "video_id": "iz_JAhWytAo",
@@ -232,8 +232,8 @@
    "title": "মটরশুঁটি কেটে সূর্য বানানো সম্ভব? গণিতের ৫ টুকরোর রহস্যময় উপপাদ্য! | রোজকার বিজ্ঞান পর্ব ১৮",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 13
+   "retention": 17.5,
+   "views": 3
   },
   {
    "video_id": "xbPc5Kpn-1s",
@@ -260,7 +260,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 19
+   "views": 25
   }
  ]
 }
