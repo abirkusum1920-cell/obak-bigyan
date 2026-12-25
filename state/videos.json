@@ -1872,5 +1872,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-25 18:55",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "হ্যাকার দেখলেই কেন বদলে যায় কোয়ান্টাম ডেটা? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৩০",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 30,
+  "topic": "কোয়ান্টাম কম্পিউটিং কীভাবে তথ্য সুরক্ষিত রাখে",
+  "seconds": 49.7,
+  "release": "video-20261225-185243",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51786381380",
+  "video_id": "2zF7zoIAaE8",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1225088309945521",
+  "fb_url": "https://www.facebook.com/reel/1225088309945521/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "হ্যাকার দেখলেই ডেটা বদলে যায়!",
+  "ig_id": "17928694830449960",
+  "ig_url": "https://www.instagram.com/reel/DhX4JkyzS8V/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
