@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 06:09",
+ "updated": "2026-12-25 07:36",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "19",
   "views": "6879",
-  "videos": "63"
+  "videos": "64"
  },
  "runs": [
   {
@@ -2567,7 +2567,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 1,
+   "views": 3,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2602,7 +2602,44 @@
    "likes": 6,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 196,
+   "fb_plays": 198,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-25 07:36",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "সংখ্যার ব্ল্যাক হোল ৬১৭৪: কাপ্রেকারস কনস্ট্যান্টের আসল রহস্য | রোজকার বিজ্ঞান পর্ব ১৯",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 19,
+   "topic": "সংখ্যার ব্ল্যাক হোল ৬১৭৪-এর রহস্য",
+   "seconds": 45.0,
+   "release": "video-20261225-073322",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51703206045",
+   "video_id": "7dUcpqeYXDk",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1787628838998017",
+   "fb_url": "https://www.facebook.com/reel/1787628838998017/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "সংখ্যার ব্ল্যাক হোল?",
+   "ig_id": "18045121565849857",
+   "ig_url": "https://www.instagram.com/reel/DhWqbHBJAyE/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 0,
@@ -2623,14 +2660,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 46
+  "posts": 47
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 1,
     "pct": 100,
     "hit": false,
@@ -2657,8 +2694,8 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 2,
-    "limit": 2,
+    "used": 3,
+    "limit": 3,
     "pct": 100,
     "hit": true,
     "learned": true
@@ -2666,7 +2703,7 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 9,
+    "used": 13,
     "limit": 2,
     "pct": 100,
     "hit": false,
