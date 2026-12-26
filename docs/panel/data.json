@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 18:09",
+ "updated": "2026-12-26 18:55",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "20",
   "views": "7986",
-  "videos": "68"
+  "videos": "69"
  },
  "runs": [
   {
@@ -2781,13 +2781,50 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 99,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-26 18:55",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "দা ভিঞ্চির উড়ন্ত যন্ত্রের আসল রহস্য | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১০",
+   "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+   "episode": 10,
+   "topic": "লিওনার্দো দা ভিঞ্চির ওড়ার যন্ত্রের নকশা",
+   "seconds": 52.7,
+   "release": "video-20261226-185206",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/51948905583",
+   "video_id": "lBU4K1TzBbY",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1243437338009222",
+   "fb_url": "https://www.facebook.com/reel/1243437338009222/",
+   "voice": "Gemini Charon",
+   "mode": "myth",
+   "hook": "হেলিকপ্টারের ৫০০ বছর আগের নকশা!",
+   "ig_id": "18142446839493724",
+   "ig_url": "https://www.instagram.com/reel/Dhac7v3B4dd/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -2800,14 +2837,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 49
+  "posts": 50
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 8,
     "limit": 1,
     "pct": 100,
     "hit": false,
@@ -2834,18 +2871,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 4,
-    "limit": 7,
-    "pct": 57,
-    "hit": false,
+    "used": 6,
+    "limit": 6,
+    "pct": 100,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 5,
+    "used": 7,
     "limit": 7,
-    "pct": 71,
+    "pct": 100,
     "hit": false,
     "learned": true
    },
