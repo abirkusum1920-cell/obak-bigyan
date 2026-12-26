@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 12:09",
+ "updated": "2026-12-26 15:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -702,7 +702,7 @@
    "ig_id": "17897851419438336",
    "ig_url": "https://www.instagram.com/reel/Dgm9C-6BFyn/",
    "stage": "আপলোড হয়েছে",
-   "views": 42,
+   "views": 43,
    "likes": 3,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1739,7 +1739,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 31,
+   "views": 32,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1957,7 +1957,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 19,
+   "views": 20,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 707,
+   "views": 710,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2569,7 +2569,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 32,
+   "views": 34,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2604,7 +2604,7 @@
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 201,
+   "fb_plays": 202,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 2,
@@ -2747,11 +2747,11 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 27,
-   "fb_likes": 1,
+   "fb_plays": 32,
+   "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 4,
-   "ig_reach": 3,
+   "ig_views": 5,
+   "ig_reach": 4,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -2775,18 +2775,18 @@
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 9,
+    "used": 0,
     "limit": 1,
-    "pct": 100,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-2.5-flash-preview-tts",
     "label": "🎙️ কণ্ঠ · Gemini 2.5 preview (ব্যাকআপ ১)",
-    "used": 3,
+    "used": 0,
     "limit": 4,
-    "pct": 75,
+    "pct": 0,
     "hit": false,
     "learned": true
    },
@@ -2802,19 +2802,19 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 0,
     "limit": 7,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 8,
+    "used": 0,
     "limit": 7,
-    "pct": 100,
-    "hit": true,
+    "pct": 0,
+    "hit": false,
     "learned": true
    },
    {
@@ -2837,6 +2837,6 @@
    }
   ],
   "reset_ist": "13:30",
-  "day": "2026-12-25"
+  "day": "2026-12-26"
  }
 }
