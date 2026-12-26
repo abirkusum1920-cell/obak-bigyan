@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-26 03:10",
+ "updated": "2026-12-26 06:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 30,
    "subs_avg": 0.13333333333333333,
-   "views_avg": 61.766666666666666,
-   "fb_plays_avg": 107.8,
+   "views_avg": 61.666666666666664,
+   "fb_plays_avg": 108.3,
    "ig_views_avg": 33.3,
-   "score": 139.0
+   "score": 139.1
   },
   "রোজকার বিজ্ঞান": {
    "n": 19,
    "subs_avg": 0.10526315789473684,
-   "views_avg": 125.73684210526316,
+   "views_avg": 125.47368421052632,
    "fb_plays_avg": 145.31578947368422,
    "ig_views_avg": 62.1578947368421,
-   "score": 234.7
+   "score": 234.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 9,
    "subs_avg": 0.4444444444444444,
-   "views_avg": 231.88888888888889,
+   "views_avg": 231.55555555555554,
    "fb_plays_avg": 107.55555555555556,
    "ig_views_avg": 24.11111111111111,
-   "score": 319.9
+   "score": 319.6
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 5,
    "subs_avg": 0.0,
-   "views_avg": 21.6,
+   "views_avg": 21.8,
    "fb_plays_avg": 73.6,
    "ig_views_avg": 29.4,
-   "score": 73.1
+   "score": 73.3
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -61,7 +61,7 @@
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
    "retention": 58.24,
-   "views": 140
+   "views": 137
   },
   {
    "hook": "কণার অদৃশ্য টান?",
@@ -85,7 +85,7 @@
    "hook": "৩, ৬, ৯ কোড রহস্য!",
    "mode": "wonder",
    "retention": 51.07000000000001,
-   "views": 34
+   "views": 32
   },
   {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
@@ -116,7 +116,7 @@
   "পুরোনো ধাঁচ": {
    "n": 4,
    "retention_avg": 36.0,
-   "views_avg": 373
+   "views_avg": 372
   },
   "myth": {
    "n": 6,
@@ -161,7 +161,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": 47.82,
-   "views": 1218
+   "views": 1216
   },
   {
    "video_id": "MXcCzQwVfms",
@@ -188,7 +188,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 58.24,
-   "views": 140
+   "views": 137
   },
   {
    "video_id": "3fPZKB5wdAs",
@@ -197,7 +197,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 37.06,
-   "views": 186
+   "views": 183
   },
   {
    "video_id": "OldGAkk_3-E",
@@ -206,7 +206,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 51.07000000000001,
-   "views": 34
+   "views": 32
   },
   {
    "video_id": "U78edZFqmm0",
