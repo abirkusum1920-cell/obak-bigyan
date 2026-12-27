@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 06:09",
+ "updated": "2026-12-27 07:38",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -9,8 +9,8 @@
   "title": "অবাক বিজ্ঞান",
   "handle": "@obakbigyan",
   "subscribers": "20",
-  "views": "8090",
-  "videos": "69"
+  "views": "8142",
+  "videos": "70"
  },
  "runs": [
   {
@@ -2061,7 +2061,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 720,
+   "views": 719,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2753,7 +2753,7 @@
    "fb_plays": 32,
    "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 13,
+   "ig_views": 14,
    "ig_reach": 10,
    "ig_likes": 1,
    "ig_comments": 0,
@@ -2819,12 +2819,49 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 215,
+   "fb_plays": 218,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 6,
    "ig_reach": 5,
    "ig_likes": 1,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
+  },
+  {
+   "time": "2026-12-27 07:38",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "রামানুজনের ১৭২৯ সংখ্যার আসল রহস্য কী? | রোজকার বিজ্ঞান পর্ব ২১",
+   "series": "রোজকার বিজ্ঞান",
+   "episode": 21,
+   "topic": "রামানুজনের ১৭২৯ সংখ্যার রহস্য",
+   "seconds": 48.8,
+   "release": "video-20261227-073516",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52039212302",
+   "video_id": "2GkrhADh9uw",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1660481962501449",
+   "fb_url": "https://www.facebook.com/reel/1660481962501449/",
+   "voice": "Gemini Charon",
+   "mode": "wonder",
+   "hook": "১৭২৯: কাকতালীয় নাকি রহস্য?",
+   "ig_id": "18023234424103816",
+   "ig_url": "https://www.instagram.com/reel/Dhb0N8YhYtW/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0
@@ -2840,14 +2877,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 4,
-  "posts": 50
+  "posts": 51
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 1,
     "pct": 100,
     "hit": false,
@@ -2883,18 +2920,18 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 7,
-    "limit": 7,
+    "used": 9,
+    "limit": 8,
     "pct": 100,
-    "hit": false,
+    "hit": true,
     "learned": true
    },
    {
     "model": "gemini-flash-lite-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-lite-latest (ব্যাকআপ ২)",
-    "used": 0,
+    "used": 2,
     "limit": 20,
-    "pct": 0,
+    "pct": 10,
     "hit": false,
     "learned": false
    },
