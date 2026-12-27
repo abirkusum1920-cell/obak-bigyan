@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-28 00:10",
+ "updated": "2026-12-28 03:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 32,
    "subs_avg": 0.15625,
-   "views_avg": 58.84375,
+   "views_avg": 61.3125,
    "fb_plays_avg": 108.53125,
-   "ig_views_avg": 31.71875,
-   "score": 136.8
+   "ig_views_avg": 31.75,
+   "score": 139.3
   },
   "রোজকার বিজ্ঞান": {
    "n": 21,
    "subs_avg": 0.09523809523809523,
-   "views_avg": 114.9047619047619,
+   "views_avg": 115.0952380952381,
    "fb_plays_avg": 134.71428571428572,
    "ig_views_avg": 62.57142857142857,
-   "score": 218.3
+   "score": 218.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.45454545454545453,
-   "views_avg": 194.63636363636363,
+   "views_avg": 200.0,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.0,
-   "score": 288.5
+   "score": 293.8
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 5,
-   "subs_avg": 0.0,
-   "views_avg": 17.4,
+   "subs_avg": 0.2,
+   "views_avg": 24.2,
    "fb_plays_avg": 74.0,
    "ig_views_avg": 29.4,
-   "score": 69.1
+   "score": 85.9
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 31.0,
+   "views_avg": 32.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 53.0
+   "score": 54.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
-   "subs_avg": 0.0,
-   "views_avg": 17.0,
+   "subs_avg": 1.0,
+   "views_avg": 20.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 22.0
+   "score": 75.0
   }
  },
  "hooks": [
@@ -55,13 +55,13 @@
    "hook": "বিদ্যুতের মহাযুদ্ধ!",
    "mode": "scientist",
    "retention": 75.93,
-   "views": 19
+   "views": 20
   },
   {
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
-   "retention": 55.57,
-   "views": 147
+   "retention": 55.50000000000001,
+   "views": 150
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -88,12 +88,6 @@
    "views": 1004
   },
   {
-   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
-   "mode": "scientist",
-   "retention": 49.85,
-   "views": 32
-  },
-  {
    "hook": "একসাথে ০ এবং ১?",
    "mode": "useful",
    "retention": 49.6,
@@ -110,6 +104,12 @@
    "mode": "myth",
    "retention": 47.75,
    "views": 1216
+  },
+  {
+   "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
+   "mode": "useful",
+   "retention": 47.62,
+   "views": 16
   }
  ],
  "mode_scores": {
@@ -120,28 +120,28 @@
   },
   "myth": {
    "n": 6,
-   "retention_avg": 39.4,
-   "views_avg": 347
+   "retention_avg": 38.9,
+   "views_avg": 350
   },
   "useful": {
-   "n": 17,
-   "retention_avg": 36.4,
+   "n": 18,
+   "retention_avg": 36.3,
    "views_avg": 103
   },
   "news": {
    "n": 1,
    "retention_avg": 14.4,
-   "views_avg": 22
+   "views_avg": 24
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 52.0,
+   "retention_avg": 51.1,
    "views_avg": 24
   },
   "wonder": {
-   "n": 9,
-   "retention_avg": 41.7,
-   "views_avg": 259
+   "n": 10,
+   "retention_avg": 42.0,
+   "views_avg": 238
   }
  },
  "shorts_week": [
@@ -151,8 +151,8 @@
    "title": "আইজ্যাক নিউটনের গোপন আলকেমি ডায়েরি | বিজ্ঞানের শেষ জাদুকর? | রোজকার বিজ্ঞান পর্ব ১৬",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 55.57,
-   "views": 147
+   "retention": 55.50000000000001,
+   "views": 150
   },
   {
    "video_id": "3fPZKB5wdAs",
@@ -170,7 +170,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 46.1,
-   "views": 32
+   "views": 33
   },
   {
    "video_id": "U78edZFqmm0",
@@ -178,8 +178,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক সরানোর গোপন বৈজ্ঞানিক সত্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৪",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 49.85,
-   "views": 32
+   "retention": 47.08,
+   "views": 33
   },
   {
    "video_id": "Fod9wVP-Dhs",
@@ -188,7 +188,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 19.85,
-   "views": 23
+   "views": 24
   },
   {
    "video_id": "iz_JAhWytAo",
@@ -197,7 +197,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 12.36,
-   "views": 9
+   "views": 13
   },
   {
    "video_id": "xbPc5Kpn-1s",
@@ -205,8 +205,8 @@
    "title": "কোয়ান্টাম টেলিপোর্টেশনের আসল সত্য | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৮",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 21.71,
-   "views": 994
+   "retention": 21.21,
+   "views": 1072
   },
   {
    "video_id": "7dUcpqeYXDk",
@@ -215,7 +215,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 59.709999999999994,
-   "views": 4
+   "views": 5
   },
   {
    "video_id": "2zF7zoIAaE8",
@@ -223,8 +223,8 @@
    "title": "হ্যাকার দেখলেই কেন বদলে যায় কোয়ান্টাম ডেটা? | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৩০",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 28
+   "retention": 34.26,
+   "views": 25
   },
   {
    "video_id": "q0t4v3Gc2KY",
@@ -232,8 +232,8 @@
    "title": "হর্ষদ সংখ্যার চমৎকার গণিত: ১০-এর বড় মৌলিক সংখ্যা কেন হর্ষদ নয়? | রোজকার বিজ্ঞান পর্ব ২০",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 8
+   "retention": 51.73,
+   "views": 2
   },
   {
    "video_id": "lBU4K1TzBbY",
@@ -260,7 +260,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 11
+   "views": 14
   }
  ]
 }

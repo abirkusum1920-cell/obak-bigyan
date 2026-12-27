@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 00:09",
+ "updated": "2026-12-28 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -715,7 +715,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 39.5
+   "retention": 36.7
   },
   {
    "time": "2026-12-07 07:32",
@@ -920,7 +920,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 75.2
+   "retention": 62.9
   },
   {
    "time": "2026-12-09 07:34",
@@ -1318,7 +1318,7 @@
    "fb_plays": 35,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 34.1
+   "retention": 32.0
   },
   {
    "time": "2026-12-12 18:49",
@@ -1637,7 +1637,7 @@
    "fb_plays": 3,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 33.9
+   "retention": 32.6
   },
   {
    "time": "2026-12-15 18:55",
@@ -1746,7 +1746,7 @@
    "fb_plays": 44,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 23.9
+   "retention": 23.2
   },
   {
    "time": "2026-12-16 18:55",
@@ -1964,7 +1964,7 @@
    "fb_plays": 10,
    "fb_likes": 0,
    "fb_comments": 0,
-   "retention": 20.7
+   "retention": 24.2
   },
   {
    "time": "2026-12-18 18:49",
@@ -2061,14 +2061,14 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 728,
+   "views": 730,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 3,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 18.3
+   "retention": 18.9
   },
   {
    "time": "2026-12-19 18:54",
@@ -2177,7 +2177,7 @@
    "fb_plays": 216,
    "fb_likes": 3,
    "fb_comments": 0,
-   "retention": 3.0
+   "retention": 3.1
   },
   {
    "time": "2026-12-20 18:53",
@@ -2253,7 +2253,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 55.6
+   "retention": 55.5
   },
   {
    "time": "2026-12-21 14:54",
@@ -2442,7 +2442,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 49.9
+   "retention": 47.1
   },
   {
    "time": "2026-12-23 15:01",
@@ -2569,14 +2569,14 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 63,
+   "views": 69,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 5,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 42.1
+   "retention": 45.0
   },
   {
    "time": "2026-12-24 18:49",
@@ -2614,7 +2614,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 21.7
+   "retention": 21.2
   },
   {
    "time": "2026-12-25 07:36",
@@ -2684,7 +2684,8 @@
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 36,
    "fb_likes": 0,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 0
   },
   {
    "time": "2026-12-25 18:55",
@@ -2721,7 +2722,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 34.3
   },
   {
    "time": "2026-12-26 07:36",
@@ -2758,7 +2760,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 51.7
   },
   {
    "time": "2026-12-26 15:39",
@@ -2784,7 +2787,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 36,
+   "views": 76,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2921,15 +2924,15 @@
    "ig_id": "18297749839295093",
    "ig_url": "https://www.instagram.com/reel/DhdBcDypm1v/",
    "stage": "আপলোড হয়েছে",
-   "views": 11,
+   "views": 14,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 203,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 16,
-   "ig_reach": 12,
+   "ig_views": 17,
+   "ig_reach": 13,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
