@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-29 00:10",
+ "updated": "2026-12-29 03:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 34,
    "subs_avg": 0.14705882352941177,
-   "views_avg": 58.44117647058823,
-   "fb_plays_avg": 107.6470588235294,
+   "views_avg": 58.85294117647059,
+   "fb_plays_avg": 107.73529411764706,
    "ig_views_avg": 30.0,
-   "score": 134.6
+   "score": 135.1
   },
   "রোজকার বিজ্ঞান": {
    "n": 22,
    "subs_avg": 0.09090909090909091,
-   "views_avg": 110.27272727272727,
-   "fb_plays_avg": 137.6818181818182,
-   "ig_views_avg": 65.27272727272727,
-   "score": 216.3
+   "views_avg": 110.86363636363636,
+   "fb_plays_avg": 137.72727272727272,
+   "ig_views_avg": 65.54545454545455,
+   "score": 217.0
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.45454545454545453,
-   "views_avg": 210.27272727272728,
+   "views_avg": 194.54545454545453,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.0,
-   "score": 304.1
+   "score": 288.4
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 5,
    "subs_avg": 0.2,
-   "views_avg": 24.2,
+   "views_avg": 28.4,
    "fb_plays_avg": 74.0,
    "ig_views_avg": 29.4,
-   "score": 85.9
+   "score": 90.1
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 32.0,
+   "views_avg": 33.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 54.0
+   "score": 55.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
@@ -60,8 +60,8 @@
   {
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
-   "retention": 55.50000000000001,
-   "views": 150
+   "retention": 54.81,
+   "views": 153
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -78,8 +78,8 @@
   {
    "hook": "কণার অদৃশ্য টান?",
    "mode": "useful",
-   "retention": 51.7,
-   "views": 20
+   "retention": 51.46999999999999,
+   "views": 21
   },
   {
    "hook": "৩০ ফুট উঁচুতে রক্ত?",
@@ -121,7 +121,7 @@
   "myth": {
    "n": 6,
    "retention_avg": 38.9,
-   "views_avg": 350
+   "views_avg": 352
   },
   "useful": {
    "n": 18,
@@ -135,13 +135,13 @@
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 51.1,
-   "views_avg": 24
+   "retention_avg": 50.3,
+   "views_avg": 25
   },
   "wonder": {
-   "n": 10,
-   "retention_avg": 42.0,
-   "views_avg": 238
+   "n": 11,
+   "retention_avg": 41.1,
+   "views_avg": 219
   }
  },
  "shorts_week": [
@@ -160,8 +160,8 @@
    "title": "আইনস্টাইনের মস্তিষ্ক সরানোর গোপন বৈজ্ঞানিক সত্য | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৪",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 47.08,
-   "views": 33
+   "retention": 44.6,
+   "views": 35
   },
   {
    "video_id": "Fod9wVP-Dhs",
@@ -178,8 +178,8 @@
    "title": "মটরশুঁটি কেটে সূর্য বানানো সম্ভব? গণিতের ৫ টুকরোর রহস্যময় উপপাদ্য! | রোজকার বিজ্ঞান পর্ব ১৮",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 12.36,
-   "views": 13
+   "retention": 40.56,
+   "views": 15
   },
   {
    "video_id": "xbPc5Kpn-1s",
@@ -197,7 +197,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 59.709999999999994,
-   "views": 5
+   "views": 6
   },
   {
    "video_id": "2zF7zoIAaE8",
@@ -206,7 +206,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 34.26,
-   "views": 25
+   "views": 28
   },
   {
    "video_id": "q0t4v3Gc2KY",
@@ -214,8 +214,8 @@
    "title": "হর্ষদ সংখ্যার চমৎকার গণিত: ১০-এর বড় মৌলিক সংখ্যা কেন হর্ষদ নয়? | রোজকার বিজ্ঞান পর্ব ২০",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 51.73,
-   "views": 2
+   "retention": 43.02,
+   "views": 8
   },
   {
    "video_id": "lBU4K1TzBbY",
@@ -223,8 +223,8 @@
    "title": "দা ভিঞ্চির উড়ন্ত যন্ত্রের আসল রহস্য | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১০",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": null,
-   "views": 15
+   "retention": 24.82,
+   "views": 11
   },
   {
    "video_id": "2GkrhADh9uw",
@@ -232,7 +232,7 @@
    "title": "রামানুজনের ১৭২৯ সংখ্যার আসল রহস্য কী? | রোজকার বিজ্ঞান পর্ব ২১",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
+   "retention": 9.31,
    "views": 4
   },
   {
@@ -251,7 +251,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 9
+   "views": 10
   },
   {
    "video_id": "m6Si5gEAyh0",
@@ -260,7 +260,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 17
+   "views": 19
   }
  ]
 }
