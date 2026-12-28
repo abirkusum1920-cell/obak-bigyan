@@ -2066,5 +2066,30 @@
   "ig_id": "18063261308572599",
   "ig_url": "https://www.instagram.com/reel/DheYiT-s15T/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-28 15:34",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "রেটিনা ও এআই-এর অদৃশ্য সংকেত: বিজ্ঞানের সত্যি নাকি অনুমান? | AI-এর অবাক কাণ্ড পর্ব ৩৩",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 33,
+  "topic": "মানুষের চোখের রেটিনা দেখেই এআই বলে দেয় আপনি পুরুষ না নারী: চোখের ভেতরে লুকোনো যে সংকেত সেরা ডাক্তাররাও দেখতে পান না",
+  "seconds": 645.6,
+  "release": "video-20261228-153130",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52258454537",
+  "video_id": "XKBHBR-Dzgo",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2262409481360706",
+  "fb_url": "https://www.facebook.com/reel/2262409481360706/",
+  "voice": "Gemini Charon",
+  "mode": "wonder",
+  "hook": "চোখের গভীরে লুকোনো সংকেত?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
