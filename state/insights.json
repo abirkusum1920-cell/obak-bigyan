@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-30 00:10",
+ "updated": "2026-12-30 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 36,
    "subs_avg": 0.1388888888888889,
-   "views_avg": 56.80555555555556,
-   "fb_plays_avg": 110.08333333333333,
+   "views_avg": 55.80555555555556,
+   "fb_plays_avg": 113.13888888888889,
    "ig_views_avg": 28.333333333333332,
-   "score": 133.0
+   "score": 133.5
   },
   "রোজকার বিজ্ঞান": {
    "n": 23,
    "subs_avg": 0.08695652173913043,
-   "views_avg": 106.21739130434783,
-   "fb_plays_avg": 141.43478260869566,
-   "ig_views_avg": 64.78260869565217,
-   "score": 213.7
+   "views_avg": 106.8695652173913,
+   "fb_plays_avg": 141.47826086956522,
+   "ig_views_avg": 65.0,
+   "score": 214.5
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.45454545454545453,
-   "views_avg": 194.54545454545453,
+   "views_avg": 206.36363636363637,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.0,
-   "score": 288.4
+   "score": 300.2
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 5,
    "subs_avg": 0.2,
-   "views_avg": 28.2,
+   "views_avg": 32.2,
    "fb_plays_avg": 74.0,
    "ig_views_avg": 29.4,
-   "score": 89.9
+   "score": 93.9
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -60,8 +60,8 @@
   {
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
-   "retention": 54.81,
-   "views": 153
+   "retention": 54.66,
+   "views": 157
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -119,14 +119,14 @@
    "views_avg": 372
   },
   "myth": {
-   "n": 6,
-   "retention_avg": 38.9,
-   "views_avg": 352
+   "n": 7,
+   "retention_avg": 36.2,
+   "views_avg": 321
   },
   "useful": {
-   "n": 18,
-   "retention_avg": 36.3,
-   "views_avg": 103
+   "n": 19,
+   "retention_avg": 35.9,
+   "views_avg": 99
   },
   "news": {
    "n": 1,
@@ -136,12 +136,12 @@
   "scientist": {
    "n": 3,
    "retention_avg": 50.3,
-   "views_avg": 25
+   "views_avg": 26
   },
   "wonder": {
    "n": 11,
-   "retention_avg": 40.8,
-   "views_avg": 219
+   "retention_avg": 40.6,
+   "views_avg": 222
   }
  },
  "shorts_week": [
@@ -152,7 +152,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": 44.6,
-   "views": 35
+   "views": 37
   },
   {
    "video_id": "Fod9wVP-Dhs",
@@ -170,7 +170,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 40.56,
-   "views": 15
+   "views": 16
   },
   {
    "video_id": "xbPc5Kpn-1s",
@@ -187,8 +187,8 @@
    "title": "সংখ্যার ব্ল্যাক হোল ৬১৭৪: কাপ্রেকারস কনস্ট্যান্টের আসল রহস্য | রোজকার বিজ্ঞান পর্ব ১৯",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 59.709999999999994,
-   "views": 6
+   "retention": 59.24,
+   "views": 8
   },
   {
    "video_id": "2zF7zoIAaE8",
@@ -215,7 +215,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": 24.82,
-   "views": 11
+   "views": 14
   },
   {
    "video_id": "2GkrhADh9uw",
@@ -232,8 +232,8 @@
    "title": "কোয়ান্টাম কম্পিউটার কীভাবে বর্তমান এনক্রিপশন ভাঙতে পারে | AI-এর অবাক কাণ্ড পর্ব ৩২",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 17
+   "retention": 28.18,
+   "views": 15
   },
   {
    "video_id": "dUdYhg9OxJ4",
@@ -241,8 +241,8 @@
    "title": "ফার্মার শেষ উপপাদ্যের ৩৫৮ বছরের অজানা ইতিহাস! | রোজকার বিজ্ঞান পর্ব ২২",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 10
+   "retention": 43.19,
+   "views": 9
   },
   {
    "video_id": "m6Si5gEAyh0",

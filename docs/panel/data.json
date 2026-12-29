@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 00:09",
+ "updated": "2026-12-30 03:09",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -945,7 +945,7 @@
    "ig_id": "18128636992927303",
    "ig_url": "https://www.instagram.com/reel/Dgtdh0TBXao/",
    "stage": "আপলোড হয়েছে",
-   "views": 22,
+   "views": 23,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -1176,7 +1176,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 22.6
+   "retention": 22.8
   },
   {
    "time": "2026-12-11 15:06",
@@ -2061,14 +2061,14 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 748,
+   "views": 771,
    "likes": 7,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 3,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 18.7
+   "retention": 19.0
   },
   {
    "time": "2026-12-19 18:54",
@@ -2144,7 +2144,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 47.4
+   "retention": 46.0
   },
   {
    "time": "2026-12-20 15:22",
@@ -2177,7 +2177,7 @@
    "fb_plays": 216,
    "fb_likes": 3,
    "fb_comments": 0,
-   "retention": 2.7
+   "retention": 2.6
   },
   {
    "time": "2026-12-20 18:53",
@@ -2240,7 +2240,7 @@
    "ig_id": "18122003782820172",
    "ig_url": "https://www.instagram.com/reel/DhMXkdYqOCu/",
    "stage": "আপলোড হয়েছে",
-   "views": 161,
+   "views": 162,
    "likes": 5,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2253,7 +2253,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1,
-   "retention": 54.8
+   "retention": 54.7
   },
   {
    "time": "2026-12-21 14:54",
@@ -2576,7 +2576,7 @@
    "fb_plays": 5,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 34.5
+   "retention": 33.1
   },
   {
    "time": "2026-12-24 18:49",
@@ -2652,7 +2652,7 @@
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 0,
-   "retention": 59.7
+   "retention": 59.2
   },
   {
    "time": "2026-12-25 15:17",
@@ -2685,7 +2685,7 @@
    "fb_plays": 36,
    "fb_likes": 0,
    "fb_comments": 0,
-   "retention": 21.9
+   "retention": 24.6
   },
   {
    "time": "2026-12-25 18:55",
@@ -2752,7 +2752,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 33,
+   "fb_plays": 34,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 14,
@@ -2787,14 +2787,14 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 392,
+   "views": 441,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 125,
    "fb_likes": 1,
    "fb_comments": 0,
-   "retention": 14.3
+   "retention": 19.8
   },
   {
    "time": "2026-12-26 18:55",
@@ -2896,13 +2896,14 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 43,
+   "views": 50,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
    "fb_plays": 3,
    "fb_likes": 1,
-   "fb_comments": 0
+   "fb_comments": 0,
+   "retention": 0
   },
   {
    "time": "2026-12-27 18:52",
@@ -2939,7 +2940,8 @@
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 0
+   "ig_saved": 0,
+   "retention": 28.2
   },
   {
    "time": "2026-12-28 07:34",
@@ -2964,7 +2966,7 @@
    "ig_id": "18063261308572599",
    "ig_url": "https://www.instagram.com/reel/DheYiT-s15T/",
    "stage": "আপলোড হয়েছে",
-   "views": 10,
+   "views": 11,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2976,7 +2978,8 @@
    "ig_likes": 7,
    "ig_comments": 0,
    "ig_shares": 0,
-   "ig_saved": 1
+   "ig_saved": 1,
+   "retention": 43.2
   },
   {
    "time": "2026-12-28 15:34",
@@ -3077,9 +3080,9 @@
    "fb_plays": 223,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 40,
-   "ig_reach": 31,
-   "ig_likes": 3,
+   "ig_views": 45,
+   "ig_reach": 35,
+   "ig_likes": 4,
    "ig_comments": 0,
    "ig_shares": 0,
    "ig_saved": 1
@@ -3143,7 +3146,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 119,
+   "fb_plays": 229,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 0,
