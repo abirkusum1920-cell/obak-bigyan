@@ -2139,5 +2139,30 @@
   "ig_id": "18042426116903197",
   "ig_url": "https://www.instagram.com/reel/Dhg9leMBX2e/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-29 15:10",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "ChatGPT কেন আপনার ভুল কথাতেও সায় দেয়? এআই-এর তোষামোদ বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৩৫",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 35,
+  "topic": "ChatGPT কেন আপনার ভুল কথাতেও সায় দিয়ে তোষামোদ করে? AI-এর ‘সাইকোফ্যান্সি’ ফাঁদ ও আসল তথ্য পাওয়ার বৈজ্ঞানিক কৌশল",
+  "seconds": 666.2,
+  "release": "video-20261229-150858",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52483433218",
+  "video_id": "jaGnjj3m7D0",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1493006585718659",
+  "fb_url": "https://www.facebook.com/reel/1493006585718659/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "এআই কি আপনাকে তোষামোদ করছে?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
