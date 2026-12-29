@@ -2164,5 +2164,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-29 18:50",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কোয়ান্টাম কম্পিউটার কি এনক্রিপশন ভাঙবে? শোরের অ্যালগরিদম | AI-এর অবাক কাণ্ড পর্ব ৩৬",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 36,
+  "topic": "পিটার শোরের অ্যালগরিদম ও এনক্রিপশন",
+  "seconds": 56.0,
+  "release": "video-20261229-184722",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52522366331",
+  "video_id": "KTP7s_CN9Eg",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2317507875488164",
+  "fb_url": "https://www.facebook.com/reel/2317507875488164/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "গোপন মেসেজ কি চুরি হচ্ছে?",
+  "ig_id": "18063611834811716",
+  "ig_url": "https://www.instagram.com/reel/DhiKy0yhv7X/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
