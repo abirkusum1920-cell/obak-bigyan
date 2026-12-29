@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-29 09:11",
+ "updated": "2026-12-29 12:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 34,
    "subs_avg": 0.14705882352941177,
-   "views_avg": 58.73529411764706,
-   "fb_plays_avg": 111.61764705882354,
+   "views_avg": 58.970588235294116,
+   "fb_plays_avg": 111.67647058823529,
    "ig_views_avg": 30.0,
-   "score": 136.9
+   "score": 137.2
   },
   "রোজকার বিজ্ঞান": {
    "n": 23,
    "subs_avg": 0.08695652173913043,
-   "views_avg": 106.08695652173913,
-   "fb_plays_avg": 133.91304347826087,
-   "ig_views_avg": 63.17391304347826,
-   "score": 209.0
+   "views_avg": 106.1304347826087,
+   "fb_plays_avg": 141.1304347826087,
+   "ig_views_avg": 63.56521739130435,
+   "score": 212.8
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
@@ -140,7 +140,7 @@
   },
   "wonder": {
    "n": 11,
-   "retention_avg": 41.1,
+   "retention_avg": 40.8,
    "views_avg": 219
   }
  },
@@ -187,7 +187,7 @@
    "title": "কোয়ান্টাম টেলিপোর্টেশনের আসল সত্য | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ২৮",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 21.21,
+   "retention": 20.74,
    "views": 1067
   },
   {
@@ -242,7 +242,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 15
+   "views": 17
   },
   {
    "video_id": "dUdYhg9OxJ4",
@@ -260,7 +260,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 19
+   "views": 25
   },
   {
    "video_id": "eu-IV79dHqA",
@@ -269,7 +269,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 1
+   "views": 2
   }
  ]
 }
