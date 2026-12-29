@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 18:09",
+ "updated": "2026-12-29 18:51",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "21",
   "views": "8595",
-  "videos": "77"
+  "videos": "78"
  },
  "runs": [
   {
@@ -2787,7 +2787,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 334,
+   "views": 312,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3002,7 +3002,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3078,7 +3078,7 @@
    "fb_likes": 1,
    "fb_comments": 0,
    "ig_views": 29,
-   "ig_reach": 21,
+   "ig_reach": 22,
    "ig_likes": 2,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -3112,9 +3112,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 35,
+   "fb_plays": 40,
    "fb_likes": 1,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-29 18:50",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কোয়ান্টাম কম্পিউটার কি এনক্রিপশন ভাঙবে? শোরের অ্যালগরিদম | AI-এর অবাক কাণ্ড পর্ব ৩৬",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 36,
+   "topic": "পিটার শোরের অ্যালগরিদম ও এনক্রিপশন",
+   "seconds": 56.0,
+   "release": "video-20261229-184722",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52522366331",
+   "video_id": "KTP7s_CN9Eg",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2317507875488164",
+   "fb_url": "https://www.facebook.com/reel/2317507875488164/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "গোপন মেসেজ কি চুরি হচ্ছে?",
+   "ig_id": "18063611834811716",
+   "ig_url": "https://www.instagram.com/reel/DhiKy0yhv7X/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -3127,16 +3164,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 5,
-  "posts": 55
+  "posts": 56
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 5,
+    "used": 6,
     "limit": 7,
-    "pct": 71,
+    "pct": 86,
     "hit": false,
     "learned": true
    },
@@ -3161,7 +3198,7 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 5,
+    "used": 8,
     "limit": 4,
     "pct": 100,
     "hit": false,
@@ -3170,9 +3207,9 @@
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 1,
     "limit": 3,
-    "pct": 0,
+    "pct": 33,
     "hit": false,
     "learned": true
    },
