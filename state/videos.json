@@ -2237,5 +2237,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2026-12-30 18:57",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কোয়ান্টাম কম্পিউটারের সুপারপজিশন ক্ষমতা | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৩৭",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 37,
+  "topic": "কোয়ান্টাম কম্পিউটারের অদ্ভুত সুপারপজিশন ক্ষমতা",
+  "seconds": 49.2,
+  "release": "video-20261230-185517",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52751687607",
+  "video_id": "41hcrKnjvio",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2272442936673890",
+  "fb_url": "https://www.facebook.com/reel/2272442936673890/",
+  "voice": "ব্যাকআপ: Microsoft Bashkar",
+  "mode": "useful",
+  "hook": "পরিমাপেই নির্ধারিত বাস্তবতা?",
+  "ig_id": "18146504809621479",
+  "ig_url": "https://www.instagram.com/reel/DhkwZsNBL6F/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
