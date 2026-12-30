@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31 00:11",
+ "updated": "2026-12-31 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 37,
    "subs_avg": 0.13513513513513514,
-   "views_avg": 54.513513513513516,
-   "fb_plays_avg": 125.64864864864865,
+   "views_avg": 55.0,
+   "fb_plays_avg": 126.64864864864865,
    "ig_views_avg": 27.62162162162162,
-   "score": 137.9
+   "score": 138.9
   },
   "রোজকার বিজ্ঞান": {
    "n": 23,
@@ -19,35 +19,35 @@
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
-   "subs_avg": 0.45454545454545453,
-   "views_avg": 206.36363636363637,
+   "subs_avg": 0.5454545454545454,
+   "views_avg": 225.36363636363637,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.0,
-   "score": 300.2
+   "score": 323.7
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 24.571428571428573,
+   "views_avg": 26.285714285714285,
    "fb_plays_avg": 85.42857142857143,
    "ig_views_avg": 35.857142857142854,
-   "score": 92.4
+   "score": 94.1
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 33.0,
+   "views_avg": 34.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 55.0
+   "score": 56.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 1.0,
-   "views_avg": 20.0,
+   "views_avg": 21.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 75.0
+   "score": 76.0
   }
  },
  "hooks": [
@@ -58,10 +58,16 @@
    "views": 20
   },
   {
+   "hook": "১০০ কোটি ধাপে খোঁজা?",
+   "mode": "useful",
+   "retention": 69.94,
+   "views": 25
+  },
+  {
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
    "retention": 54.66,
-   "views": 157
+   "views": 158
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -91,7 +97,7 @@
    "hook": "একসাথে ০ এবং ১?",
    "mode": "useful",
    "retention": 49.6,
-   "views": 19
+   "views": 20
   },
   {
    "hook": "সহস্র সূর্যের আলো!",
@@ -104,12 +110,6 @@
    "mode": "myth",
    "retention": 47.75,
    "views": 1216
-  },
-  {
-   "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
-   "mode": "useful",
-   "retention": 47.62,
-   "views": 16
   }
  ],
  "mode_scores": {
@@ -119,24 +119,24 @@
    "views_avg": 244
   },
   "myth": {
-   "n": 7,
-   "retention_avg": 36.2,
-   "views_avg": 321
+   "n": 8,
+   "retention_avg": 35.3,
+   "views_avg": 308
   },
   "useful": {
-   "n": 19,
-   "retention_avg": 35.9,
-   "views_avg": 99
+   "n": 20,
+   "retention_avg": 37.7,
+   "views_avg": 95
   },
   "news": {
    "n": 1,
-   "retention_avg": 14.4,
-   "views_avg": 24
+   "retention_avg": 13.6,
+   "views_avg": 25
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 50.3,
-   "views_avg": 26
+   "retention_avg": 50.5,
+   "views_avg": 28
   },
   "wonder": {
    "n": 11,
@@ -197,7 +197,7 @@
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
    "retention": 24.82,
-   "views": 14
+   "views": 15
   },
   {
    "video_id": "2GkrhADh9uw",
@@ -214,8 +214,8 @@
    "title": "কোয়ান্টাম কম্পিউটার কীভাবে বর্তমান এনক্রিপশন ভাঙতে পারে | AI-এর অবাক কাণ্ড পর্ব ৩২",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": 28.18,
-   "views": 15
+   "retention": 29.23,
+   "views": 17
   },
   {
    "video_id": "dUdYhg9OxJ4",
@@ -223,8 +223,8 @@
    "title": "ফার্মার শেষ উপপাদ্যের ৩৫৮ বছরের অজানা ইতিহাস! | রোজকার বিজ্ঞান পর্ব ২২",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 43.19,
-   "views": 9
+   "retention": 39.2,
+   "views": 10
   },
   {
    "video_id": "m6Si5gEAyh0",
@@ -232,8 +232,8 @@
    "title": "কোয়ান্টাম কম্পিউটারের গ্রোভার্স অ্যালগরিদম: গতির নতুন সীমা! | AI-এর অবাক কাণ্ড পর্ব ৩৪",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 27
+   "retention": 69.94,
+   "views": 25
   },
   {
    "video_id": "eu-IV79dHqA",
@@ -241,8 +241,8 @@
    "title": "আইনস্টাইনের ফেলে দেওয়া সমীকরণই বিজ্ঞানের সেরা আবিষ্কার? | রোজকার বিজ্ঞান পর্ব ২৩",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 6
+   "retention": 46.11,
+   "views": 2
   },
   {
    "video_id": "KTP7s_CN9Eg",
@@ -251,7 +251,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 6
+   "views": 7
   },
   {
    "video_id": "D_yemfaz9zc",
