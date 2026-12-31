@@ -1,53 +1,53 @@
 {
- "updated": "2027-01-01 00:10",
+ "updated": "2027-01-01 03:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 39,
    "subs_avg": 0.1282051282051282,
-   "views_avg": 52.1025641025641,
-   "fb_plays_avg": 123.66666666666667,
+   "views_avg": 54.333333333333336,
+   "fb_plays_avg": 123.76923076923077,
    "ig_views_avg": 26.564102564102566,
-   "score": 133.6
+   "score": 135.9
   },
   "রোজকার বিজ্ঞান": {
    "n": 24,
    "subs_avg": 0.08333333333333333,
-   "views_avg": 102.66666666666667,
+   "views_avg": 103.04166666666667,
    "fb_plays_avg": 141.04166666666666,
-   "ig_views_avg": 63.125,
-   "score": 208.9
+   "ig_views_avg": 63.166666666666664,
+   "score": 209.3
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
-   "subs_avg": 0.5454545454545454,
-   "views_avg": 225.36363636363637,
+   "subs_avg": 0.6363636363636364,
+   "views_avg": 241.9090909090909,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.09090909090909,
-   "score": 323.8
+   "score": 344.9
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 26.857142857142858,
+   "views_avg": 27.428571428571427,
    "fb_plays_avg": 85.42857142857143,
    "ig_views_avg": 35.857142857142854,
-   "score": 94.6
+   "score": 95.2
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 34.0,
+   "views_avg": 38.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 56.0
+   "score": 60.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
-   "subs_avg": 1.0,
-   "views_avg": 21.0,
+   "subs_avg": 2.0,
+   "views_avg": 26.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 76.0
+   "score": 131.0
   }
  },
  "hooks": [
@@ -61,13 +61,13 @@
    "hook": "১০০ কোটি ধাপে খোঁজা?",
    "mode": "useful",
    "retention": 69.94,
-   "views": 25
+   "views": 27
   },
   {
    "hook": "নিউটন কি জাদুকর ছিলেন?",
    "mode": "wonder",
-   "retention": 54.66,
-   "views": 158
+   "retention": 53.94,
+   "views": 163
   },
   {
    "hook": "ল্যাবে তৈরি মিনি ব্রেন?",
@@ -100,16 +100,16 @@
    "views": 20
   },
   {
+   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
+   "mode": "scientist",
+   "retention": 49.41,
+   "views": 49
+  },
+  {
    "hook": "সহস্র সূর্যের আলো!",
    "mode": "myth",
    "retention": 49.23,
    "views": 15
-  },
-  {
-   "hook": "প্রাচীন বিমান কি উড়ত?",
-   "mode": "myth",
-   "retention": 47.75,
-   "views": 1216
   }
  ],
  "mode_scores": {
@@ -120,28 +120,28 @@
   },
   "myth": {
    "n": 8,
-   "retention_avg": 35.3,
-   "views_avg": 308
+   "retention_avg": 35.5,
+   "views_avg": 331
   },
   "useful": {
    "n": 20,
-   "retention_avg": 37.7,
-   "views_avg": 95
+   "retention_avg": 37.9,
+   "views_avg": 96
   },
   "news": {
-   "n": 1,
-   "retention_avg": 13.6,
-   "views_avg": 25
+   "n": 2,
+   "retention_avg": 18.4,
+   "views_avg": 61
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 50.5,
-   "views_avg": 28
+   "retention_avg": 52.0,
+   "views_avg": 30
   },
   "wonder": {
    "n": 11,
-   "retention_avg": 40.6,
-   "views_avg": 222
+   "retention_avg": 40.7,
+   "views_avg": 223
   }
  },
  "shorts_week": [
@@ -206,7 +206,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 39.2,
-   "views": 10
+   "views": 11
   },
   {
    "video_id": "m6Si5gEAyh0",
@@ -215,7 +215,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 69.94,
-   "views": 25
+   "views": 27
   },
   {
    "video_id": "eu-IV79dHqA",
@@ -224,7 +224,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": 46.11,
-   "views": 2
+   "views": 4
   },
   {
    "video_id": "KTP7s_CN9Eg",
@@ -232,8 +232,8 @@
    "title": "কোয়ান্টাম কম্পিউটার কি এনক্রিপশন ভাঙবে? শোরের অ্যালগরিদম | AI-এর অবাক কাণ্ড পর্ব ৩৬",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 7
+   "retention": 20.96,
+   "views": 5
   },
   {
    "video_id": "D_yemfaz9zc",
@@ -241,8 +241,8 @@
    "title": "টেসলার বাষ্পীয় অসিলেটর ও ওয়ার্ডেনক্লিফ টাওয়ারের সত্যি ইতিহাস | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৬",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": null,
-   "views": 14
+   "retention": 43.18,
+   "views": 11
   },
   {
    "video_id": "41hcrKnjvio",
@@ -260,7 +260,7 @@
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
    "retention": null,
-   "views": 4
+   "views": 5
   },
   {
    "video_id": "b1CWbEUbOpU",
@@ -269,7 +269,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 3
+   "views": 4
   }
  ]
 }
