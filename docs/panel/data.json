@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 18:09",
+ "updated": "2026-12-31 18:58",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "25",
   "views": "9073",
-  "videos": "83"
+  "videos": "84"
  },
  "runs": [
   {
@@ -1665,7 +1665,6 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 67,
    "fb_likes": 2,
    "fb_comments": 0,
    "ig_views": 124,
@@ -2130,7 +2129,7 @@
    "ig_id": "17949370689379434",
    "ig_url": "https://www.instagram.com/reel/DhJyscBsWje/",
    "stage": "আপলোড হয়েছে",
-   "views": 75,
+   "views": 76,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -2568,7 +2567,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 82,
+   "views": 83,
    "likes": 1,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3257,7 +3256,7 @@
    "fb_plays": 143,
    "fb_likes": 2,
    "fb_comments": 0,
-   "ig_views": 7,
+   "ig_views": 8,
    "ig_reach": 5,
    "ig_likes": 1,
    "ig_comments": 0,
@@ -3332,6 +3331,43 @@
    "fb_plays": 3,
    "fb_likes": 1,
    "fb_comments": 0
+  },
+  {
+   "time": "2026-12-31 18:57",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কোয়ান্টাম টেলিপোর্টেশন ও এন্ট্যাঙ্গেলমেন্ট সোয়াপিং কী? | AI-এর অবাক কাণ্ড পর্ব ৩৯",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 39,
+   "topic": "কোয়ান্টাম টেলিপোর্টেশন ও এন্ট্যাঙ্গেলমেন্ট সোয়াপিং",
+   "seconds": 56.2,
+   "release": "video-20261231-185410",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/52966121614",
+   "video_id": "b1CWbEUbOpU",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1316757741215569",
+   "fb_url": "https://www.facebook.com/reel/1316757741215569/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "দেখা ছাড়াই কোয়ান্টাম সংযোগ?",
+   "ig_id": "18156962659520589",
+   "ig_url": "https://www.instagram.com/reel/DhnVJBMhlPG/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -3344,16 +3380,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 5,
-  "posts": 59
+  "posts": 60
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 8,
     "limit": 9,
-    "pct": 78,
+    "pct": 89,
     "hit": false,
     "learned": true
    },
@@ -3378,7 +3414,7 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 7,
+    "used": 11,
     "limit": 6,
     "pct": 100,
     "hit": false,
