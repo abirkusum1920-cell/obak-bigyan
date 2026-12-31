@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31 03:10",
+ "updated": "2026-12-31 06:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 37,
    "subs_avg": 0.13513513513513514,
-   "views_avg": 55.0,
-   "fb_plays_avg": 126.64864864864865,
+   "views_avg": 54.75675675675676,
+   "fb_plays_avg": 127.43243243243244,
    "ig_views_avg": 27.62162162162162,
-   "score": 138.9
+   "score": 139.0
   },
   "রোজকার বিজ্ঞান": {
    "n": 23,
@@ -28,10 +28,10 @@
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 26.285714285714285,
+   "views_avg": 26.571428571428573,
    "fb_plays_avg": 85.42857142857143,
    "ig_views_avg": 35.857142857142854,
-   "score": 94.1
+   "score": 94.4
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -114,9 +114,9 @@
  ],
  "mode_scores": {
   "পুরোনো ধাঁচ": {
-   "n": 4,
-   "retention_avg": 34.4,
-   "views_avg": 244
+   "n": 1,
+   "retention_avg": 23.1,
+   "views_avg": 26
   },
   "myth": {
    "n": 8,
@@ -260,7 +260,7 @@
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
    "retention": null,
-   "views": 12
+   "views": 14
   },
   {
    "video_id": "41hcrKnjvio",
@@ -269,7 +269,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 2
+   "views": 6
   }
  ]
 }
