@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 18:09",
+ "updated": "2027-01-01 18:54",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "25",
   "views": "9134",
-  "videos": "86"
+  "videos": "87"
  },
  "runs": [
   {
@@ -3149,7 +3149,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 790,
+   "fb_plays": 791,
    "fb_likes": 3,
    "fb_comments": 0,
    "ig_views": 2,
@@ -3222,7 +3222,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3400,7 +3400,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 148,
+   "fb_plays": 150,
    "fb_likes": 0,
    "fb_comments": 0,
    "ig_views": 6,
@@ -3438,9 +3438,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 0,
+   "fb_plays": 1,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2027-01-01 18:54",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "কোয়ান্টাম কম্পিউটারের কিউবিট তৈরির গোপন কৌশল! | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৪১",
+   "series": "AI-এর অবাক কাণ্ড",
+   "episode": 41,
+   "topic": "কোয়ান্টাম কম্পিউটারের কিউবিট তৈরির কৌশল",
+   "seconds": 52.6,
+   "release": "video-20270101-185116",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53139621072",
+   "video_id": "MG8uhOyYyTE",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "2478369936397351",
+   "fb_url": "https://www.facebook.com/reel/2478369936397351/",
+   "voice": "Gemini Charon",
+   "mode": "useful",
+   "hook": "আয়না দিয়েই কোয়ান্টাম কম্পিউটার?",
+   "ig_id": "18186040855446876",
+   "ig_url": "https://www.instagram.com/reel/Dhp5kDNxdUm/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 1,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -3453,16 +3490,16 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 6,
-  "posts": 61
+  "posts": 62
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 6,
+    "used": 7,
     "limit": 8,
-    "pct": 75,
+    "pct": 88,
     "hit": false,
     "learned": true
    },
@@ -3487,18 +3524,18 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 4,
+    "used": 6,
     "limit": 12,
-    "pct": 33,
+    "pct": 50,
     "hit": false,
     "learned": true
    },
    {
     "model": "gemini-3.5-flash",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-3.5-flash (ব্যাকআপ ১)",
-    "used": 0,
+    "used": 2,
     "limit": 2,
-    "pct": 0,
+    "pct": 100,
     "hit": false,
     "learned": true
    },
