@@ -2383,5 +2383,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2027-01-01 18:54",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কোয়ান্টাম কম্পিউটারের কিউবিট তৈরির গোপন কৌশল! | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৪১",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 41,
+  "topic": "কোয়ান্টাম কম্পিউটারের কিউবিট তৈরির কৌশল",
+  "seconds": 52.6,
+  "release": "video-20270101-185116",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53139621072",
+  "video_id": "MG8uhOyYyTE",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "2478369936397351",
+  "fb_url": "https://www.facebook.com/reel/2478369936397351/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "আয়না দিয়েই কোয়ান্টাম কম্পিউটার?",
+  "ig_id": "18186040855446876",
+  "ig_url": "https://www.instagram.com/reel/Dhp5kDNxdUm/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
