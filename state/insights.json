@@ -1,37 +1,37 @@
 {
- "updated": "2027-01-01 03:11",
+ "updated": "2027-01-01 06:11",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 39,
    "subs_avg": 0.1282051282051282,
-   "views_avg": 54.333333333333336,
+   "views_avg": 54.02564102564103,
    "fb_plays_avg": 123.76923076923077,
    "ig_views_avg": 26.564102564102566,
-   "score": 135.9
+   "score": 135.6
   },
   "রোজকার বিজ্ঞান": {
    "n": 24,
    "subs_avg": 0.08333333333333333,
-   "views_avg": 103.04166666666667,
+   "views_avg": 103.0,
    "fb_plays_avg": 141.04166666666666,
-   "ig_views_avg": 63.166666666666664,
+   "ig_views_avg": 63.25,
    "score": 209.3
   },
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.6363636363636364,
-   "views_avg": 241.9090909090909,
+   "views_avg": 241.8181818181818,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.09090909090909,
-   "score": 344.9
+   "score": 344.8
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 27.428571428571427,
+   "views_avg": 27.571428571428573,
    "fb_plays_avg": 85.42857142857143,
    "ig_views_avg": 35.857142857142854,
-   "score": 95.2
+   "score": 95.4
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
@@ -106,23 +106,13 @@
    "views": 49
   },
   {
-   "hook": "সহস্র সূর্যের আলো!",
+   "hook": "প্রাচীন বিমান কি উড়ত?",
    "mode": "myth",
-   "retention": 49.23,
-   "views": 15
+   "retention": 47.75,
+   "views": 1216
   }
  ],
  "mode_scores": {
-  "পুরোনো ধাঁচ": {
-   "n": 1,
-   "retention_avg": 23.1,
-   "views_avg": 26
-  },
-  "myth": {
-   "n": 8,
-   "retention_avg": 35.5,
-   "views_avg": 331
-  },
   "useful": {
    "n": 20,
    "retention_avg": 37.9,
@@ -142,6 +132,11 @@
    "n": 11,
    "retention_avg": 40.7,
    "views_avg": 223
+  },
+  "myth": {
+   "n": 7,
+   "retention_avg": 33.6,
+   "views_avg": 376
   }
  },
  "shorts_week": [
@@ -251,7 +246,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": null,
-   "views": 8
+   "views": 9
   },
   {
    "video_id": "ZgghC0XMqq0",
