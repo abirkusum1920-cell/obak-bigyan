@@ -1,13 +1,13 @@
 {
- "updated": "2027-01-02 00:11",
+ "updated": "2027-01-02 03:10",
  "series_scores": {
   "AI-এর অবাক কাণ্ড": {
    "n": 41,
-   "subs_avg": 0.12195121951219512,
-   "views_avg": 51.48780487804878,
-   "fb_plays_avg": 121.07317073170732,
+   "subs_avg": 0.17073170731707318,
+   "views_avg": 53.58536585365854,
+   "fb_plays_avg": 121.70731707317073,
    "ig_views_avg": 25.609756097560975,
-   "score": 130.9
+   "score": 135.8
   },
   "রোজকার বিজ্ঞান": {
    "n": 25,
@@ -20,34 +20,34 @@
   "পুরাণের কল্পনা, আজকের বিজ্ঞান": {
    "n": 11,
    "subs_avg": 0.6363636363636364,
-   "views_avg": 241.8181818181818,
+   "views_avg": 244.54545454545453,
    "fb_plays_avg": 120.18181818181819,
    "ig_views_avg": 22.09090909090909,
-   "score": 344.8
+   "score": 347.5
   },
   "বিজ্ঞানীদের অবাক কাহিনি": {
    "n": 7,
    "subs_avg": 0.14285714285714285,
-   "views_avg": 27.857142857142858,
+   "views_avg": 29.285714285714285,
    "fb_plays_avg": 85.42857142857143,
    "ig_views_avg": 35.857142857142854,
-   "score": 95.6
+   "score": 97.1
   },
   "শরীরের অবাক কাণ্ড": {
    "n": 1,
    "subs_avg": 0.0,
-   "views_avg": 38.0,
+   "views_avg": 39.0,
    "fb_plays_avg": 44.0,
    "ig_views_avg": 0.0,
-   "score": 60.0
+   "score": 61.0
   },
   "অবাক আবিষ্কার": {
    "n": 1,
    "subs_avg": 2.0,
-   "views_avg": 26.0,
+   "views_avg": 29.0,
    "fb_plays_avg": 10.0,
    "ig_views_avg": 0.0,
-   "score": 131.0
+   "score": 134.0
   }
  },
  "hooks": [
@@ -100,16 +100,16 @@
    "views": 20
   },
   {
-   "hook": "অনুমতি ছাড়াই সরানো হলো মস্তিষ্ক!",
-   "mode": "scientist",
-   "retention": 49.41,
-   "views": 49
-  },
-  {
    "hook": "প্রাচীন বিমান কি উড়ত?",
    "mode": "myth",
    "retention": 47.75,
    "views": 1216
+  },
+  {
+   "hook": "শিশুর ত্বকে লালচে র‍্যাশ?",
+   "mode": "useful",
+   "retention": 47.62,
+   "views": 16
   }
  ],
  "mode_scores": {
@@ -120,23 +120,23 @@
   },
   "news": {
    "n": 2,
-   "retention_avg": 18.4,
-   "views_avg": 61
+   "retention_avg": 19.3,
+   "views_avg": 99
   },
   "scientist": {
    "n": 3,
-   "retention_avg": 52.0,
-   "views_avg": 30
+   "retention_avg": 50.6,
+   "views_avg": 32
   },
   "wonder": {
    "n": 11,
-   "retention_avg": 40.7,
-   "views_avg": 223
+   "retention_avg": 40.5,
+   "views_avg": 224
   },
   "myth": {
    "n": 7,
-   "retention_avg": 33.6,
-   "views_avg": 376
+   "retention_avg": 33.2,
+   "views_avg": 381
   }
  },
  "shorts_week": [
@@ -155,8 +155,8 @@
    "title": "দা ভিঞ্চির উড়ন্ত যন্ত্রের আসল রহস্য | অবাক বিজ্ঞান | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১০",
    "mode": "myth",
    "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
-   "retention": 24.82,
-   "views": 15
+   "retention": 22.54,
+   "views": 16
   },
   {
    "video_id": "2GkrhADh9uw",
@@ -200,8 +200,8 @@
    "title": "আইনস্টাইনের ফেলে দেওয়া সমীকরণই বিজ্ঞানের সেরা আবিষ্কার? | রোজকার বিজ্ঞান পর্ব ২৩",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": 46.11,
-   "views": 4
+   "retention": 28.15,
+   "views": 6
   },
   {
    "video_id": "KTP7s_CN9Eg",
@@ -210,7 +210,7 @@
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
    "retention": 20.96,
-   "views": 5
+   "views": 7
   },
   {
    "video_id": "D_yemfaz9zc",
@@ -218,8 +218,8 @@
    "title": "টেসলার বাষ্পীয় অসিলেটর ও ওয়ার্ডেনক্লিফ টাওয়ারের সত্যি ইতিহাস | বিজ্ঞানীদের অবাক কাহিনি পর্ব ৬",
    "mode": "scientist",
    "series": "বিজ্ঞানীদের অবাক কাহিনি",
-   "retention": 43.18,
-   "views": 11
+   "retention": 35.92,
+   "views": 14
   },
   {
    "video_id": "41hcrKnjvio",
@@ -227,8 +227,8 @@
    "title": "কোয়ান্টাম কম্পিউটারের সুপারপজিশন ক্ষমতা | অবাক বিজ্ঞান | AI-এর অবাক কাণ্ড পর্ব ৩৭",
    "mode": "useful",
    "series": "AI-এর অবাক কাণ্ড",
-   "retention": null,
-   "views": 9
+   "retention": 83.6,
+   "views": 8
   },
   {
    "video_id": "ZgghC0XMqq0",
@@ -236,8 +236,8 @@
    "title": "আইনস্টাইন বনাম কোয়ান্টাম এন্ট্যাঙ্গেলমেন্ট | অবাক বিজ্ঞান | রোজকার বিজ্ঞান পর্ব ২৪",
    "mode": "wonder",
    "series": "রোজকার বিজ্ঞান",
-   "retention": null,
-   "views": 6
+   "retention": 62.83,
+   "views": 3
   },
   {
    "video_id": "b1CWbEUbOpU",
