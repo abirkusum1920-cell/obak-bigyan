@@ -2358,5 +2358,30 @@
   "ig_id": "18150475915512603",
   "ig_url": "https://www.instagram.com/reel/DhosLYcsqbZ/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2027-01-01 15:10",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "কুয়াশায় অন্ধ চোখে কীভাবে পথ দেখে এআই ক্যামেরা? | AI-এর অবাক কাণ্ড পর্ব ৪০",
+  "series": "AI-এর অবাক কাণ্ড",
+  "episode": 40,
+  "topic": "শীতে গাড়ির উইন্ডশিল্ডে জমে থাকা কুয়াশা নিমেষে দূর করে AI ক্যামেরা: দৃষ্টিশক্তিহীন কুয়াশাকে ভেদ করার অজানা বিজ্ঞান",
+  "seconds": 477.9,
+  "release": "video-20270101-150849",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53114264846",
+  "video_id": "TCGWKFd6_GU",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1174575598663810",
+  "fb_url": "https://www.facebook.com/reel/1174575598663810/",
+  "voice": "Gemini Charon",
+  "mode": "useful",
+  "hook": "কুয়াশায় অন্ধ চোখে এআই?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
