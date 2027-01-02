@@ -2407,5 +2407,30 @@
   "ig_id": "18186040855446876",
   "ig_url": "https://www.instagram.com/reel/Dhp5kDNxdUm/",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2027-01-02 07:34",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "কোয়ান্টামে আইনস্টাইন কোথায় ভুল ছিলেন? EPR প্যারাডক্স | রোজকার বিজ্ঞান পর্ব ২৬",
+  "series": "রোজকার বিজ্ঞান",
+  "episode": 26,
+  "topic": "আইনস্টাইনের ইপিআর প্যারাডক্স",
+  "seconds": 56.6,
+  "release": "video-20270102-073427",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53230662850",
+  "video_id": "",
+  "asked_privacy": "",
+  "privacy": "",
+  "upload_paused": false,
+  "fb_id": "",
+  "fb_url": "",
+  "voice": "Gemini Charon",
+  "mode": "wonder",
+  "hook": "আইনস্টাইন কোথায় ভুল ছিলেন?",
+  "ig_id": "",
+  "ig_url": "",
+  "stage": "আপলোড ব্যর্থ",
+  "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
  }
 ]
