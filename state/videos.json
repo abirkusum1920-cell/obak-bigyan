@@ -2457,5 +2457,29 @@
   "ig_url": "",
   "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
   "stage": "আপলোড হয়েছে"
+ },
+ {
+  "time": "2027-01-02 18:52",
+  "trigger": "নিজে থেকে",
+  "kind": "short",
+  "title": "নিউটন কীভাবে প্রিজম দিয়ে আলোর রং আলাদা করেছিলেন? | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১২",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 12,
+  "topic": "নিউটন কীভাবে প্রিজম দিয়ে আলোর রং আলাদা করেছিলেন",
+  "seconds": 51.4,
+  "release": "video-20270102-184836",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53298539898",
+  "video_id": "ZARiR7s0_9g",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1005892509023448",
+  "fb_url": "https://www.facebook.com/reel/1005892509023448/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "কাচ আলো দূষিত করে?",
+  "ig_id": "18660951958027634",
+  "ig_url": "https://www.instagram.com/reel/DhseGTgy6xR/",
+  "stage": "আপলোড হয়েছে"
  }
 ]
