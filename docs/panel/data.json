@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 18:09",
+ "updated": "2027-01-02 18:53",
  "auto_upload": true,
  "facebook": true,
  "instagram": true,
@@ -10,7 +10,7 @@
   "handle": "@obakbigyan",
   "subscribers": "25",
   "views": "9171",
-  "videos": "88"
+  "videos": "89"
  },
  "runs": [
   {
@@ -2059,7 +2059,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 838,
+   "views": 839,
    "likes": 8,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3148,7 +3148,7 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 803,
+   "fb_plays": 804,
    "fb_likes": 3,
    "fb_comments": 0,
    "ig_views": 2,
@@ -3221,7 +3221,7 @@
    "ig_url": "",
    "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
    "stage": "আপলোড হয়েছে",
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
@@ -3474,8 +3474,8 @@
    "fb_plays": 150,
    "fb_likes": 1,
    "fb_comments": 0,
-   "ig_views": 8,
-   "ig_reach": 8,
+   "ig_views": 9,
+   "ig_reach": 9,
    "ig_likes": 1,
    "ig_comments": 0,
    "ig_shares": 0,
@@ -3534,9 +3534,46 @@
    "likes": 0,
    "comments": 1,
    "now": "সবাই দেখতে পাচ্ছে (Public)",
-   "fb_plays": 38,
+   "fb_plays": 48,
    "fb_likes": 0,
    "fb_comments": 0
+  },
+  {
+   "time": "2027-01-02 18:52",
+   "trigger": "নিজে থেকে",
+   "kind": "short",
+   "title": "নিউটন কীভাবে প্রিজম দিয়ে আলোর রং আলাদা করেছিলেন? | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১২",
+   "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+   "episode": 12,
+   "topic": "নিউটন কীভাবে প্রিজম দিয়ে আলোর রং আলাদা করেছিলেন",
+   "seconds": 51.4,
+   "release": "video-20270102-184836",
+   "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53298539898",
+   "video_id": "ZARiR7s0_9g",
+   "asked_privacy": "public",
+   "privacy": "public",
+   "upload_paused": false,
+   "fb_id": "1005892509023448",
+   "fb_url": "https://www.facebook.com/reel/1005892509023448/",
+   "voice": "Gemini Charon",
+   "mode": "myth",
+   "hook": "কাচ আলো দূষিত করে?",
+   "ig_id": "18660951958027634",
+   "ig_url": "https://www.instagram.com/reel/DhseGTgy6xR/",
+   "stage": "আপলোড হয়েছে",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "now": "সবাই দেখতে পাচ্ছে (Public)",
+   "fb_plays": 0,
+   "fb_likes": 0,
+   "fb_comments": 0,
+   "ig_views": 0,
+   "ig_reach": 0,
+   "ig_likes": 0,
+   "ig_comments": 0,
+   "ig_shares": 0,
+   "ig_saved": 0
   }
  ],
  "yt_ok": true,
@@ -3549,14 +3586,14 @@
  "ig": {
   "username": "obakbigyan",
   "followers": 6,
-  "posts": 62
+  "posts": 63
  },
  "quota": {
   "items": [
    {
     "model": "gemini-3.1-flash-tts-preview",
     "label": "🎙️ কণ্ঠ · Gemini 3.1 (প্রথম পছন্দ)",
-    "used": 8,
+    "used": 9,
     "limit": 8,
     "pct": 100,
     "hit": false,
@@ -3583,9 +3620,9 @@
    {
     "model": "gemini-flash-latest",
     "label": "✍️ স্ক্রিপ্ট/উত্তর · gemini-flash-latest (প্রথম পছন্দ)",
-    "used": 5,
+    "used": 9,
     "limit": 7,
-    "pct": 71,
+    "pct": 100,
     "hit": false,
     "learned": true
    },
