@@ -2432,5 +2432,30 @@
   "ig_url": "",
   "stage": "আপলোড ব্যর্থ",
   "error": "Gemini-এর আজকের বিনামূল্যের সীমা শেষ"
+ },
+ {
+  "time": "2027-01-02 15:34",
+  "trigger": "নিজে থেকে",
+  "kind": "long",
+  "title": "মহাভারতের সঞ্জয়ের দিব্যদৃষ্টি কি সত্যি করছে নিউরোটেকনোলজি? | পুরাণের কল্পনা, আজকের বিজ্ঞান পর্ব ১১",
+  "series": "পুরাণের কল্পনা, আজকের বিজ্ঞান",
+  "episode": 11,
+  "topic": "মহাভারতের সঞ্জয়ের ‘দিব্যদৃষ্টি’: দূরবর্তী ঘটনা সরাসরি মস্তিষ্কে দেখার কল্পনা কীভাবে সত্যি করছে আজকের নিউরোটেকনোলজি?",
+  "seconds": 817.6,
+  "release": "video-20270102-153222",
+  "run_url": "https://github.com/abirkusum1920-cell/obak-bigyan/actions/runs/53273366848",
+  "video_id": "ewsCBviLeL4",
+  "asked_privacy": "public",
+  "privacy": "public",
+  "upload_paused": false,
+  "fb_id": "1716834886699980",
+  "fb_url": "https://www.facebook.com/reel/1716834886699980/",
+  "voice": "Gemini Charon",
+  "mode": "myth",
+  "hook": "সঞ্জয়ের দিব্যদৃষ্টি ও বিজ্ঞান?",
+  "ig_id": "",
+  "ig_url": "",
+  "ig_note": "বড় ভিডিও Instagram-এ পাঠানো হয় না (শুধু Shorts)",
+  "stage": "আপলোড হয়েছে"
  }
 ]
